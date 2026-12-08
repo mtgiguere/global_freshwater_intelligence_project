@@ -174,9 +174,14 @@ const MODELS: Array<{
       conflict in each of the previous two years, and GRACE groundwater anomalies. The
       output is a calibrated probability: across all countries it averages out to how
       often onset really happened. Note that it measures a NEW crisis, so a country already
-      deep in conflict can score lower than one at peace but under pressure. Tested on years held
-      back from training (2015 onward): given one country-year that went on to see an onset
-      and one that did not, it scores the first higher about 74% of the time (AUC 0.74).`,
+      deep in conflict can score lower than one at peace but under pressure. How well does it
+      work? We replayed history: standing in 2010, 2013, 2016 and 2019 with only the data
+      available then, the model forecast every country and was checked against what
+      happened next. Given one country that went on to see an onset and one that did not,
+      it ranked the first higher about 71% of the time on average (AUC 0.65–0.76) —
+      modestly better than simply ranking countries by their Fragile States Index (0.68).
+      It caught some crises (Syria from 2013) and missed others, including the Arab Spring
+      and Myanmar's 2021 coup. Treat it as one signal among several, not a prediction.`,
     interpret: (s) => {
       // This is a real probability, so it is read against how often the event
       // actually happens (TYPICAL_ONSET_RATE), not against fixed cut-offs.

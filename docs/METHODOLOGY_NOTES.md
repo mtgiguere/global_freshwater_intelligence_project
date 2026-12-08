@@ -65,3 +65,33 @@ The hypothesis is that H1–H5 effect sizes will be significantly larger in the
 seasonally-arid group — because in these countries, a reduction in annual freshwater
 represents a reduction in an already marginal and unreliable supply, not just a
 reduction from abundance.
+
+## Backtest — Would the Instability Model Have Flagged Past Crises?
+
+**Method** (`scripts/backtest.py`, `src/models/backtest.py`): for each forecast year F,
+train only on outcomes fully known by F (data through F-1; an outcome for year Y covers
+Y+1..Y+3, so it is known only if Y+3 <= F-1), forecast every country from its year-F row,
+and score against what happened in F+1..F+3. The baseline ranks countries by last year's
+Fragile States Index.
+
+| Forecast as of | Countries | Onsets | Model AUC | FSI baseline AUC |
+|---|---|---|---|---|
+| 2010 | 171 | 17 | 0.647 | 0.577 |
+| 2013 | 173 | 23 | 0.686 | 0.742 |
+| 2016 | 173 | 9 | 0.763 | 0.730 |
+| 2019 | 173 | 16 | 0.729 | 0.665 |
+| **Average** | | | **0.706** | **0.679** |
+
+**Reading it:** modestly better than the obvious baseline in 3 of 4 years. With only 9-23
+onsets per year, differences of a few AUC points are within noise. Caught: Syria (2013),
+Lebanon (2016), Azerbaijan (2013, 2019). Missed: the Arab Spring (Tunisia, Libya, Yemen at
+3-8% in 2010), Myanmar 2021 (3%), Sudan 2019.
+
+**Ablations** (average AUC): without GRACE 0.690; without safe-water access 0.720. Both
+within noise of the full model (0.706), so neither input is removed. Known quirk kept on
+record: GRACE measures all stored water, so glacier and ice loss (e.g. Norway, -79.6 cm)
+looks like groundwater depletion to the model.
+
+**Earlier figure corrected:** a test-AUC of 0.74 quoted before this backtest came from a
+split that trained on 2012-2014 rows whose outcome windows reached into the test years
+(slight leakage). The backtest's 0.71 is the honest number.
