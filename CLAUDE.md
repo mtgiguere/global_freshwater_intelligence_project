@@ -2,8 +2,8 @@
 
 ## Read This First
 
-Before writing a single line of implementation code, read `docs/TDD_CONTRACT.md`.
-It documents real bugs from a prior session caused by skipping TDD. It is not theory.
+Before writing implementation code, read `docs/TDD_CONTRACT.md`: the engineering
+guardrails (TDD loop, JIT, test red flags, E2E, pre-commit). It's short.
 
 ## Project
 
@@ -15,7 +15,7 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 177 Python tests · 43 frontend tests · 97% coverage.**
+**All five phases complete and deployed. 189 Python tests · 43 frontend tests · 92.7% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
@@ -29,7 +29,8 @@ Phase 5  ✓  React dashboard (4 panels, Deck.gl flat map, Recharts, search)
 **Live:** https://mtgiguere.github.io/global_freshwater_intelligence_project/
 
 **Models trained:** `data/models/` contains real `.joblib` files.
-All 179 countries have real predictions (`is_trained=True`).
+182 countries have real predictions (`is_trained=True`); forecasts start from each
+country's last observed year (mostly 2023), and the map shows the same Compound Risk Score.
 
 **Static data:** `dashboard/public/data/` contains pre-generated JSON (committed).
 Regenerate after any pipeline or model change:
@@ -101,8 +102,7 @@ Frontend tests: Vitest + React Testing Library (`dashboard/src/**/__tests__/`).
 
 ### 1. TDD
 
-Strict one-test-at-a-time. No batch writing. See `docs/TDD_CONTRACT.md` for the full
-rationale and the evidence from a prior session that proves why this matters.
+Strict one-test-at-a-time. No batch writing. See `docs/TDD_CONTRACT.md`.
 
 Sequence for every function:
 1. Write ONE test describing ONE behavior. Run it. Confirm RED.
@@ -119,8 +119,8 @@ applied. "It was faster" is not acceptable.
 ### 2. Just-In-Time Programming
 
 Do not write a function until a failing test demands it. If you are about to write a
-helper and cannot point to a currently failing test that requires it — stop. See the
-JIT section in `docs/TDD_CONTRACT.md`.
+helper and cannot point to a currently failing test that requires it — stop. See
+`docs/TDD_CONTRACT.md` §2.
 
 ### 3. CI Gates (all three must pass for a PR to merge)
 
@@ -143,7 +143,9 @@ Run these locally first:
 ```bash
 # Python
 uv run ruff check .
+uv run ruff format --check .
 uv run pytest --no-header -q
+uv run pip-audit
 
 # R (when analysis/ files changed)
 cd analysis

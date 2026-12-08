@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-274 countries · 1946–2025 · 177 Python tests · 43 frontend tests · 97% coverage
+274 countries · 1946–2025 · 189 Python tests · 43 frontend tests · 92.7% coverage
 
 ---
 
@@ -168,7 +168,8 @@ gfip/
     external/     # Shapefiles, lookup tables
   analysis/       # R — Phase 3 hypothesis testing (H1–H7)
   docs/
-    TDD_CONTRACT.md
+    TDD_CONTRACT.md        # Engineering guardrails
+    METHODOLOGY_NOTES.md   # Data limitations (seasonal aridity)
     GFIP_Master_Documentation_v1.0.docx
   notebooks/      # Jupyter EDA (Phase 2)
   scripts/
@@ -213,8 +214,8 @@ is dropped for missing a single source).
 ## Engineering Standards
 
 Strict TDD and CI/CD from day one. Read [`docs/TDD_CONTRACT.md`](docs/TDD_CONTRACT.md)
-before writing any `src/` code — it documents real bugs from skipping TDD and explains
-the one-test-at-a-time discipline this project follows.
+before writing any `src/` code. It covers the one-test-at-a-time discipline, JIT,
+test red flags, and the pre-commit checklist.
 
 ### CI Gates (every pull request)
 
