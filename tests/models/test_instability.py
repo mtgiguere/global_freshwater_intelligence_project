@@ -193,3 +193,14 @@ def test_predict_instability_returns_probabilities_in_0_1():
     assert probs.min() >= 0.0
     assert probs.max() <= 1.0
     assert len(probs) == valid.sum()
+
+
+def test_build_instability_target_window_is_calendar_years_not_rows():
+    """Onset "within 3 years" of 2000 means 2001-2003. With 2001 missing from the
+    series, counting 3 rows ahead would reach 2004 and wrongly count a 2004 FSI jump."""
+    panel = _make_stable_panel()
+    panel = panel[panel["year"] != 2001].copy()
+    panel.loc[panel["year"] == 2004, "fsi_score"] = 60.0  # jump of 10, but in year 4
+    target = build_instability_target(panel, horizon_years=3)
+    row_2000 = panel.index[panel["year"] == 2000][0]
+    assert target.loc[row_2000] == 0

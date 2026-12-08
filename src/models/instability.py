@@ -181,11 +181,15 @@ def build_instability_target(
 
     for _, grp in result.groupby("iso3"):
         grp = grp.sort_values("year")
-        n = len(grp)
-        for pos, (idx, row) in enumerate(grp.iterrows()):
-            if pos >= n - horizon_years:
-                break  # last horizon_years rows cannot have a computable target
-            future = grp.iloc[pos + 1 : pos + 1 + horizon_years]
+        last_year = grp["year"].max()
+        for idx, row in grp.iterrows():
+            # The window is calendar years Y+1 .. Y+horizon, not "the next N rows":
+            # with a gap in the series, N rows ahead can reach beyond the horizon.
+            # Years whose window runs past the end of the data stay NaN (unlabelled).
+            year = row["year"]
+            if year + horizon_years > last_year:
+                continue
+            future = grp[(grp["year"] > year) & (grp["year"] <= year + horizon_years)]
             current_fsi = row.get("fsi_score", np.nan)
 
             fsi_jumped = (

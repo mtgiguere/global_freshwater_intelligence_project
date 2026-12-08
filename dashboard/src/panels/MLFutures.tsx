@@ -43,6 +43,14 @@ import { useEffect, useState } from "react";
 import type { CountryPrediction } from "../api/client";
 import { api } from "../api/client";
 
+/**
+ * How often instability onset actually happened in the training data: about 8% of
+ * country-years saw an FSI jump of more than 5 points or a new armed conflict within
+ * the following 3 years (printed by train_all.py as "Positive rate"). The instability
+ * model is calibrated to this rate, so it is the honest yardstick for any one country.
+ */
+const TYPICAL_ONSET_RATE = 0.08;
+
 const MODELS: Array<{
   key: keyof CountryPrediction;
   label: string;
@@ -62,22 +70,25 @@ const MODELS: Array<{
     why: `Water scarcity is a slow-moving crisis that often isn't visible until it's
       too late — aquifers are depleted silently, rivers are over-allocated for
       decades before they run dry. This model was built to give an early-warning
-      signal: given current trends in population growth, agricultural water use,
-      and groundwater depletion (from GRACE satellites), how much freshwater
-      will this country have per person in five years?`,
-    how: `Trained on the GFIP Master Panel (274 countries, data through 2024) using
-      Gradient Boosting — a technique that builds hundreds of small decision trees,
-      each correcting the errors of the last. Features include lagged freshwater
-      values (what was the trend?), rolling averages (is it accelerating?),
-      population growth (more people = less water per person), GDP per capita
-      (wealthier countries invest more in water infrastructure), and GRACE
-      groundwater anomalies (is the underground reserve declining?).`,
-    interpret: (s) =>
-      s >= 0.7
-        ? `HIGH RISK (${(s * 100).toFixed(0)}%) — The model forecasts significant water stress. This country is on a trajectory toward serious scarcity, likely driven by population growth, over-extraction, or declining precipitation.`
-        : s >= 0.4
-        ? `MODERATE RISK (${(s * 100).toFixed(0)}%) — Some scarcity pressure is expected. Water availability is tightening but not yet critical. Policy intervention now could prevent deterioration.`
-        : `LOW RISK (${(s * 100).toFixed(0)}%) — The model sees no major scarcity signal in the near term. The country has adequate renewable freshwater relative to its population and usage trajectory.`,
+      signal: given recent trends in freshwater per person, population, income,
+      safe-water access and groundwater (from GRACE satellites), how much renewable
+      freshwater will this country have per person in five years?`,
+    how: `Trained on every country-year in the GFIP Master Panel with observed freshwater
+      data (about 180 countries; AQUASTAT freshwater data currently ends in 2022) using
+      Gradient Boosting — a technique that builds hundreds of small decision trees, each
+      correcting the errors of the last. Inputs: freshwater per person in each of the
+      previous three years and its 5-year average (what is the trend?), population and
+      income per person, the share of people with safe drinking water, and GRACE
+      groundwater anomalies (is the underground reserve declining?). The score places
+      the predicted freshwater per person on a scale from the best-supplied (0) to the
+      worst-supplied (100) country-years in the data, on a logarithmic scale. It compares
+      countries; it is not a probability.`,
+    interpret: (s) => {
+      const score = `scarcity score ${Math.round(s * 100)} of 100`;
+      if (s >= 0.7) return `SEVERE — ${score}. In five years this country is expected to have very little renewable freshwater per person, among the lowest in the world.`;
+      if (s >= 0.4) return `TIGHT — ${score}. Freshwater per person is expected to be below the global middle in five years.`;
+      return `AMPLE — ${score}. Freshwater per person is expected to remain relatively plentiful in five years.`;
+    },
   },
   {
     key: "instability_probability",
@@ -92,20 +103,28 @@ const MODELS: Array<{
       we know about this country's water stress, economic health, and existing
       fragility, how likely is it to experience significant political deterioration
       or the onset of new armed conflict in the next three years?`,
-    how: `Built using XGBoost — the same algorithm used by leading early-warning systems
-      like ACLED's conflict prediction tool. XGBoost handles the high rates of missing
-      data in conflict research, captures non-linear interactions (e.g., water scarcity
-      only increases conflict risk when economic buffers are already weak), and is
-      robust to outliers. The target variable combines two signals: an FSI score jump
-      of more than 5 points (rapid state fragility increase) OR the onset of new armed
-      conflict per UCDP definition. Features include water stress lags, GDP trajectory,
-      existing FSI level, and conflict history.`,
-    interpret: (s) =>
-      s >= 0.6
-        ? `HIGH PROBABILITY (${(s * 100).toFixed(0)}%) — The model assigns a substantial probability to significant political deterioration or conflict onset within 3 years. This is a serious early-warning signal warranting close monitoring and pre-emptive engagement.`
-        : s >= 0.3
-        ? `MODERATE PROBABILITY (${(s * 100).toFixed(0)}%) — Some elevated risk is present. The country has vulnerability factors that could compound under stress. Preventive diplomacy and economic support are most cost-effective at this stage.`
-        : `LOW PROBABILITY (${(s * 100).toFixed(0)}%) — The model sees a relatively stable near-term outlook. Existing institutions and buffers appear adequate to absorb current stresses.`,
+    how: `Built using XGBoost, a gradient-boosted decision-tree method that can capture
+      combined effects (for example, water stress mattering more where incomes are low).
+      The model is trained to predict an onset: a jump of more than 5 points in the
+      Fragile States Index, OR the start of a new armed conflict (UCDP definition), within
+      3 years. Inputs: freshwater per person (previous two years and 3-year average),
+      income per person, population, safe-water access, whether the country was in armed
+      conflict in each of the previous two years, and GRACE groundwater anomalies. The
+      output is a calibrated probability: across all countries it averages out to how
+      often onset really happened. Note that it measures a NEW crisis, so a country already
+      deep in conflict can score lower than one at peace but under pressure. Tested on years held
+      back from training (2015 onward): given one country-year that went on to see an onset
+      and one that did not, it scores the first higher about 74% of the time (AUC 0.74).`,
+    interpret: (s) => {
+      // This is a real probability, so it is read against how often the event
+      // actually happens (TYPICAL_ONSET_RATE), not against fixed cut-offs.
+      const chance = `The model puts the chance of a sharp rise in state fragility or a new armed conflict within 3 years at about ${Math.round(s * 100)} in 100 (typical country: about ${Math.round(TYPICAL_ONSET_RATE * 100)} in 100).`;
+      const ratio = s / TYPICAL_ONSET_RATE;
+      if (ratio >= 2) return `WELL ABOVE TYPICAL — ${chance}`;
+      if (ratio >= 1.25) return `ABOVE TYPICAL — ${chance}`;
+      if (ratio >= 0.6) return `CLOSE TO TYPICAL — ${chance}`;
+      return `BELOW TYPICAL — ${chance}`;
+    },
   },
   {
     key: "migration_score",
@@ -114,26 +133,26 @@ const MODELS: Array<{
     predicts: "log(refugee outflow + 1)",
     color: "#e65100",
     why: `Forced displacement is one of the most severe humanitarian consequences of
-      combined water stress, economic failure, and political violence. Over 100 million
-      people are currently displaced worldwide — a record high. Understanding which
+      combined water stress, economic failure, and political violence. According to
+      UNHCR, more than 100 million people are forcibly displaced worldwide. Understanding which
       countries are most likely to generate large refugee flows in the coming years
       helps international agencies pre-position resources, and helps destination
-      countries plan for arrivals. This model links water stress to displacement
-      pressure, completing the GFIP causal chain: water → instability → migration.`,
-    how: `Built using Random Forest — an ensemble of decision trees ideal for this
-      problem because refugee data is highly skewed (most country-years produce zero
-      refugees; a few produce millions) and has significant missing values (not all
-      countries report to UNHCR consistently). Random Forest handles both properties
-      well. Features include freshwater stress indicators, conflict events (UCDP/ACLED),
-      FSI fragility scores, economic indicators, and population size. The target is
-      log(refugee outflow + 1), which compresses the extreme skew and is back-
-      transformed to a normalised 0–1 score for display.`,
-    interpret: (s) =>
-      s >= 0.6
-        ? `HIGH PRESSURE (${(s * 100).toFixed(0)}%) — The model forecasts significant forced displacement from this country. Combined water stress, fragility, and conflict indicators are elevated. International protection and resettlement capacity should be planned.`
-        : s >= 0.3
-        ? `MODERATE PRESSURE (${(s * 100).toFixed(0)}%) — Some displacement pressure is forecast. Conditions exist that could drive increased refugee outflow if they deteriorate. Monitoring and early humanitarian pre-positioning are warranted.`
-        : `LOW PRESSURE (${(s * 100).toFixed(0)}%) — The model does not see major forced displacement signals in the near term. The country's combination of water security, economic stability, and governance capacity is currently adequate.`,
+      countries plan for arrivals. It is the last link in the chain GFIP investigates:
+      water → instability → displacement.`,
+    how: `Built using Random Forest — an ensemble of decision trees that copes well with
+      refugee data, which is extremely skewed (most countries produce few refugees; a few
+      produce millions). Inputs: last year's refugee outflow (the strongest signal —
+      displacement tends to persist), freshwater per person and its 3-year average, income
+      per person, population, safe-water access, armed conflict in the previous two years
+      (UCDP), and last year's Fragile States Index score. The model predicts log(refugee
+      outflow + 1); the score places that prediction on a scale from the lowest (0) to the
+      highest (100) outflows in the data. It compares countries; it is not a probability.`,
+    interpret: (s) => {
+      const score = `displacement score ${Math.round(s * 100)} of 100`;
+      if (s >= 0.6) return `HIGH — ${score}. The model expects large numbers of refugees to be leaving this country, among the highest outflows in the world.`;
+      if (s >= 0.3) return `MODERATE — ${score}. The model expects a noticeable refugee outflow from this country.`;
+      return `LOW — ${score}. The model expects few refugees to leave this country.`;
+    },
   },
 ];
 
@@ -213,18 +232,18 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
     <div style={{ maxWidth: 800 }}>
       <h2>Risk Forecast — {prediction?.country_name ?? iso3}</h2>
       <p style={{ color: "#555", marginBottom: 16, lineHeight: 1.6 }}>
-        These scores are produced by three independent machine learning models trained on the
-        GFIP Master Panel — 274 countries, data through 2024. Each model was built to answer a specific
-        policy-relevant question about this country's near-term future. The scores are not
-        predictions in the sense of "this will definitely happen" — they are <em>risk signals</em>:
-        the models have learned what patterns preceded past crises and are flagging whether
-        those patterns are present here today.
+        These scores come from three machine learning models trained on the GFIP Master
+        Panel. Each answers one question about this country's near-term future. They are not
+        statements that something will happen — they are <em>risk signals</em>: the models
+        learned which patterns came before past crises, and flag whether those patterns are
+        present in the most recent year of data. Because the data sources publish one to three
+        years late, that year is shown next to the score below.
       </p>
       <p style={{ color: "#777", fontSize: 13, marginBottom: 20, lineHeight: 1.5 }}>
         Together they feed the <strong>Compound Risk Score</strong> — a single 0–100 index
-        that summarises this country's overall water-related vulnerability.
-        A score above 70 warrants urgent attention; 50–70 calls for active monitoring and
-        preventive investment; below 30 indicates the country has healthy buffers.
+        for comparing countries' overall water-related risk. The map colours it as Critical
+        (70+), High (50–70), Elevated (30–50) and Low (under 30). These bands are for
+        comparison; they have not been validated as alarm thresholds.
       </p>
 
       {loading && <p>Loading predictions…</p>}
@@ -270,7 +289,7 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
               {prediction.compound_risk_score.toFixed(1)}
             </div>
             <div style={{ fontSize: 14, color: "#555" }}>
-              Compound Risk Score (0–100) · {prediction.year}
+              Compound Risk Score (0–100) · based on data through {prediction.year - 1}
             </div>
           </div>
 
@@ -315,12 +334,14 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
           <div style={{ background: "#f5f5f5", borderRadius: 8, padding: 16 }}>
             <h3 style={{ margin: "0 0 8px" }}>Compound Risk Score Formula</h3>
             <p style={{ margin: "0 0 8px", fontFamily: "monospace", fontSize: 14 }}>
-              CRS = (Scarcity × 0.30) + (Instability × 0.35) + (Migration × 0.35) × 100
+              CRS = 100 × (0.30 × Scarcity + 0.35 × Instability + 0.35 × Displacement)
             </p>
             <p style={{ margin: 0, fontSize: 13, color: "#555" }}>
-              Each component is normalised to [0, 1] before combining. Instability and
-              migration carry slightly higher weight because they operate fastest and are
-              most relevant to near-term policy response.
+              Each component runs from 0 to 1 before combining. Instability and displacement
+              carry slightly more weight because they move fastest and matter most for
+              near-term response. Because instability is a true probability (most countries are
+              well under 0.2), in practice it moves the compound score less than its weight
+              suggests.
             </p>
           </div>
         </>
