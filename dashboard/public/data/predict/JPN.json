@@ -6,5 +6,76 @@
   "instability_probability": 0.1325,
   "migration_score": 0.2198,
   "compound_risk_score": 24.4,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 0.4049545074597881,
+        "value": 3436.5637386789276,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.012401064153791594,
+        "value": 98.6817861480426,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.012096771847809577,
+        "value": 36238.3294895302,
+        "typical": 6792.13183495565
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 1.4041557167065912,
+        "value": 125125000.0,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.7873825674137334,
+        "value": 36238.3294895302,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.3593699426393141,
+        "value": 98.6817861480426,
+        "typical": 80.6420172046077
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -3.0238541633076967,
+        "value": 63.999999999999986,
+        "typical": 752.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.07073752666823566,
+        "value": 98.6817861480426,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.035672202268615366,
+        "value": 36238.3294895302,
+        "typical": 6792.13183495565
+      }
+    ]
+  }
 }

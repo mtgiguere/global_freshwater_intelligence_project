@@ -6,5 +6,76 @@
   "instability_probability": 0.4707,
   "migration_score": 0.9903,
   "compound_risk_score": 68.3,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -1.9873386091955036,
+        "value": 317.51157824312,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": 0.05751125776489061,
+        "value": -17.922302500547577,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": 0.013774432247082587,
+        "value": 22462199.99999999,
+        "typical": 6916100.0
+      }
+    ],
+    "instability": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.9612086115666898,
+        "value": 317.51157824312,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.6352100577935925,
+        "value": 22462199.99999999,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.6226837921197875,
+        "value": 712.2722782000367,
+        "typical": 6792.13183495565
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "raises",
+        "contribution": 7.4029128774255515,
+        "value": 6559736.000000001,
+        "typical": 752.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.06581272507086396,
+        "value": null,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.04910912834806368,
+        "value": 22462199.99999999,
+        "typical": 6916100.0
+      }
+    ]
+  }
 }

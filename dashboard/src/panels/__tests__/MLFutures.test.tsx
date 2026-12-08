@@ -103,4 +103,37 @@ describe('MLFutures', () => {
     expect(screen.getByText(/scarcity score 78 of 100/i)).not.toHaveTextContent('%')
     expect(screen.getByText(/displacement score 85 of 100/i)).not.toHaveTextContent('%')
   })
+
+  it('explains each score with its top drivers in plain language', async () => {
+    // "Why this score?" — each driver says which way it pushed risk, and shows the
+    // country's value next to the typical country's, in real-world units.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        instability: [
+          { variable: 'grace_lwe_anomaly_cm', effect: 'raises', contribution: 0.3, value: -8.8, typical: -1.9 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="AFG" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(/groundwater/i)
+    expect(screen.getByRole('listitem')).toHaveTextContent(
+      /raises risk.*-8\.8 cm.*typical: -1\.9 cm/i
+    )
+  })
+
+  it('says "no data" for a driver whose input was not reported', async () => {
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        migration: [
+          { variable: 'safe_water_access_pct', effect: 'raises', contribution: 0.1, value: null, typical: 80.6 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="AFG" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(/safe drinking water: no data/i)
+  })
 })

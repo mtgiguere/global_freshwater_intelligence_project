@@ -69,6 +69,8 @@ from src.api.schemas import (
     HypothesisResult,
     TimeSeriesPoint,
 )
+from src.models.explain import VARIABLE_SOURCES, describe_drivers, explain_prediction
+from src.models.features import CORE_INPUTS, trim_to_forecast_year
 
 app = FastAPI(
     title="GFIP API",
@@ -204,12 +206,6 @@ _HYPOTHESIS_RESULTS = [
 ]
 
 
-# The inputs every model depends on. A country-year counts as "observed" only when
-# all three were actually reported; forecasts start from the year after the last
-# observed one (see _run_models) and countries with none are left off the map.
-_CORE_INPUTS = ["renewable_freshwater_percap", "gdp_pc_ppp", "population"]
-
-
 def _load_panel() -> pd.DataFrame | None:
     """Load the Master Panel parquet file if it exists; otherwise return None.
 
@@ -267,12 +263,19 @@ def _load_models() -> dict | None:
         return None
     import joblib
 
-    return {
+    models = {
         "instability": joblib.load(_MODELS_DIR / "instability_model.joblib"),
         "scarcity": joblib.load(_MODELS_DIR / "scarcity_model.joblib"),
         "migration": joblib.load(_MODELS_DIR / "migration_model.joblib"),
         "norm": json.loads((_MODELS_DIR / "normalization_stats.json").read_text()),
     }
+    # Optional: the "typical country today" reference group for explanations
+    # (written by train_all.py). Older model directories don't have it; explanations
+    # then fall back to the training-data average.
+    background_path = _MODELS_DIR / "explain_background.joblib"
+    if background_path.exists():
+        models["background"] = joblib.load(background_path)
+    return models
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -307,7 +310,7 @@ def global_risk() -> list[CountryRisk]:
         for iso3, country_rows in panel.groupby("iso3"):
             # No year with all core inputs observed -> nothing real to score.
             # Leaving the country out makes it grey ("no data") on the map.
-            if country_rows.dropna(subset=_CORE_INPUTS).empty:
+            if country_rows.dropna(subset=CORE_INPUTS).empty:
                 continue
             # World Bank regional aggregates (EUU, ARB, LDC...) use ISO3-like codes
             # but are not countries in ISO 3166-1, so they are not scored.
@@ -553,18 +556,9 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
     from src.models.migration import build_migration_features
     from src.models.scarcity import build_scarcity_features
 
-    # Step 0 — choose the year to forecast from.
-    # The Master Panel runs up to the current calendar year, but the sources publish
-    # 1-3 years late, so a country's most recent rows are blank. The feature builders
-    # zero-fill blanks, so forecasting from a blank row tells the models the country
-    # has a population of 1, an income of $1 and no safe water — and nearly every
-    # country then gets the same score. Instead we forecast from the year just after
-    # the last year in which the core inputs (freshwater, income, population) were
-    # all actually observed: that year's lag-1 features are real data.
-    observed = country_rows.dropna(subset=_CORE_INPUTS)
-    if not observed.empty:
-        forecast_from = int(observed["year"].max()) + 1
-        country_rows = country_rows[country_rows["year"] <= forecast_from]
+    # Step 0 — forecast from the year after the last observed data, not from the
+    # blank current-year rows (see trim_to_forecast_year for why this matters).
+    country_rows = trim_to_forecast_year(country_rows)
 
     # Step 1 — add log-transformed columns (log_freshwater_percap, log_gdp_pc_ppp, etc.)
     # that the model feature builders expect. The transforms are defined in features.py
@@ -630,7 +624,55 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
         migration_score=round(migr_norm, 4),
         compound_risk_score=min(crs, 100.0),
         is_trained=True,
+        drivers=_explain_scores(models, X_scarc, X_instab, X_migr, _unreported(country_rows)),
     )
+
+
+def _unreported(country_rows: pd.DataFrame) -> set[str]:
+    """Variables with no reported value in the year the forecast's lag-1 inputs come from.
+
+    The feature builders zero-fill these, so the models saw a 0. "Why this score?"
+    must say "no data" for them rather than show that 0 as if it were real.
+    """
+    lag1_year = country_rows[country_rows["year"] == country_rows["year"].max() - 1]
+    return {
+        variable
+        for variable, column in VARIABLE_SOURCES.items()
+        if column in lag1_year.columns and lag1_year[column].isna().all()
+    }
+
+
+def _explain_scores(
+    models: dict,
+    X_scarc: pd.DataFrame,
+    X_instab: pd.DataFrame,
+    X_migr: pd.DataFrame,
+    missing: set[str],
+) -> dict[str, list[dict]]:
+    """The top drivers behind each of the three scores ("Why this score?").
+
+    Each model is explained on the same row it predicted from. ``risk_sign`` records
+    which way each model's raw output points: the scarcity model predicts freshwater per
+    person, where more means LESS risk (-1); for the other two, more means more risk (1).
+    Typical values come from training (normalization_stats.json, key "typical").
+    When training saved a reference group, drivers are measured against it.
+    """
+    typical = models["norm"].get("typical", {})
+    # Reference group per model: every country's latest forecast row, saved by
+    # train_all.py, so each driver reads "compared with the typical country today".
+    background = models.get("background", {})
+    explained = {}
+    for name, X, risk_sign in [
+        ("scarcity", X_scarc, -1),
+        ("instability", X_instab, 1),
+        ("migration", X_migr, 1),
+    ]:
+        row = X.iloc[[-1]]
+        contributions = explain_prediction(models[name], row, background=background.get(name))
+        explained[name] = describe_drivers(
+            contributions, row, risk_sign, typical=typical, missing=missing
+        )
+    return explained
 
 
 def _country_name(iso3: str) -> str:

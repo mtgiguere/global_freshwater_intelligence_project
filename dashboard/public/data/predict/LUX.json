@@ -6,5 +6,76 @@
   "instability_probability": 0.0181,
   "migration_score": 0.052,
   "compound_risk_score": 16.7,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -0.44530356262475834,
+        "value": 1531.1520541170398,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.09948240010762674,
+        "value": 107467.18708263706,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": -0.03410427578064627,
+        "value": 653100.0000000003,
+        "typical": 6916100.0
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -1.2313615713219042,
+        "value": 653100.0000000003,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.48263333245064133,
+        "value": 107467.18708263706,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.3656022168212803,
+        "value": -10.03902730890099,
+        "typical": -1.9419215410198487
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -5.147217834284529,
+        "value": 5.0,
+        "typical": 752.0
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.16523172078188508,
+        "value": 653100.0000000003,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.05036910180468112,
+        "value": 99.6457366440271,
+        "typical": 80.6420172046077
+      }
+    ]
+  }
 }

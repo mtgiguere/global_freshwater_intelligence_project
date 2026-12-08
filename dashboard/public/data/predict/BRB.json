@@ -6,5 +6,76 @@
   "instability_probability": 0.0006,
   "migration_score": 0.3151,
   "compound_risk_score": 28.9,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -2.183142000705302,
+        "value": 283.36840017285505,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": -0.025876442056796803,
+        "value": 282299.99999999977,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": -0.011497157320081898,
+        "value": null,
+        "typical": -1.9419215410198487
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -2.1399436814530053,
+        "value": 282299.99999999977,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -1.8099378704026459,
+        "value": 20472.94940486469,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.7315365501563065,
+        "value": null,
+        "typical": -1.9419215410198487
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -1.6547539618518203,
+        "value": 230.99999999999997,
+        "typical": 752.0
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.14572042861953377,
+        "value": 282299.99999999977,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.021801605788059533,
+        "value": 20472.94940486469,
+        "typical": 6792.13183495565
+      }
+    ]
+  }
 }

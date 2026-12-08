@@ -6,5 +6,76 @@
   "instability_probability": 0.0981,
   "migration_score": 0.3126,
   "compound_risk_score": 26.7,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 0.2714838390455952,
+        "value": 3129.699175144232,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": 0.02752470776802511,
+        "value": -6.608524928248576,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.01761082239310781,
+        "value": 6278.785513827601,
+        "typical": 6792.13183495565
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.7576327405503253,
+        "value": 71735299.99999994,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.26294554810854603,
+        "value": 1.0,
+        "typical": null
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.16326722081634215,
+        "value": 3129.699175144232,
+        "typical": 2488.72708535984
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -1.855784682650119,
+        "value": 210.00000000000003,
+        "typical": 752.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.015393098876811563,
+        "value": null,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.008741193609312177,
+        "value": 6278.785513827601,
+        "typical": 6792.13183495565
+      }
+    ]
+  }
 }

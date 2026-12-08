@@ -73,15 +73,19 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+import pycountry
 
 # Resolve paths relative to the repository root regardless of working directory
 _REPO_ROOT = Path(__file__).parents[2]
 _PANEL_PATH = _REPO_ROOT / "data" / "processed" / "master_panel.parquet"
 _MODELS_DIR = _REPO_ROOT / "data" / "models"
 
+from src.models.explain import VARIABLE_SOURCES  # noqa: E402
 from src.models.features import (  # noqa: E402
+    CORE_INPUTS,
     add_log_transforms,
     temporal_train_test_split,
+    trim_to_forecast_year,
 )
 from src.models.instability import (  # noqa: E402
     build_instability_features,
@@ -394,7 +398,58 @@ def train_migration(panel: pd.DataFrame) -> dict:
     }
 
 
-def save_models(scarcity: dict, instability: dict, migration: dict) -> None:
+def _typical_values(panel: pd.DataFrame) -> dict[str, float]:
+    """The typical country's latest value of each model input, in real-world units.
+
+    "Why this score?" shows a country's value next to a typical one ("groundwater
+    -8.8 cm; typical -1.2"). Typical = the median, across countries, of each country's
+    most recent observed value — "the typical country today", which is easier to read
+    than a median over decades of history. Regional aggregates (World Bank codes such
+    as EUU) are excluded because they are not countries.
+
+    Conflict (ucdp_conflict_binary) is not listed: its typical value is simply "no
+    armed conflict", which the dashboard states directly.
+    """
+    countries = panel[panel["iso3"].map(lambda c: pycountry.countries.get(alpha_3=c) is not None)]
+    latest = countries.sort_values("year").groupby("iso3").last()
+    return {
+        variable: float(latest[column].median()) for variable, column in VARIABLE_SOURCES.items()
+    }
+
+
+def _explain_backgrounds(panel: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Each model's "typical country today" reference group for explanations.
+
+    One row per country: the feature row the API forecasts from (the year after the
+    country's last observed core data — see trim_to_forecast_year). "Why this score?"
+    measures each driver against the average prediction over these rows, so a driver
+    reads as "compared with the typical country today" and agrees with the typical
+    values shown next to it. Regional aggregates are excluded.
+    """
+    rows = {"scarcity": [], "instability": [], "migration": []}
+    builders = {
+        "scarcity": build_scarcity_features,
+        "instability": build_instability_features,
+        "migration": build_migration_features,
+    }
+    for iso3, country_rows in panel.groupby("iso3"):
+        if pycountry.countries.get(alpha_3=iso3) is None:
+            continue
+        if country_rows.dropna(subset=CORE_INPUTS).empty:
+            continue
+        trimmed = add_log_transforms(trim_to_forecast_year(country_rows.sort_values("year")))
+        for name, build in builders.items():
+            rows[name].append(build(trimmed).iloc[[-1]])
+    return {name: pd.concat(frames, ignore_index=True) for name, frames in rows.items()}
+
+
+def save_models(
+    scarcity: dict,
+    instability: dict,
+    migration: dict,
+    typical: dict[str, float],
+    backgrounds: dict[str, pd.DataFrame],
+) -> None:
     """Write all model files and normalization stats to data/models/.
 
     Files written:
@@ -456,14 +511,17 @@ def save_models(scarcity: dict, instability: dict, migration: dict) -> None:
     norm_stats = {
         "scarcity": scarcity["norm"],
         "migration": migration["norm"],
+        "typical": typical,
     }
     (_MODELS_DIR / "normalization_stats.json").write_text(json.dumps(norm_stats, indent=2))
+    joblib.dump(backgrounds, _MODELS_DIR / "explain_background.joblib")
 
     print(f"\nAll models saved to {_MODELS_DIR}/")
     print("  instability_model.joblib")
     print("  scarcity_model.joblib")
     print("  migration_model.joblib")
     print("  normalization_stats.json")
+    print("  explain_background.joblib")
     print("\nThe prediction endpoint will now return is_trained=True.")
     print("Restart the API server to pick up the new models.")
 
@@ -471,6 +529,8 @@ def save_models(scarcity: dict, instability: dict, migration: dict) -> None:
 if __name__ == "__main__":
     panel = _load_panel()
     print(f"Panel shape: {panel.shape}  |  Countries: {panel['iso3'].nunique()}")
+    typical = _typical_values(panel)
+    backgrounds = _explain_backgrounds(panel)
 
     panel = _prepare_panel(panel)
 
@@ -478,4 +538,4 @@ if __name__ == "__main__":
     instability = train_instability(panel)
     migration = train_migration(panel)
 
-    save_models(scarcity, instability, migration)
+    save_models(scarcity, instability, migration, typical, backgrounds)

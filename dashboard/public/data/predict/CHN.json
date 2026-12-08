@@ -6,5 +6,76 @@
   "instability_probability": 0.0487,
   "migration_score": 0.8002,
   "compound_risk_score": 43.1,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -0.18672209315880536,
+        "value": 1991.891939738349,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.02553621347149601,
+        "value": 11830.598370349608,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": 0.02138769231398328,
+        "value": 1412174999.9999983,
+        "typical": 6916100.0
+      }
+    ],
+    "instability": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.5282303991151275,
+        "value": 1991.891939738349,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.5134235500270734,
+        "value": 1412174999.9999983,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.31905047640553674,
+        "value": 11830.598370349608,
+        "typical": 6792.13183495565
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "raises",
+        "contribution": 4.822799021750688,
+        "value": 173921.0,
+        "typical": 752.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.07646813538391144,
+        "value": null,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.031120170641224833,
+        "value": 1412174999.9999983,
+        "typical": 6916100.0
+      }
+    ]
+  }
 }

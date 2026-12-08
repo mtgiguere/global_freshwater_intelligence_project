@@ -6,5 +6,76 @@
   "instability_probability": 0.772,
   "migration_score": 0.6499,
   "compound_risk_score": 69.9,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -3.2598782916583513,
+        "value": 96.9018405120293,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.02075573394633466,
+        "value": 7002.6818929635865,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": -0.003296405034543568,
+        "value": 7223799.999999999,
+        "typical": 6916100.0
+      }
+    ],
+    "instability": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 1.4848202563286759,
+        "value": 96.9018405120293,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 1.1634780270024203,
+        "value": -4.572401285410975,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.6263467970665079,
+        "value": 7223799.999999999,
+        "typical": 6916100.0
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "raises",
+        "contribution": 2.5164546987228094,
+        "value": 17810.999999999985,
+        "typical": 752.0
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.1459678802243434,
+        "value": 7223799.999999999,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.12379368625581263,
+        "value": 96.9018405120293,
+        "typical": 2488.72708535984
+      }
+    ]
+  }
 }

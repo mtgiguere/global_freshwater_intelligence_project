@@ -6,5 +6,76 @@
   "instability_probability": 0.0609,
   "migration_score": 0.5594,
   "compound_risk_score": 28.9,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 2.6964142310035824,
+        "value": 37221.116134721095,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.031457546768724566,
+        "value": 638.005183858289,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": -0.012208936463248393,
+        "value": null,
+        "typical": 80.6420172046077
+      }
+    ],
+    "instability": [
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.9266481663650484,
+        "value": 638.005183858289,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.4244289567958913,
+        "value": 37221.116134721095,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.40121068922919223,
+        "value": 5373299.999999996,
+        "typical": 6916100.0
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "raises",
+        "contribution": 1.511117785871029,
+        "value": 5156.0,
+        "typical": 752.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.05344088398152962,
+        "value": 638.005183858289,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.037328897183761,
+        "value": 5373299.999999996,
+        "typical": 6916100.0
+      }
+    ]
+  }
 }

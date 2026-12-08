@@ -40,7 +40,7 @@
  */
 
 import { useEffect, useState } from "react";
-import type { CountryPrediction } from "../api/client";
+import type { CountryPrediction, Driver } from "../api/client";
 import { api } from "../api/client";
 
 /**
@@ -51,8 +51,65 @@ import { api } from "../api/client";
  */
 const TYPICAL_ONSET_RATE = 0.08;
 
+/**
+ * Plain-language name and real-world units for each variable a driver can refer to.
+ * Values arrive from the API already in real units (m³, dollars, people, %).
+ */
+const VARIABLES: Record<string, { label: string; format: (v: number) => string }> = {
+  freshwater_percap: {
+    label: "Renewable freshwater per person",
+    format: v => `${Math.round(v).toLocaleString("en-US")} m³ a year`,
+  },
+  gdp_pc_ppp: {
+    label: "Income per person",
+    format: v => `$${Math.round(v).toLocaleString("en-US")}`,
+  },
+  population: {
+    label: "Population",
+    format: v => (v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : Math.round(v).toLocaleString("en-US")),
+  },
+  safe_water_access_pct: {
+    label: "Share of people with safe drinking water",
+    format: v => `${Math.round(v)}%`,
+  },
+  grace_lwe_anomaly_cm: {
+    label: "Groundwater and stored water (GRACE satellites, change vs. 2004–2009)",
+    format: v => `${v.toFixed(1)} cm`,
+  },
+  fsi_score: {
+    label: "Fragile States Index (0 = stable, 120 = most fragile)",
+    format: v => v.toFixed(1),
+  },
+  refugee_outflow: {
+    label: "Refugees who had left the country (latest year)",
+    format: v => `${Math.round(v).toLocaleString("en-US")} people`,
+  },
+  ucdp_conflict_binary: {
+    label: "Armed conflict in the previous two years",
+    format: v => (v > 0 ? "yes" : "no"),
+  },
+};
+
+/** One line of "Why this score?": direction, what, this country's value vs. typical. */
+function DriverLine({ driver }: { driver: Driver }) {
+  const variable = VARIABLES[driver.variable] ?? { label: driver.variable, format: String };
+  const value = driver.value === null ? "no data" : variable.format(driver.value);
+  const typical = driver.typical === null ? "" : ` (typical: ${variable.format(driver.typical)})`;
+  const arrow = driver.effect === "raises" ? "▲ raises risk" : "▼ lowers risk";
+  return (
+    <li style={{ margin: "2px 0" }}>
+      <strong style={{ color: driver.effect === "raises" ? "#b71c1c" : "#2e7d32" }}>{arrow}</strong>
+      {" — "}
+      {variable.label}: {value}
+      {typical}
+    </li>
+  );
+}
+
 const MODELS: Array<{
   key: keyof CountryPrediction;
+  /** Key of this model in prediction.drivers. */
+  driversKey: string;
   label: string;
   method: string;
   predicts: string;
@@ -63,6 +120,7 @@ const MODELS: Array<{
 }> = [
   {
     key: "scarcity_score",
+    driversKey: "scarcity",
     label: "Water Scarcity Forecast",
     method: "Gradient Boosting Regression",
     predicts: "log(freshwater per capita) 5 years ahead",
@@ -92,6 +150,7 @@ const MODELS: Array<{
   },
   {
     key: "instability_probability",
+    driversKey: "instability",
     label: "Political Instability Forecast",
     method: "XGBoost Binary Classifier",
     predicts: "P(FSI jump >5 pts OR new conflict within 3 years)",
@@ -128,6 +187,7 @@ const MODELS: Array<{
   },
   {
     key: "migration_score",
+    driversKey: "migration",
     label: "Displacement Pressure Forecast",
     method: "Random Forest Regression",
     predicts: "log(refugee outflow + 1)",
@@ -309,6 +369,23 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
                     background: "#fafafa", padding: "8px 10px", borderRadius: 4, lineHeight: 1.6 }}>
                     {m.interpret(score)}
                   </p>
+                  {/* "Why this score?" — the inputs that moved this country's prediction
+                      most, measured against the typical country today (SHAP values). */}
+                  {prediction.drivers?.[m.driversKey] && (
+                    <div style={{ fontSize: 13, color: "#333", margin: "0 0 10px" }}>
+                      <strong>Why this score?</strong>{" "}
+                      <span style={{ color: "#777" }}>
+                        The inputs that moved this country's score most, compared with the
+                        typical country today. These are patterns the model learned from past
+                        data, not proven causes.
+                      </span>
+                      <ul style={{ margin: "4px 0 0", paddingLeft: 20, lineHeight: 1.6 }}>
+                        {prediction.drivers[m.driversKey].map(d => (
+                          <DriverLine key={d.variable} driver={d} />
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   {/* Method and technical detail — for researchers, tucked away */}
                   <details style={{ fontSize: 13 }}>
                     <summary style={{ cursor: "pointer", color: "#1a3a5c", fontWeight: 600 }}>

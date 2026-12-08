@@ -174,6 +174,26 @@ export interface CountryPrediction {
   compound_risk_score: number;
   /** False when the API is returning synthetic CI fallback data rather than real model output. */
   is_trained: boolean;
+  /**
+   * "Why this score?" — per model ('scarcity', 'instability', 'migration'), the inputs
+   * that moved this country's prediction most (SHAP values; see src/models/explain.py).
+   * Present only for real trained models.
+   */
+  drivers?: Record<string, Driver[]>;
+}
+
+/** One input that moved a country's score, measured against the typical country today. */
+export interface Driver {
+  /** Real-world variable, e.g. 'gdp_pc_ppp'. */
+  variable: string;
+  /** Which way this input pushed RISK. */
+  effect: 'raises' | 'lowers';
+  /** Size of the push, in the model's own output units (used only for ordering). */
+  contribution: number;
+  /** This country's latest value in real-world units; null when not reported. */
+  value: number | null;
+  /** The typical (median) country's latest value; null when not applicable. */
+  typical: number | null;
 }
 
 /**
