@@ -3,8 +3,8 @@
   "country_name": "Dominican Republic",
   "year": 2023,
   "scarcity_score": 0.4393,
-  "instability_probability": 0.0347,
+  "instability_probability": 0.0329,
   "migration_score": 0.4024,
-  "compound_risk_score": 28.5,
+  "compound_risk_score": 28.4,
   "is_trained": true
 }

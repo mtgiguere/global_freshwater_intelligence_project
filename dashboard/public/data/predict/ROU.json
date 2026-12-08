@@ -3,8 +3,8 @@
   "country_name": "Romania",
   "year": 2023,
   "scarcity_score": 0.4319,
-  "instability_probability": 0.0655,
+  "instability_probability": 0.0402,
   "migration_score": 0.523,
-  "compound_risk_score": 33.6,
+  "compound_risk_score": 32.7,
   "is_trained": true
 }

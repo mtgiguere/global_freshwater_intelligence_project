@@ -3,8 +3,8 @@
   "country_name": "Trinidad and Tobago",
   "year": 2023,
   "scarcity_score": 0.4177,
-  "instability_probability": 0.0028,
+  "instability_probability": 0.0054,
   "migration_score": 0.3419,
-  "compound_risk_score": 24.6,
+  "compound_risk_score": 24.7,
   "is_trained": true
 }

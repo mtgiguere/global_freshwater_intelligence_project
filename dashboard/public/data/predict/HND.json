@@ -3,8 +3,8 @@
   "country_name": "Honduras",
   "year": 2023,
   "scarcity_score": 0.3359,
-  "instability_probability": 0.0779,
+  "instability_probability": 0.0359,
   "migration_score": 0.7171,
-  "compound_risk_score": 37.9,
+  "compound_risk_score": 36.4,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Luxembourg",
   "year": 2023,
   "scarcity_score": 0.4735,
-  "instability_probability": 0.0123,
+  "instability_probability": 0.0181,
   "migration_score": 0.052,
-  "compound_risk_score": 16.5,
+  "compound_risk_score": 16.7,
   "is_trained": true
 }

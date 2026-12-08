@@ -3,7 +3,7 @@
   "country_name": "Finland",
   "year": 2023,
   "scarcity_score": 0.2773,
-  "instability_probability": 0.0127,
+  "instability_probability": 0.0125,
   "migration_score": 0.0391,
   "compound_risk_score": 10.1,
   "is_trained": true

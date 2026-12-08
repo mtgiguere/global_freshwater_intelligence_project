@@ -3,8 +3,8 @@
   "country_name": "Bolivia, Plurinational State of",
   "year": 2023,
   "scarcity_score": 0.2662,
-  "instability_probability": 0.1295,
+  "instability_probability": 0.0829,
   "migration_score": 0.3726,
-  "compound_risk_score": 25.6,
+  "compound_risk_score": 23.9,
   "is_trained": true
 }

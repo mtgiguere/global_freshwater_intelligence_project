@@ -3,8 +3,8 @@
   "country_name": "Algeria",
   "year": 2023,
   "scarcity_score": 0.6021,
-  "instability_probability": 0.3091,
+  "instability_probability": 0.273,
   "migration_score": 0.5688,
-  "compound_risk_score": 48.8,
+  "compound_risk_score": 47.5,
   "is_trained": true
 }

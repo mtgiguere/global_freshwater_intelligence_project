@@ -3,8 +3,8 @@
   "country_name": "Lao People's Democratic Republic",
   "year": 2023,
   "scarcity_score": 0.2647,
-  "instability_probability": 0.0379,
+  "instability_probability": 0.0609,
   "migration_score": 0.5596,
-  "compound_risk_score": 28.9,
+  "compound_risk_score": 29.7,
   "is_trained": true
 }

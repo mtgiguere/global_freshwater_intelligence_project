@@ -3,8 +3,8 @@
   "country_name": "Uzbekistan",
   "year": 2023,
   "scarcity_score": 0.554,
-  "instability_probability": 0.3844,
+  "instability_probability": 0.3467,
   "migration_score": 0.5406,
-  "compound_risk_score": 49.0,
+  "compound_risk_score": 47.7,
   "is_trained": true
 }

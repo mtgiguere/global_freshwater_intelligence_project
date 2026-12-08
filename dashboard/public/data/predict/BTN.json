@@ -3,8 +3,8 @@
   "country_name": "Bhutan",
   "year": 2023,
   "scarcity_score": 0.1611,
-  "instability_probability": 0.0136,
+  "instability_probability": 0.0175,
   "migration_score": 0.5274,
-  "compound_risk_score": 23.8,
+  "compound_risk_score": 23.9,
   "is_trained": true
 }

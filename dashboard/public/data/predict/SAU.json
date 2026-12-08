@@ -3,8 +3,8 @@
   "country_name": "Saudi Arabia",
   "year": 2023,
   "scarcity_score": 0.7083,
-  "instability_probability": 0.0626,
+  "instability_probability": 0.0655,
   "migration_score": 0.4629,
-  "compound_risk_score": 39.6,
+  "compound_risk_score": 39.7,
   "is_trained": true
 }

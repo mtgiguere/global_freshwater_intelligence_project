@@ -3,8 +3,8 @@
   "country_name": "Croatia",
   "year": 2023,
   "scarcity_score": 0.3229,
-  "instability_probability": 0.0186,
+  "instability_probability": 0.0141,
   "migration_score": 0.6121,
-  "compound_risk_score": 31.8,
+  "compound_risk_score": 31.6,
   "is_trained": true
 }

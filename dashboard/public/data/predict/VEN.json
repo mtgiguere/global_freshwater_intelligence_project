@@ -3,8 +3,8 @@
   "country_name": "Venezuela, Bolivarian Republic of",
   "year": 2023,
   "scarcity_score": 0.2545,
-  "instability_probability": 0.1255,
+  "instability_probability": 0.1966,
   "migration_score": 0.8023,
-  "compound_risk_score": 40.1,
+  "compound_risk_score": 42.6,
   "is_trained": true
 }

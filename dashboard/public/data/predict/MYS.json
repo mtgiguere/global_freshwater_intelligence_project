@@ -3,8 +3,8 @@
   "country_name": "Malaysia",
   "year": 2023,
   "scarcity_score": 0.2898,
-  "instability_probability": 0.2122,
+  "instability_probability": 0.4333,
   "migration_score": 0.4479,
-  "compound_risk_score": 31.8,
+  "compound_risk_score": 39.5,
   "is_trained": true
 }

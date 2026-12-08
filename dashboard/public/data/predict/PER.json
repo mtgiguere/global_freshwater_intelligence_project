@@ -3,8 +3,8 @@
   "country_name": "Peru",
   "year": 2023,
   "scarcity_score": 0.2149,
-  "instability_probability": 0.1392,
+  "instability_probability": 0.152,
   "migration_score": 0.5291,
-  "compound_risk_score": 29.8,
+  "compound_risk_score": 30.3,
   "is_trained": true
 }

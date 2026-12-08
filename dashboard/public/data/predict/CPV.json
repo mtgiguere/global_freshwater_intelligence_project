@@ -3,8 +3,8 @@
   "country_name": "Cabo Verde",
   "year": 2023,
   "scarcity_score": 0.5359,
-  "instability_probability": 0.0544,
+  "instability_probability": 0.0479,
   "migration_score": 0.1223,
-  "compound_risk_score": 22.3,
+  "compound_risk_score": 22.0,
   "is_trained": true
 }

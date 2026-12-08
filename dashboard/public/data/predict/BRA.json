@@ -3,8 +3,8 @@
   "country_name": "Brazil",
   "year": 2023,
   "scarcity_score": 0.2543,
-  "instability_probability": 0.1586,
+  "instability_probability": 0.3077,
   "migration_score": 0.5041,
-  "compound_risk_score": 30.8,
+  "compound_risk_score": 36.0,
   "is_trained": true
 }

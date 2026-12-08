@@ -3,8 +3,8 @@
   "country_name": "Burkina Faso",
   "year": 2023,
   "scarcity_score": 0.5414,
-  "instability_probability": 0.2002,
+  "instability_probability": 0.1841,
   "migration_score": 0.6661,
-  "compound_risk_score": 46.6,
+  "compound_risk_score": 46.0,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Tanzania, United Republic of",
   "year": 2023,
   "scarcity_score": 0.4812,
-  "instability_probability": 0.0781,
+  "instability_probability": 0.1345,
   "migration_score": 0.3933,
-  "compound_risk_score": 30.9,
+  "compound_risk_score": 32.9,
   "is_trained": true
 }

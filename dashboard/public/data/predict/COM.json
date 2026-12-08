@@ -3,8 +3,8 @@
   "country_name": "Comoros",
   "year": 2023,
   "scarcity_score": 0.4759,
-  "instability_probability": 0.0526,
+  "instability_probability": 0.0427,
   "migration_score": 0.4534,
-  "compound_risk_score": 32.0,
+  "compound_risk_score": 31.6,
   "is_trained": true
 }

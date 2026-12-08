@@ -3,8 +3,8 @@
   "country_name": "Jamaica",
   "year": 2023,
   "scarcity_score": 0.3964,
-  "instability_probability": 0.0308,
+  "instability_probability": 0.0353,
   "migration_score": 0.452,
-  "compound_risk_score": 28.8,
+  "compound_risk_score": 28.9,
   "is_trained": true
 }

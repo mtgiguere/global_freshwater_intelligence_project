@@ -3,8 +3,8 @@
   "country_name": "Korea, Republic of",
   "year": 2023,
   "scarcity_score": 0.4787,
-  "instability_probability": 0.047,
+  "instability_probability": 0.0518,
   "migration_score": 0.2974,
-  "compound_risk_score": 26.4,
+  "compound_risk_score": 26.6,
   "is_trained": true
 }

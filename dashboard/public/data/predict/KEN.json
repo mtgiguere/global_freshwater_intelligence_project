@@ -3,8 +3,8 @@
   "country_name": "Kenya",
   "year": 2023,
   "scarcity_score": 0.5756,
-  "instability_probability": 0.1543,
+  "instability_probability": 0.1735,
   "migration_score": 0.5702,
-  "compound_risk_score": 42.6,
+  "compound_risk_score": 43.3,
   "is_trained": true
 }

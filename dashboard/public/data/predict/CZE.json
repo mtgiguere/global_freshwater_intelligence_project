@@ -3,8 +3,8 @@
   "country_name": "Czechia",
   "year": 2023,
   "scarcity_score": 0.4775,
-  "instability_probability": 0.0089,
+  "instability_probability": 0.0206,
   "migration_score": 0.3908,
-  "compound_risk_score": 28.3,
+  "compound_risk_score": 28.7,
   "is_trained": true
 }

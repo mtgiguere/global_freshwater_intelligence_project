@@ -3,8 +3,8 @@
   "country_name": "France",
   "year": 2023,
   "scarcity_score": 0.413,
-  "instability_probability": 0.1562,
+  "instability_probability": 0.1594,
   "migration_score": 0.2198,
-  "compound_risk_score": 25.6,
+  "compound_risk_score": 25.7,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Albania",
   "year": 2023,
   "scarcity_score": 0.3152,
-  "instability_probability": 0.0215,
+  "instability_probability": 0.0288,
   "migration_score": 0.6443,
-  "compound_risk_score": 32.8,
+  "compound_risk_score": 33.0,
   "is_trained": true
 }

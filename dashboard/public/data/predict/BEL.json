@@ -3,8 +3,8 @@
   "country_name": "Belgium",
   "year": 2023,
   "scarcity_score": 0.4926,
-  "instability_probability": 0.0797,
+  "instability_probability": 0.135,
   "migration_score": 0.1811,
-  "compound_risk_score": 23.9,
+  "compound_risk_score": 25.8,
   "is_trained": true
 }

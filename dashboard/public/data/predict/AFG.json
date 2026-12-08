@@ -3,8 +3,8 @@
   "country_name": "Afghanistan",
   "year": 2023,
   "scarcity_score": 0.4878,
-  "instability_probability": 0.168,
+  "instability_probability": 0.1143,
   "migration_score": 0.9788,
-  "compound_risk_score": 54.8,
+  "compound_risk_score": 52.9,
   "is_trained": true
 }

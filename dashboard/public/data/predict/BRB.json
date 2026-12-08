@@ -3,7 +3,7 @@
   "country_name": "Barbados",
   "year": 2023,
   "scarcity_score": 0.5963,
-  "instability_probability": 0.0008,
+  "instability_probability": 0.0006,
   "migration_score": 0.3151,
   "compound_risk_score": 28.9,
   "is_trained": true

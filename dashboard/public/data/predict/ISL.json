@@ -3,8 +3,8 @@
   "country_name": "Iceland",
   "year": 2023,
   "scarcity_score": 0.0588,
-  "instability_probability": 0.0509,
+  "instability_probability": 0.1796,
   "migration_score": 0.0324,
-  "compound_risk_score": 4.7,
+  "compound_risk_score": 9.2,
   "is_trained": true
 }

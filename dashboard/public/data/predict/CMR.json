@@ -3,8 +3,8 @@
   "country_name": "Cameroon",
   "year": 2023,
   "scarcity_score": 0.333,
-  "instability_probability": 0.0328,
+  "instability_probability": 0.0511,
   "migration_score": 0.7757,
-  "compound_risk_score": 38.3,
+  "compound_risk_score": 38.9,
   "is_trained": true
 }

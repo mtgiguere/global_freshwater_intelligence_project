@@ -3,7 +3,7 @@
   "country_name": "Nepal",
   "year": 2023,
   "scarcity_score": 0.3615,
-  "instability_probability": 0.1412,
+  "instability_probability": 0.141,
   "migration_score": 0.5667,
   "compound_risk_score": 35.6,
   "is_trained": true

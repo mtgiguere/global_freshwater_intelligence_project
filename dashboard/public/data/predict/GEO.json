@@ -3,8 +3,8 @@
   "country_name": "Georgia",
   "year": 2023,
   "scarcity_score": 0.2915,
-  "instability_probability": 0.0178,
+  "instability_probability": 0.0222,
   "migration_score": 0.6073,
-  "compound_risk_score": 30.6,
+  "compound_risk_score": 30.8,
   "is_trained": true
 }

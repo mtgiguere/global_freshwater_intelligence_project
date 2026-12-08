@@ -3,8 +3,8 @@
   "country_name": "Oman",
   "year": 2023,
   "scarcity_score": 0.5878,
-  "instability_probability": 0.0752,
+  "instability_probability": 0.0487,
   "migration_score": 0.2188,
-  "compound_risk_score": 27.9,
+  "compound_risk_score": 27.0,
   "is_trained": true
 }

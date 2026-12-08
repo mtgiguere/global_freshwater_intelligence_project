@@ -3,8 +3,8 @@
   "country_name": "Greece",
   "year": 2023,
   "scarcity_score": 0.3674,
-  "instability_probability": 0.0065,
+  "instability_probability": 0.0166,
   "migration_score": 0.2722,
-  "compound_risk_score": 20.8,
+  "compound_risk_score": 21.1,
   "is_trained": true
 }

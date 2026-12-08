@@ -3,8 +3,8 @@
   "country_name": "South Africa",
   "year": 2023,
   "scarcity_score": 0.5219,
-  "instability_probability": 0.0962,
+  "instability_probability": 0.0667,
   "migration_score": 0.3943,
-  "compound_risk_score": 32.8,
+  "compound_risk_score": 31.8,
   "is_trained": true
 }

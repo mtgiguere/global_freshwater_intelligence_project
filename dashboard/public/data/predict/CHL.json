@@ -3,8 +3,8 @@
   "country_name": "Chile",
   "year": 2023,
   "scarcity_score": 0.2177,
-  "instability_probability": 0.101,
+  "instability_probability": 0.2854,
   "migration_score": 0.4481,
-  "compound_risk_score": 25.8,
+  "compound_risk_score": 32.2,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Liberia",
   "year": 2023,
   "scarcity_score": 0.2383,
-  "instability_probability": 0.0915,
+  "instability_probability": 0.0609,
   "migration_score": 0.5594,
-  "compound_risk_score": 29.9,
+  "compound_risk_score": 28.9,
   "is_trained": true
 }

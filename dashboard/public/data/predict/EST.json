@@ -3,8 +3,8 @@
   "country_name": "Estonia",
   "year": 2023,
   "scarcity_score": 0.3265,
-  "instability_probability": 0.0037,
+  "instability_probability": 0.0211,
   "migration_score": 0.2109,
-  "compound_risk_score": 17.3,
+  "compound_risk_score": 17.9,
   "is_trained": true
 }

@@ -3,7 +3,7 @@
   "country_name": "Brunei Darussalam",
   "year": 2023,
   "scarcity_score": 0.2831,
-  "instability_probability": 0.0033,
+  "instability_probability": 0.0034,
   "migration_score": 0.0311,
   "compound_risk_score": 9.7,
   "is_trained": true

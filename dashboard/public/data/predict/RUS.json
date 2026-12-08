@@ -3,8 +3,8 @@
   "country_name": "Russian Federation",
   "year": 2023,
   "scarcity_score": 0.2448,
-  "instability_probability": 0.0457,
+  "instability_probability": 0.0522,
   "migration_score": 0.7394,
-  "compound_risk_score": 34.8,
+  "compound_risk_score": 35.1,
   "is_trained": true
 }

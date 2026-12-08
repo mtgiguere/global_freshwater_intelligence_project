@@ -3,8 +3,8 @@
   "country_name": "Niger",
   "year": 2023,
   "scarcity_score": 0.6477,
-  "instability_probability": 0.1697,
+  "instability_probability": 0.2618,
   "migration_score": 0.6705,
-  "compound_risk_score": 48.8,
+  "compound_risk_score": 52.1,
   "is_trained": true
 }

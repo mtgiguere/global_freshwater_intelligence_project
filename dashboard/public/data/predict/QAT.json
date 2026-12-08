@@ -3,8 +3,8 @@
   "country_name": "Qatar",
   "year": 2023,
   "scarcity_score": 0.7907,
-  "instability_probability": 0.0654,
+  "instability_probability": 0.0244,
   "migration_score": 0.2048,
-  "compound_risk_score": 33.2,
+  "compound_risk_score": 31.7,
   "is_trained": true
 }

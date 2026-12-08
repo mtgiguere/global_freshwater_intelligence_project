@@ -3,8 +3,8 @@
   "country_name": "Zambia",
   "year": 2023,
   "scarcity_score": 0.4023,
-  "instability_probability": 0.1181,
+  "instability_probability": 0.186,
   "migration_score": 0.3421,
-  "compound_risk_score": 28.2,
+  "compound_risk_score": 30.6,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Singapore",
   "year": 2023,
   "scarcity_score": 0.6699,
-  "instability_probability": 0.0153,
+  "instability_probability": 0.0189,
   "migration_score": 0.1819,
-  "compound_risk_score": 27.0,
+  "compound_risk_score": 27.1,
   "is_trained": true
 }

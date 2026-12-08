@@ -3,8 +3,8 @@
   "country_name": "Armenia",
   "year": 2023,
   "scarcity_score": 0.4312,
-  "instability_probability": 0.0108,
+  "instability_probability": 0.0225,
   "migration_score": 0.6138,
-  "compound_risk_score": 34.8,
+  "compound_risk_score": 35.2,
   "is_trained": true
 }

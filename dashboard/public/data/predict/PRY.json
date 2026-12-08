@@ -3,8 +3,8 @@
   "country_name": "Paraguay",
   "year": 2023,
   "scarcity_score": 0.2865,
-  "instability_probability": 0.0114,
+  "instability_probability": 0.0136,
   "migration_score": 0.3031,
-  "compound_risk_score": 19.6,
+  "compound_risk_score": 19.7,
   "is_trained": true
 }

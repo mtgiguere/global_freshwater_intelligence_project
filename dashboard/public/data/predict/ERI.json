@@ -3,8 +3,8 @@
   "country_name": "Eritrea",
   "year": 2012,
   "scarcity_score": 0.5078,
-  "instability_probability": 0.1679,
+  "instability_probability": 0.1846,
   "migration_score": 0.8271,
-  "compound_risk_score": 50.1,
+  "compound_risk_score": 50.6,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Canada",
   "year": 2023,
   "scarcity_score": 0.1831,
-  "instability_probability": 0.0466,
+  "instability_probability": 0.0817,
   "migration_score": 0.308,
-  "compound_risk_score": 17.9,
+  "compound_risk_score": 19.1,
   "is_trained": true
 }

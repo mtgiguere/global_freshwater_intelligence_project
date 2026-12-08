@@ -3,8 +3,8 @@
   "country_name": "Suriname",
   "year": 2023,
   "scarcity_score": 0.1267,
-  "instability_probability": 0.042,
+  "instability_probability": 0.0255,
   "migration_score": 0.1871,
-  "compound_risk_score": 11.8,
+  "compound_risk_score": 11.2,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Turkmenistan",
   "year": 2023,
   "scarcity_score": 0.62,
-  "instability_probability": 0.2882,
+  "instability_probability": 0.262,
   "migration_score": 0.4836,
-  "compound_risk_score": 45.6,
+  "compound_risk_score": 44.7,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Zimbabwe",
   "year": 2023,
   "scarcity_score": 0.5237,
-  "instability_probability": 0.3514,
+  "instability_probability": 0.4567,
   "migration_score": 0.5666,
-  "compound_risk_score": 47.8,
+  "compound_risk_score": 51.5,
   "is_trained": true
 }

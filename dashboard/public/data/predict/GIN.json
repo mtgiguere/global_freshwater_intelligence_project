@@ -3,8 +3,8 @@
   "country_name": "Guinea",
   "year": 2023,
   "scarcity_score": 0.3003,
-  "instability_probability": 0.0947,
+  "instability_probability": 0.131,
   "migration_score": 0.6703,
-  "compound_risk_score": 35.8,
+  "compound_risk_score": 37.1,
   "is_trained": true
 }

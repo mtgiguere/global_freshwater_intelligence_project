@@ -14,10 +14,22 @@ def test_unhcr_rows_are_labelled_with_iso3_not_unhcr_country_codes():
     (coo_iso). Labelling by the code we requested put Egypt's refugees under the
     UAE and lost Sudan (UNHCR "SUD") entirely."""
     items = [
-        {"year": 2022, "coo": "ARE", "coo_iso": "EGY", "refugees": 24390,
-         "idps": "0", "asylum_seekers": 27834},
-        {"year": 2022, "coo": "SUD", "coo_iso": "SDN", "refugees": 837188,
-         "idps": 3553000, "asylum_seekers": 70000},
+        {
+            "year": 2022,
+            "coo": "ARE",
+            "coo_iso": "EGY",
+            "refugees": 24390,
+            "idps": "0",
+            "asylum_seekers": 27834,
+        },
+        {
+            "year": 2022,
+            "coo": "SUD",
+            "coo_iso": "SDN",
+            "refugees": 837188,
+            "idps": 3553000,
+            "asylum_seekers": 70000,
+        },
     ]
     rows = _items_to_rows(items)
     assert [(r["Country"], r["Refugees"]) for r in rows] == [("EGY", 24390), ("SDN", 837188)]

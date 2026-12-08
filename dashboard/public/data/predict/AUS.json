@@ -3,8 +3,8 @@
   "country_name": "Australia",
   "year": 2023,
   "scarcity_score": 0.2808,
-  "instability_probability": 0.1887,
+  "instability_probability": 0.2801,
   "migration_score": 0.1976,
-  "compound_risk_score": 21.9,
+  "compound_risk_score": 25.1,
   "is_trained": true
 }

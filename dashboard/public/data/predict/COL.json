@@ -3,8 +3,8 @@
   "country_name": "Colombia",
   "year": 2023,
   "scarcity_score": 0.2266,
-  "instability_probability": 0.0648,
+  "instability_probability": 0.0857,
   "migration_score": 0.7591,
-  "compound_risk_score": 35.6,
+  "compound_risk_score": 36.4,
   "is_trained": true
 }

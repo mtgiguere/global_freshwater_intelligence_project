@@ -3,8 +3,8 @@
   "country_name": "Indonesia",
   "year": 2023,
   "scarcity_score": 0.3495,
-  "instability_probability": 0.0448,
+  "instability_probability": 0.0326,
   "migration_score": 0.5985,
-  "compound_risk_score": 33.0,
+  "compound_risk_score": 32.6,
   "is_trained": true
 }

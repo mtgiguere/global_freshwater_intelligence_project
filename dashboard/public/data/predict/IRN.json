@@ -3,8 +3,8 @@
   "country_name": "Iran, Islamic Republic of",
   "year": 2023,
   "scarcity_score": 0.4681,
-  "instability_probability": 0.3008,
+  "instability_probability": 0.3538,
   "migration_score": 0.7591,
-  "compound_risk_score": 51.1,
+  "compound_risk_score": 53.0,
   "is_trained": true
 }

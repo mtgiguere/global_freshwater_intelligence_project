@@ -3,8 +3,8 @@
   "country_name": "Namibia",
   "year": 2023,
   "scarcity_score": 0.4407,
-  "instability_probability": 0.0521,
+  "instability_probability": 0.0735,
   "migration_score": 0.344,
-  "compound_risk_score": 27.1,
+  "compound_risk_score": 27.8,
   "is_trained": true
 }

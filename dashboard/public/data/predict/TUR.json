@@ -3,8 +3,8 @@
   "country_name": "Türkiye",
   "year": 2023,
   "scarcity_score": 0.4221,
-  "instability_probability": 0.1254,
+  "instability_probability": 0.1454,
   "migration_score": 0.7508,
-  "compound_risk_score": 43.3,
+  "compound_risk_score": 44.0,
   "is_trained": true
 }

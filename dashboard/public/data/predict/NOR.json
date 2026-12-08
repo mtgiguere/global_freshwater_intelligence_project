@@ -3,8 +3,8 @@
   "country_name": "Norway",
   "year": 2023,
   "scarcity_score": 0.1867,
-  "instability_probability": 0.0774,
+  "instability_probability": 0.0726,
   "migration_score": 0.0544,
-  "compound_risk_score": 10.2,
+  "compound_risk_score": 10.0,
   "is_trained": true
 }

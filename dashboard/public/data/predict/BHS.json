@@ -3,8 +3,8 @@
   "country_name": "Bahamas",
   "year": 2023,
   "scarcity_score": 0.458,
-  "instability_probability": 0.0029,
+  "instability_probability": 0.0051,
   "migration_score": 0.3987,
-  "compound_risk_score": 27.8,
+  "compound_risk_score": 27.9,
   "is_trained": true
 }

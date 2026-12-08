@@ -3,8 +3,8 @@
   "country_name": "Côte d'Ivoire",
   "year": 2023,
   "scarcity_score": 0.4292,
-  "instability_probability": 0.0343,
+  "instability_probability": 0.0693,
   "migration_score": 0.6506,
-  "compound_risk_score": 36.8,
+  "compound_risk_score": 38.1,
   "is_trained": true
 }

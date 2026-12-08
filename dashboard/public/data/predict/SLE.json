@@ -3,8 +3,8 @@
   "country_name": "Sierra Leone",
   "year": 2023,
   "scarcity_score": 0.2829,
-  "instability_probability": 0.2037,
+  "instability_probability": 0.1532,
   "migration_score": 0.5665,
-  "compound_risk_score": 35.4,
+  "compound_risk_score": 33.7,
   "is_trained": true
 }

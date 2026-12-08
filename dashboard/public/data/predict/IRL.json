@@ -3,8 +3,8 @@
   "country_name": "Ireland",
   "year": 2023,
   "scarcity_score": 0.3276,
-  "instability_probability": 0.1172,
+  "instability_probability": 0.0597,
   "migration_score": 0.1113,
-  "compound_risk_score": 17.8,
+  "compound_risk_score": 15.8,
   "is_trained": true
 }

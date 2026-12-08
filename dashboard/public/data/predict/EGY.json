@@ -3,8 +3,8 @@
   "country_name": "Egypt",
   "year": 2023,
   "scarcity_score": 0.8309,
-  "instability_probability": 0.3304,
+  "instability_probability": 0.4078,
   "migration_score": 0.6673,
-  "compound_risk_score": 59.8,
+  "compound_risk_score": 62.6,
   "is_trained": true
 }

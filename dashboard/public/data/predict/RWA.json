@@ -3,8 +3,8 @@
   "country_name": "Rwanda",
   "year": 2023,
   "scarcity_score": 0.5315,
-  "instability_probability": 0.1635,
+  "instability_probability": 0.1578,
   "migration_score": 0.8398,
-  "compound_risk_score": 51.1,
+  "compound_risk_score": 50.9,
   "is_trained": true
 }

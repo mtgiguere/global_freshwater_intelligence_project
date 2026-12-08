@@ -3,8 +3,8 @@
   "country_name": "Nicaragua",
   "year": 2023,
   "scarcity_score": 0.2708,
-  "instability_probability": 0.1103,
+  "instability_probability": 0.0599,
   "migration_score": 0.619,
-  "compound_risk_score": 33.6,
+  "compound_risk_score": 31.9,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Nigeria",
   "year": 2023,
   "scarcity_score": 0.4983,
-  "instability_probability": 0.0487,
+  "instability_probability": 0.0559,
   "migration_score": 0.8512,
-  "compound_risk_score": 46.4,
+  "compound_risk_score": 46.7,
   "is_trained": true
 }

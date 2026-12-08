@@ -3,8 +3,8 @@
   "country_name": "Uganda",
   "year": 2023,
   "scarcity_score": 0.5162,
-  "instability_probability": 0.1909,
+  "instability_probability": 0.1633,
   "migration_score": 0.5697,
-  "compound_risk_score": 42.1,
+  "compound_risk_score": 41.1,
   "is_trained": true
 }

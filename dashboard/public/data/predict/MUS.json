@@ -3,8 +3,8 @@
   "country_name": "Mauritius",
   "year": 2023,
   "scarcity_score": 0.4399,
-  "instability_probability": 0.005,
+  "instability_probability": 0.008,
   "migration_score": 0.3134,
-  "compound_risk_score": 24.3,
+  "compound_risk_score": 24.4,
   "is_trained": true
 }

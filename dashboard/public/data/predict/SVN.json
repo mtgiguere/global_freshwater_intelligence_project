@@ -3,8 +3,8 @@
   "country_name": "Slovenia",
   "year": 2023,
   "scarcity_score": 0.328,
-  "instability_probability": 0.0097,
+  "instability_probability": 0.014,
   "migration_score": 0.0634,
-  "compound_risk_score": 12.4,
+  "compound_risk_score": 12.5,
   "is_trained": true
 }

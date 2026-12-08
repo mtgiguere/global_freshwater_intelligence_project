@@ -3,8 +3,8 @@
   "country_name": "Thailand",
   "year": 2023,
   "scarcity_score": 0.4102,
-  "instability_probability": 0.1062,
+  "instability_probability": 0.0981,
   "migration_score": 0.3126,
-  "compound_risk_score": 27.0,
+  "compound_risk_score": 26.7,
   "is_trained": true
 }

@@ -3,8 +3,8 @@
   "country_name": "Angola",
   "year": 2023,
   "scarcity_score": 0.3964,
-  "instability_probability": 0.1119,
+  "instability_probability": 0.1058,
   "migration_score": 0.5983,
-  "compound_risk_score": 36.7,
+  "compound_risk_score": 36.5,
   "is_trained": true
 }

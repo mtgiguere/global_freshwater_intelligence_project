@@ -3,8 +3,8 @@
   "country_name": "Mexico",
   "year": 2023,
   "scarcity_score": 0.4103,
-  "instability_probability": 0.097,
+  "instability_probability": 0.2043,
   "migration_score": 0.6162,
-  "compound_risk_score": 37.3,
+  "compound_risk_score": 41.0,
   "is_trained": true
 }

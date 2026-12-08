@@ -3,7 +3,7 @@
   "country_name": "Belize",
   "year": 2023,
   "scarcity_score": 0.2325,
-  "instability_probability": 0.021,
+  "instability_probability": 0.0213,
   "migration_score": 0.2191,
   "compound_risk_score": 15.4,
   "is_trained": true

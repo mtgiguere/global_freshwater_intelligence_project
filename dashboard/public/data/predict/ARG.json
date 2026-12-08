@@ -3,8 +3,8 @@
   "country_name": "Argentina",
   "year": 2023,
   "scarcity_score": 0.3557,
-  "instability_probability": 0.1004,
+  "instability_probability": 0.1349,
   "migration_score": 0.3101,
-  "compound_risk_score": 25.0,
+  "compound_risk_score": 26.2,
   "is_trained": true
 }
