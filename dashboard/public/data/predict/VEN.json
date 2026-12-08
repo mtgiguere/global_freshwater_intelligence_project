@@ -6,5 +6,76 @@
   "instability_probability": 0.1966,
   "migration_score": 0.8023,
   "compound_risk_score": 42.6,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 2.4772038816342685,
+        "value": 28532.928612349384,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.019064290204441933,
+        "value": 1379.9777882298597,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": -0.015576383989100577,
+        "value": null,
+        "typical": 80.6420172046077
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.972291628208477,
+        "value": 28212999.999999955,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.3934317107463721,
+        "value": 1379.9777882298597,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.2761521826160606,
+        "value": null,
+        "typical": 80.6420172046077
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "raises",
+        "contribution": 4.839304107725621,
+        "value": 230392.9999999999,
+        "typical": 752.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.07115680473856628,
+        "value": null,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.021214408196974545,
+        "value": 28212999.999999955,
+        "typical": 6916100.0
+      }
+    ]
+  }
 }

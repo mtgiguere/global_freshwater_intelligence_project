@@ -6,5 +6,76 @@
   "instability_probability": 0.0144,
   "migration_score": 0.2649,
   "compound_risk_score": 19.6,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 1.3924044459935248,
+        "value": 9013.596483526788,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.02585060221544154,
+        "value": 96.929013380554,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.010973159824679897,
+        "value": 16421.37485960001,
+        "typical": 6792.13183495565
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -1.4691049018950435,
+        "value": 1879399.9999999986,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.5720842490240465,
+        "value": -3.026236002789546,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.37937372520857027,
+        "value": 9013.596483526788,
+        "typical": 2488.72708535984
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -2.436845853328705,
+        "value": 112.00000000000003,
+        "typical": 752.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.021585648697800934,
+        "value": 16421.37485960001,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.015343521910253913,
+        "value": 1879399.9999999986,
+        "typical": 6916100.0
+      }
+    ]
+  }
 }

@@ -207,3 +207,29 @@ def temporal_train_test_split(
     train = panel[panel["year"] < test_from_year].copy()
     test = panel[panel["year"] >= test_from_year].copy()
     return train, test
+
+
+# The inputs every model depends on. A country-year counts as "observed" only when all
+# three were actually reported.
+CORE_INPUTS = ["renewable_freshwater_percap", "gdp_pc_ppp", "population"]
+
+
+def trim_to_forecast_year(country_rows: pd.DataFrame) -> pd.DataFrame:
+    """Drop a country's blank recent years, so its last row is the year to forecast from.
+
+    The Master Panel runs up to the current calendar year, but the sources publish 1-3
+    years late, so a country's most recent rows are blank. The feature builders zero-fill
+    blanks, so forecasting from a blank row tells the models the country has a population
+    of 1, an income of $1 and no safe water — and nearly every country then gets the same
+    score. Instead we forecast from the year just after the last year in which the core
+    inputs were all actually observed: that year's lag-1 features are real data.
+
+    Used by the API (to forecast) and by training (to build the "typical country today"
+    reference group for explanations), so both apply the same rule. A country with no
+    observed year at all is returned unchanged.
+    """
+    observed = country_rows.dropna(subset=CORE_INPUTS)
+    if observed.empty:
+        return country_rows
+    forecast_from = int(observed["year"].max()) + 1
+    return country_rows[country_rows["year"] <= forecast_from]

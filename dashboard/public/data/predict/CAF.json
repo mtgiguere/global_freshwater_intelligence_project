@@ -6,5 +6,76 @@
   "instability_probability": 0.1536,
   "migration_score": 0.9228,
   "compound_risk_score": 45.3,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 2.4703690026156258,
+        "value": 27657.693477825516,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.035142032570893204,
+        "value": 398.9153979564201,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": -0.016676513843667636,
+        "value": 6.12644478356119,
+        "typical": 80.6420172046077
+      }
+    ],
+    "instability": [
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.8645928702090169,
+        "value": 398.9153979564201,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.455346536654979,
+        "value": 6.12644478356119,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.44283702600776453,
+        "value": 27657.693477825516,
+        "typical": 2488.72708535984
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "raises",
+        "contribution": 6.425792548768222,
+        "value": 748343.9999999998,
+        "typical": 752.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.11494992249412463,
+        "value": 398.9153979564201,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.045382338982308285,
+        "value": 6.12644478356119,
+        "typical": 80.6420172046077
+      }
+    ]
+  }
 }

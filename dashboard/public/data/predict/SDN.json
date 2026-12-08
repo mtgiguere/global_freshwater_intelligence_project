@@ -6,5 +6,76 @@
   "instability_probability": 0.2524,
   "migration_score": 0.9305,
   "compound_risk_score": 62.3,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -3.5567379946276922,
+        "value": 80.99896673668077,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": -0.020060079114446128,
+        "value": 4.742298070526856,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": -0.008347296522479154,
+        "value": 49383300.00000006,
+        "typical": 6916100.0
+      }
+    ],
+    "instability": [
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.941665197374532,
+        "value": 973.2252807617189,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.6841769727671636,
+        "value": 80.99896673668077,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.6352492427502875,
+        "value": 49383300.00000006,
+        "typical": 6916100.0
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "raises",
+        "contribution": 6.624904155172407,
+        "value": 837188.0000000007,
+        "typical": 752.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.04780013890005648,
+        "value": null,
+        "typical": 80.6420172046077
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.046465284239966424,
+        "value": 973.2252807617189,
+        "typical": 6792.13183495565
+      }
+    ]
+  }
 }

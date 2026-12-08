@@ -96,6 +96,20 @@ class CountryDetail(BaseModel):
     timeseries: list[TimeSeriesPoint]
 
 
+class Driver(BaseModel):
+    """One input that moved a country's score — a line in "Why this score?".
+
+    Computed with SHAP values (see src/models/explain.py): how far this input pushed the
+    prediction away from the model's average. ``effect`` is stated in terms of risk.
+    """
+
+    variable: str = Field(..., description="Real-world variable, e.g. 'gdp_pc_ppp'")
+    effect: str = Field(..., description="'raises' or 'lowers' risk")
+    contribution: float = Field(..., description="Size of the push, in model output units")
+    value: float | None = Field(None, description="This country's latest value, real units")
+    typical: float | None = Field(None, description="Median in the training data, real units")
+
+
 class CountryPrediction(BaseModel):
     """ML model forward projection for one country, used by the MLFutures panel.
 
@@ -137,6 +151,14 @@ class CountryPrediction(BaseModel):
         ...,
         description=(
             "True when scores come from real trained models; False for synthetic CI fallback"
+        ),
+    )
+    drivers: dict[str, list[Driver]] | None = Field(
+        None,
+        description=(
+            "Why each score is what it is: for each model ('scarcity', 'instability', "
+            "'migration'), the inputs that moved this country's prediction most. "
+            "Only present when real trained models are used."
         ),
     )
 

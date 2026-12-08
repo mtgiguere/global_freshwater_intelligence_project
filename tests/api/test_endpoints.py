@@ -388,3 +388,72 @@ def test_global_risk_map_leaves_out_regional_aggregates():
     ):
         on_map = client.get("/api/v1/global/risk").json()
     assert [c["iso3"] for c in on_map] == ["MEX"]
+
+
+def test_predict_country_explains_each_score_with_its_top_drivers():
+    """Each of the three scores comes with the inputs that moved it most ("Why this
+    score?"), so a reader can see why, for example, Mexico scores as it does."""
+
+    def fake_explain(model, row, background=None):
+        # Pretend groundwater dominates every model's prediction for this country.
+        contributions = pd.Series(0.0, index=row.columns)
+        contributions["grace_lwe_anomaly_cm_lag1"] = 0.9
+        return contributions
+
+    models = _fake_models()
+    with (
+        patch("src.api.main._load_panel", return_value=_panel_with_empty_recent_years()),
+        patch("src.api.main._load_models", return_value=models),
+        patch("src.api.main.explain_prediction", side_effect=fake_explain),
+    ):
+        data = client.get("/api/v1/predict/MEX").json()
+
+    top = data["drivers"]["instability"][0]
+    assert top["variable"] == "grace_lwe_anomaly_cm"
+    assert top["effect"] == "raises"
+
+
+def test_predict_country_explains_against_todays_countries_when_available():
+    """Training saves each model's reference group (every country's latest row) so a
+    driver reads as "compared with the typical country today". The API must pass it on."""
+    models = _fake_models()
+    reference = pd.DataFrame({"anything": [1.0]})
+    models["background"] = {"scarcity": reference, "instability": reference, "migration": reference}
+    seen = []
+
+    def recording_explain(model, row, background=None):
+        seen.append(background)
+        return pd.Series(0.0, index=row.columns)
+
+    with (
+        patch("src.api.main._load_panel", return_value=_panel_with_empty_recent_years()),
+        patch("src.api.main._load_models", return_value=models),
+        patch("src.api.main.explain_prediction", side_effect=recording_explain),
+    ):
+        client.get("/api/v1/predict/MEX")
+
+    assert len(seen) == 3
+    assert all(bg is reference for bg in seen)
+
+
+def test_predict_country_driver_shows_no_value_for_an_unreported_input():
+    """Sudan has no safe-water data, so the model saw a zero-filled 0. Its driver must
+    show no value ("no data"), not "0% safe water access"."""
+    panel = _panel_with_empty_recent_years()
+    panel["safe_water_access_pct"] = np.nan
+
+    def fake_explain(model, row, background=None):
+        contributions = pd.Series(0.0, index=row.columns)
+        contributions["safe_water_access_pct_lag1"] = 0.9
+        return contributions
+
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+        patch("src.api.main.explain_prediction", side_effect=fake_explain),
+    ):
+        data = client.get("/api/v1/predict/MEX").json()
+
+    top = data["drivers"]["instability"][0]
+    assert top["variable"] == "safe_water_access_pct"
+    assert top["value"] is None

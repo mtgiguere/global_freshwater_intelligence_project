@@ -6,5 +6,76 @@
   "instability_probability": 0.0054,
   "migration_score": 0.3419,
   "compound_risk_score": 24.7,
-  "is_trained": true
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 0.2149246626533932,
+        "value": 2811.5287321396486,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": -0.01696083734601416,
+        "value": 11.448377489862056,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.016173320702027923,
+        "value": 69.3351472511501,
+        "typical": 80.6420172046077
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -1.1025303829647601,
+        "value": 1365800.0000000007,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.4940413367995643,
+        "value": 15712.23049727201,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.43868329456628996,
+        "value": 69.3351472511501,
+        "typical": 80.6420172046077
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -1.3313461199123413,
+        "value": 296.00000000000006,
+        "typical": 752.0
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.09237117212731391,
+        "value": 1365800.0000000007,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.027190627437084912,
+        "value": 69.3351472511501,
+        "typical": 80.6420172046077
+      }
+    ]
+  }
 }
