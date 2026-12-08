@@ -74,7 +74,9 @@ base paths, or the deploy workflow. *(Status: planned, not yet built.)*
 
 ```bash
 uv run ruff check .
+uv run ruff format --check .
 uv run pytest --no-header -q
+uv run pip-audit
 cd dashboard && npm test               # when dashboard/ changed
 # when analysis/ changed:
 cd analysis && Rscript --vanilla -e ".libPaths(c(Sys.getenv('R_LIBS_USER'), .libPaths())); lintr::lint_package()"

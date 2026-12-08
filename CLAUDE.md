@@ -143,7 +143,9 @@ Run these locally first:
 ```bash
 # Python
 uv run ruff check .
+uv run ruff format --check .
 uv run pytest --no-header -q
+uv run pip-audit
 
 # R (when analysis/ files changed)
 cd analysis
