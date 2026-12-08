@@ -1,10 +1,10 @@
 {
   "iso3": "KEN",
   "country_name": "Kenya",
-  "year": 2026,
-  "scarcity_score": 0.3496,
-  "instability_probability": 0.2606,
-  "migration_score": 0.415,
-  "compound_risk_score": 34.1,
+  "year": 2023,
+  "scarcity_score": 0.5756,
+  "instability_probability": 0.1543,
+  "migration_score": 0.5702,
+  "compound_risk_score": 42.6,
   "is_trained": true
 }

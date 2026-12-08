@@ -1,10 +1,10 @@
 {
   "iso3": "BWA",
   "country_name": "Botswana",
-  "year": 2026,
-  "scarcity_score": 0.3358,
-  "instability_probability": 0.4605,
-  "migration_score": 0.415,
-  "compound_risk_score": 40.7,
+  "year": 2023,
+  "scarcity_score": 0.5005,
+  "instability_probability": 0.0132,
+  "migration_score": 0.2594,
+  "compound_risk_score": 24.6,
   "is_trained": true
 }

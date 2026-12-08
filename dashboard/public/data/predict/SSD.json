@@ -1,10 +1,10 @@
 {
   "iso3": "SSD",
   "country_name": "South Sudan",
-  "year": 2024,
-  "scarcity_score": 0.1816,
-  "instability_probability": 0.0371,
-  "migration_score": 0.9835,
-  "compound_risk_score": 41.2,
+  "year": 2016,
+  "scarcity_score": 0.4371,
+  "instability_probability": 0.0932,
+  "migration_score": 0.9297,
+  "compound_risk_score": 48.9,
   "is_trained": true
 }

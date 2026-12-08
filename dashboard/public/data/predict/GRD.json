@@ -1,10 +1,10 @@
 {
   "iso3": "GRD",
   "country_name": "Grenada",
-  "year": 2026,
-  "scarcity_score": 0.355,
-  "instability_probability": 0.4497,
-  "migration_score": 0.415,
-  "compound_risk_score": 40.9,
+  "year": 2023,
+  "scarcity_score": 0.4615,
+  "instability_probability": 0.0022,
+  "migration_score": 0.2166,
+  "compound_risk_score": 21.5,
   "is_trained": true
 }

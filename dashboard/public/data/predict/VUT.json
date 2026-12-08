@@ -1,0 +1,10 @@
+{
+  "iso3": "VUT",
+  "country_name": "Vanuatu",
+  "year": 2023,
+  "scarcity_score": 0.2456,
+  "instability_probability": 0.0048,
+  "migration_score": 0.045,
+  "compound_risk_score": 9.1,
+  "is_trained": true
+}

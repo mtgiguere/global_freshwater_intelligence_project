@@ -1,10 +1,10 @@
 {
   "iso3": "PRT",
   "country_name": "Portugal",
-  "year": 2026,
-  "scarcity_score": 0.3358,
-  "instability_probability": 0.4605,
-  "migration_score": 0.415,
-  "compound_risk_score": 40.7,
+  "year": 2023,
+  "scarcity_score": 0.3971,
+  "instability_probability": 0.0155,
+  "migration_score": 0.2179,
+  "compound_risk_score": 20.1,
   "is_trained": true
 }

@@ -1,10 +1,10 @@
 {
   "iso3": "NZL",
   "country_name": "New Zealand",
-  "year": 2026,
-  "scarcity_score": 0.3397,
-  "instability_probability": 0.4739,
-  "migration_score": 0.415,
-  "compound_risk_score": 41.3,
+  "year": 2023,
+  "scarcity_score": 0.1927,
+  "instability_probability": 0.0074,
+  "migration_score": 0.2149,
+  "compound_risk_score": 13.6,
   "is_trained": true
 }

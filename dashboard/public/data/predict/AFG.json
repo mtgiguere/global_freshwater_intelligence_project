@@ -1,10 +1,10 @@
 {
   "iso3": "AFG",
   "country_name": "Afghanistan",
-  "year": 2026,
-  "scarcity_score": 0.357,
-  "instability_probability": 0.5824,
-  "migration_score": 0.415,
-  "compound_risk_score": 45.6,
+  "year": 2023,
+  "scarcity_score": 0.4878,
+  "instability_probability": 0.168,
+  "migration_score": 0.9788,
+  "compound_risk_score": 54.8,
   "is_trained": true
 }

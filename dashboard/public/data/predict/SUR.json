@@ -1,10 +1,10 @@
 {
   "iso3": "SUR",
   "country_name": "Suriname",
-  "year": 2026,
-  "scarcity_score": 0.3532,
-  "instability_probability": 0.4739,
-  "migration_score": 0.415,
-  "compound_risk_score": 41.7,
+  "year": 2023,
+  "scarcity_score": 0.1267,
+  "instability_probability": 0.042,
+  "migration_score": 0.1871,
+  "compound_risk_score": 11.8,
   "is_trained": true
 }

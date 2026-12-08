@@ -1,10 +1,10 @@
 {
   "iso3": "FIN",
   "country_name": "Finland",
-  "year": 2026,
-  "scarcity_score": 0.3358,
-  "instability_probability": 0.4739,
-  "migration_score": 0.415,
-  "compound_risk_score": 41.2,
+  "year": 2023,
+  "scarcity_score": 0.2773,
+  "instability_probability": 0.0127,
+  "migration_score": 0.0391,
+  "compound_risk_score": 10.1,
   "is_trained": true
 }

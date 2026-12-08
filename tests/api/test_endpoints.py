@@ -59,11 +59,11 @@ def test_global_risk_each_item_has_required_fields():
     """Each country risk object must have iso3, year, and compound_risk_score."""
     response = client.get("/api/v1/global/risk")
     data = response.json()
-    if data:  # only check if data is non-empty
-        item = data[0]
-        assert "iso3" in item
-        assert "year" in item
-        assert "compound_risk_score" in item
+    assert data, "global risk must list at least one country"
+    item = data[0]
+    assert "iso3" in item
+    assert "year" in item
+    assert "compound_risk_score" in item
 
 
 def test_global_risk_scores_are_in_0_100():
@@ -253,3 +253,138 @@ def test_predict_country_is_trained_true_when_models_loaded():
 
     assert response.status_code == 200
     assert response.json()["is_trained"] is True
+
+
+def _fake_models() -> dict:
+    """Stand-in models that return fixed outputs, so a test can inspect what they were fed."""
+    fake_instability = MagicMock()
+    fake_instability.predict_proba.return_value = np.array([[0.9, 0.1]])
+    fake_scarcity = MagicMock()
+    fake_scarcity.predict.return_value = np.array([6.5])
+    fake_migration = MagicMock()
+    fake_migration.predict.return_value = np.array([10.0])
+    return {
+        "instability": fake_instability,
+        "scarcity": fake_scarcity,
+        "migration": fake_migration,
+        "norm": {"scarcity": {"min": 0.0, "max": 10.0}, "migration": {"min": 0.0, "max": 20.0}},
+    }
+
+
+def _panel_with_empty_recent_years() -> pd.DataFrame:
+    """A country observed 2017-2021, then blank rows for 2022-2026.
+
+    This is the real shape of the Master Panel: the panel runs to the current year,
+    but sources publish 1-3 years late, so the most recent rows are empty.
+    """
+    observed = pd.DataFrame(
+        {
+            "iso3": ["MEX"] * 5,
+            "year": [2017, 2018, 2019, 2020, 2021],
+            "renewable_freshwater_percap": [3200.0] * 5,
+            "gdp_pc_ppp": [20_000.0] * 5,
+            "population": [126_000_000.0] * 5,
+            "safe_water_access_pct": [43.0] * 5,
+            "ucdp_conflict_binary": [np.nan] * 5,
+            "grace_lwe_anomaly_cm": [-9.0] * 5,
+            "fsi_score": [70.0] * 5,
+            "refugee_outflow": [10_000.0] * 5,
+        }
+    )
+    empty = pd.DataFrame({"iso3": ["MEX"] * 5, "year": [2022, 2023, 2024, 2025, 2026]})
+    return pd.concat([observed, empty], ignore_index=True)
+
+
+def test_predict_country_scores_from_latest_observed_data_not_empty_recent_years():
+    """The models must be fed the country's real latest values. Predicting on the
+    blank 2026 row zero-filled every input (population 1, GDP $1, 0% safe water),
+    so most countries got identical scores — Mexico and Norway both 77%."""
+    models = _fake_models()
+    with (
+        patch("src.api.main._load_panel", return_value=_panel_with_empty_recent_years()),
+        patch("src.api.main._load_models", return_value=models),
+    ):
+        client.get("/api/v1/predict/MEX")
+
+    fed = models["instability"].predict_proba.call_args[0][0]
+    assert fed["log_freshwater_percap_lag1"].iloc[0] == np.log1p(3200.0)
+
+
+def test_predict_country_year_is_the_year_the_forecast_is_made_from():
+    """The dashboard labels the forecast with this year, so it must be the year the
+    models actually forecast from (the year after the last observed data), not the
+    last calendar year in the panel."""
+    with (
+        patch("src.api.main._load_panel", return_value=_panel_with_empty_recent_years()),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        response = client.get("/api/v1/predict/MEX")
+    assert response.json()["year"] == 2022
+
+
+def test_predict_country_with_no_observed_core_data_still_responds():
+    """Some territories are in the panel but have never had freshwater, income and
+    population all reported in the same year. Clicking one must not crash the API."""
+    panel = pd.DataFrame(
+        {
+            "iso3": ["MEX"] * 3,
+            "year": [2020, 2021, 2022],
+            "renewable_freshwater_percap": [np.nan] * 3,
+            "gdp_pc_ppp": [20_000.0] * 3,
+            "population": [126_000_000.0] * 3,
+            "safe_water_access_pct": [43.0] * 3,
+            "ucdp_conflict_binary": [np.nan] * 3,
+            "grace_lwe_anomaly_cm": [-9.0] * 3,
+            "fsi_score": [70.0] * 3,
+            "refugee_outflow": [10_000.0] * 3,
+        }
+    )
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        response = client.get("/api/v1/predict/MEX")
+    assert response.status_code == 200
+
+
+def test_global_risk_map_shows_the_same_score_as_the_country_forecast():
+    """The map legend says it shows the Compound Risk Score (scarcity 30%, instability
+    35%, migration 35%). Once the models are trained, the map must colour each country
+    by that same score — previously it showed an FSI-based stand-in, so a country's
+    colour on the map disagreed with the number on its forecast page."""
+    panel = _panel_with_empty_recent_years()
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        on_map = client.get("/api/v1/global/risk").json()
+        forecast = client.get("/api/v1/predict/MEX").json()
+    mex = next(c for c in on_map if c["iso3"] == "MEX")
+    assert mex["compound_risk_score"] == forecast["compound_risk_score"]
+
+
+def test_global_risk_map_leaves_out_countries_with_no_observed_core_data():
+    """A country that has never had freshwater, income and population reported must
+    show as grey ("no data") on the map, not as a score made up from blank rows."""
+    blank = pd.DataFrame({"iso3": ["ATA"] * 3, "year": [2024, 2025, 2026]})
+    panel = pd.concat([_panel_with_empty_recent_years(), blank], ignore_index=True)
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        on_map = client.get("/api/v1/global/risk").json()
+    assert [c["iso3"] for c in on_map] == ["MEX"]
+
+
+def test_global_risk_map_leaves_out_regional_aggregates():
+    """World Bank data includes regional aggregates such as EUU (European Union) and
+    ARB (Arab World) with ISO3-like codes. They are not countries, so they must not
+    be scored as if they were one."""
+    aggregate = _panel_with_empty_recent_years().assign(iso3="EUU")
+    panel = pd.concat([_panel_with_empty_recent_years(), aggregate], ignore_index=True)
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        on_map = client.get("/api/v1/global/risk").json()
+    assert [c["iso3"] for c in on_map] == ["MEX"]

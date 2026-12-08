@@ -1,10 +1,10 @@
 {
   "iso3": "NER",
   "country_name": "Niger",
-  "year": 2026,
-  "scarcity_score": 0.3187,
-  "instability_probability": 0.2606,
-  "migration_score": 0.415,
-  "compound_risk_score": 33.2,
+  "year": 2023,
+  "scarcity_score": 0.6477,
+  "instability_probability": 0.1697,
+  "migration_score": 0.6705,
+  "compound_risk_score": 48.8,
   "is_trained": true
 }

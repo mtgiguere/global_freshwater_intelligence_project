@@ -1,10 +1,10 @@
 {
   "iso3": "GTM",
   "country_name": "Guatemala",
-  "year": 2026,
-  "scarcity_score": 0.3574,
-  "instability_probability": 0.7717,
-  "migration_score": 0.415,
-  "compound_risk_score": 52.3,
+  "year": 2023,
+  "scarcity_score": 0.3647,
+  "instability_probability": 0.0834,
+  "migration_score": 0.665,
+  "compound_risk_score": 37.1,
   "is_trained": true
 }

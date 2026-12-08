@@ -1,0 +1,10 @@
+{
+  "iso3": "NRU",
+  "country_name": "Nauru",
+  "year": 2023,
+  "scarcity_score": 0.5112,
+  "instability_probability": 0.0059,
+  "migration_score": 0.0172,
+  "compound_risk_score": 16.1,
+  "is_trained": true
+}

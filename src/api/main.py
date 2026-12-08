@@ -204,6 +204,12 @@ _HYPOTHESIS_RESULTS = [
 ]
 
 
+# The inputs every model depends on. A country-year counts as "observed" only when
+# all three were actually reported; forecasts start from the year after the last
+# observed one (see _run_models) and countries with none are left off the map.
+_CORE_INPUTS = ["renewable_freshwater_percap", "gdp_pc_ppp", "population"]
+
+
 def _load_panel() -> pd.DataFrame | None:
     """Load the Master Panel parquet file if it exists; otherwise return None.
 
@@ -292,7 +298,33 @@ def global_risk() -> list[CountryRisk]:
             CountryRisk(iso3="IND", country_name="India", year=2023, compound_risk_score=55.3),
         ]
 
-    # For the globe colour map we use the FSI score as a proxy CRS until the real
+    # Once the models are trained, colour the map by the real Compound Risk Score —
+    # the exact number each country's forecast page shows, computed by the same code
+    # path, so the map and the forecast can never disagree.
+    models = _load_models()
+    if models is not None:
+        results = []
+        for iso3, country_rows in panel.groupby("iso3"):
+            # No year with all core inputs observed -> nothing real to score.
+            # Leaving the country out makes it grey ("no data") on the map.
+            if country_rows.dropna(subset=_CORE_INPUTS).empty:
+                continue
+            # World Bank regional aggregates (EUU, ARB, LDC...) use ISO3-like codes
+            # but are not countries in ISO 3166-1, so they are not scored.
+            if pycountry.countries.get(alpha_3=str(iso3)) is None:
+                continue
+            prediction = _run_models(str(iso3), country_rows.sort_values("year"), models)
+            results.append(
+                CountryRisk(
+                    iso3=prediction.iso3,
+                    country_name=prediction.country_name,
+                    year=prediction.year,
+                    compound_risk_score=prediction.compound_risk_score,
+                )
+            )
+        return results
+
+    # Without trained models, we use the FSI score as a proxy CRS until the real
     # ML models are trained (see train_all.py).  The key issue: panel["year"].max()
     # may return a year beyond FSI coverage (~2022), giving NaN for every country
     # and collapsing all scores to the default 50.0 — turning the globe uniformly
@@ -520,6 +552,19 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
     from src.models.instability import build_instability_features
     from src.models.migration import build_migration_features
     from src.models.scarcity import build_scarcity_features
+
+    # Step 0 — choose the year to forecast from.
+    # The Master Panel runs up to the current calendar year, but the sources publish
+    # 1-3 years late, so a country's most recent rows are blank. The feature builders
+    # zero-fill blanks, so forecasting from a blank row tells the models the country
+    # has a population of 1, an income of $1 and no safe water — and nearly every
+    # country then gets the same score. Instead we forecast from the year just after
+    # the last year in which the core inputs (freshwater, income, population) were
+    # all actually observed: that year's lag-1 features are real data.
+    observed = country_rows.dropna(subset=_CORE_INPUTS)
+    if not observed.empty:
+        forecast_from = int(observed["year"].max()) + 1
+        country_rows = country_rows[country_rows["year"] <= forecast_from]
 
     # Step 1 — add log-transformed columns (log_freshwater_percap, log_gdp_pc_ppp, etc.)
     # that the model feature builders expect. The transforms are defined in features.py

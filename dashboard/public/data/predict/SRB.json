@@ -1,10 +1,10 @@
 {
   "iso3": "SRB",
   "country_name": "Serbia",
-  "year": 2026,
-  "scarcity_score": 0.357,
-  "instability_probability": 0.7717,
-  "migration_score": 0.415,
-  "compound_risk_score": 52.2,
+  "year": 2023,
+  "scarcity_score": 0.4765,
+  "instability_probability": 0.0308,
+  "migration_score": 0.6635,
+  "compound_risk_score": 38.6,
   "is_trained": true
 }

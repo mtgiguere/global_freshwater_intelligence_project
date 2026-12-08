@@ -1,0 +1,10 @@
+{
+  "iso3": "VCT",
+  "country_name": "Saint Vincent and the Grenadines",
+  "year": 2023,
+  "scarcity_score": 0.4992,
+  "instability_probability": 0.0024,
+  "migration_score": 0.3278,
+  "compound_risk_score": 26.5,
+  "is_trained": true
+}

@@ -1,10 +1,10 @@
 {
   "iso3": "KWT",
   "country_name": "Kuwait",
-  "year": 2026,
-  "scarcity_score": 0.3397,
-  "instability_probability": 0.4497,
-  "migration_score": 0.415,
-  "compound_risk_score": 40.5,
+  "year": 2023,
+  "scarcity_score": 0.9971,
+  "instability_probability": 0.0111,
+  "migration_score": 0.3889,
+  "compound_risk_score": 43.9,
   "is_trained": true
 }
