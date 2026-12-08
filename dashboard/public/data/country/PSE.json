@@ -451,6 +451,15 @@
       "fsi_score": null,
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
+    },
+    {
+      "year": 2025,
+      "renewable_freshwater_percap": null,
+      "gdp_pc_ppp": null,
+      "life_expectancy": null,
+      "fsi_score": null,
+      "ucdp_conflict_binary": null,
+      "compound_risk_score": null
     }
   ]
 }

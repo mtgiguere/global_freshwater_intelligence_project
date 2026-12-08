@@ -102,6 +102,28 @@ def test_build_instability_target_conflict_onset_triggers_instability():
     assert target.iloc[0] == 1
 
 
+def test_build_instability_target_conflict_onset_detected_when_peace_years_are_nan():
+    """UCDP only lists conflict years: the Master Panel has 1.0 for conflict and NaN
+    (not 0) for every peaceful year. A NaN year followed by a conflict year is still a
+    new conflict onset. (Before this test, a fixture with explicit 0s hid the fact that
+    the onset rule never fired on real data.)"""
+    panel = _make_stable_panel().copy()
+    panel["ucdp_conflict_binary"] = np.nan
+    panel.loc[panel["year"] == 2003, "ucdp_conflict_binary"] = 1.0
+    target = build_instability_target(panel, horizon_years=3)
+    assert target.iloc[0] == 1
+
+
+def test_build_instability_target_keeps_panel_index_so_rows_match_features():
+    """The target must stay on the panel's own row labels (training drops rows, so
+    labels have gaps). A re-indexed target gets joined to the wrong country-years."""
+    panel = _make_unstable_panel()
+    panel.index = panel.index + 1000
+    target = build_instability_target(panel, horizon_years=3)
+    # Year 2002 (label 1002): FSI 50 -> 62 by 2005, a jump > 5 points.
+    assert target.loc[1002] == 1
+
+
 # ---------------------------------------------------------------------------
 # build_instability_features
 # ---------------------------------------------------------------------------
@@ -139,6 +161,23 @@ def test_train_instability_model_returns_a_fitted_object():
     valid = y.notna()
     model = train_instability_model(X[valid], y[valid])
     assert model is not None
+
+
+def test_instability_probabilities_average_out_to_the_real_onset_rate():
+    """The dashboard shows this score as a probability ("23% chance within 3 years"),
+    so it has to behave like one: across the training data, the average predicted
+    probability must match how often onset actually happened. Up-weighting the rare
+    positive class (scale_pos_weight) breaks this — it pushed the average to ~34%
+    when the true rate was ~8%, telling readers in stable countries they faced a
+    coin-flip risk of crisis."""
+    n = 400
+    X = pd.DataFrame({"stress": np.linspace(0.0, 1.0, n)})
+    # 10% onset rate, concentrated where stress is highest (every 2nd row of the top 20%).
+    y = pd.Series(0.0, index=X.index)
+    y.iloc[-80::2] = 1.0
+    model = train_instability_model(X, y)
+    mean_prob = predict_instability(model, X).mean()
+    assert abs(mean_prob - y.mean()) < 0.02
 
 
 def test_predict_instability_returns_probabilities_in_0_1():

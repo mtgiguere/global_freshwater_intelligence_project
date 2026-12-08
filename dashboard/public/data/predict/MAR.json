@@ -1,10 +1,10 @@
 {
   "iso3": "MAR",
   "country_name": "Morocco",
-  "year": 2026,
-  "scarcity_score": 0.3608,
-  "instability_probability": 0.7717,
-  "migration_score": 0.415,
-  "compound_risk_score": 52.4,
+  "year": 2023,
+  "scarcity_score": 0.515,
+  "instability_probability": 0.2963,
+  "migration_score": 0.5938,
+  "compound_risk_score": 46.6,
   "is_trained": true
 }

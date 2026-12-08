@@ -50,7 +50,9 @@ dev = [
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-exclude = ["notebooks/"]
+# Markdown is excluded: newer Ruff versions reformat Python snippets inside .md files,
+# and the docs deliberately show some "wrong" code (e.g. the TDD contract's red flags).
+exclude = ["notebooks/", "*.md"]
 
 [tool.ruff.lint]
 select = [

@@ -41,13 +41,12 @@ Why XGBoost (gradient boosted trees) rather than logistic regression?
        sensitive to extreme values in the same way.
 
 Class imbalance:
-    Armed conflict events are rare — most country-years in the panel are
-    peaceful. If the model were trained naively on the raw data it would
-    achieve high accuracy simply by predicting "no conflict" for every
-    country-year. The ``scale_pos_weight`` hyperparameter corrects for this by
-    telling XGBoost to weight each positive (instability = 1) training example
-    as if it appeared ``n_negative / n_positive`` times. This forces the model
-    to "care" about the rare conflict-onset events.
+    Instability onset is rare: about 8% of country-years. A common response is
+    to up-weight the rare positive examples (XGBoost's ``scale_pos_weight``).
+    We deliberately do not, because the dashboard presents this score as a
+    probability, and re-weighting inflates every probability (see
+    ``train_instability_model``). XGBoost trained on log-loss copes with the
+    imbalance by itself, and we judge it on AUC, which ignores the base rate.
 
 Input features:
     All features are lagged or rolling — the current year's outcome variables
@@ -174,7 +173,10 @@ def build_instability_target(
             NaN — the prediction horizon extends beyond the end of available data
                   (the last ``horizon_years`` rows per country)
     """
-    result = panel.copy().sort_values(["iso3", "year"]).reset_index(drop=True)
+    # Keep the panel's own row labels (no reset_index): train_all joins this target
+    # to the feature matrix by label, so a re-indexed target would pair each row
+    # with another country-year's future.
+    result = panel.sort_values(["iso3", "year"])
     target = pd.Series(np.nan, index=result.index)
 
     for _, grp in result.groupby("iso3"):
@@ -191,8 +193,12 @@ def build_instability_target(
                 and not future["fsi_score"].isna().all()
                 and (future["fsi_score"] - current_fsi).max() > fsi_jump_threshold
             )
+            # UCDP is a list of conflicts: the Master Panel records 1.0 for a conflict
+            # year and leaves peaceful years blank (NaN), never 0. So "no conflict this
+            # year" must be read as "not 1", not "== 0" — with "== 0" this branch
+            # never fired on real data and the model learned from FSI jumps alone.
             conflict_onset = (
-                row.get("ucdp_conflict_binary", 0) == 0
+                row.get("ucdp_conflict_binary", 0) != 1
                 and (future["ucdp_conflict_binary"] == 1).any()
             )
             target.loc[idx] = int(fsi_jumped or conflict_onset)
@@ -277,14 +283,14 @@ def train_instability_model(
                              added to the ensemble. Lower learning rates require more
                              trees but tend to produce a more robust final model.
 
-        scale_pos_weight  — Computed as n_negative / n_positive, this tells XGBoost to
-                            treat each positive (instability = 1) training example as if
-                            it appeared ``scale`` times. This corrects for the rarity of
-                            conflict events in the training data — without this correction,
-                            the model would achieve high accuracy by simply predicting
-                            "no conflict" for every country, which is useless for
-                            early-warning purposes.
-
+        No class re-weighting — Onset is rare (~8% of country-years), and the usual
+                            trick is ``scale_pos_weight`` (count each positive example
+                            many times over). We deliberately do NOT do that. Re-weighting
+                            helps a model that must make yes/no calls, but this score is
+                            shown to readers as a probability. Re-weighting inflated
+                            every probability: the average prediction was ~34% when the
+                            real onset rate was ~8%. Without it, the outputs are honest
+                            probabilities, and AUC (ranking quality) is unaffected.
         eval_metric="auc" — AUC (Area Under the ROC Curve) is the right metric for
                             imbalanced binary classification. Unlike accuracy, AUC is not
                             distorted by the rare positive class. AUC = 0.5 means random
@@ -307,19 +313,10 @@ def train_instability_model(
         A fitted ``xgb.XGBClassifier`` instance. Call ``model.predict_proba(X)[:, 1]``
         to obtain instability probability estimates for new data.
     """
-    n_pos = int(y.sum())
-    n_neg = int((y == 0).sum())
-    # scale_pos_weight = (number of negative examples) / (number of positive examples).
-    # This is XGBoost's recommended formula for handling class imbalance.
-    # A country-year is "positive" only if instability onset occurred — typically
-    # 10-20% of the training data, meaning scale_pos_weight is roughly 4-9.
-    scale = n_neg / max(n_pos, 1)
-
     model = xgb.XGBClassifier(
         n_estimators=200,
         max_depth=4,
         learning_rate=0.05,
-        scale_pos_weight=scale,
         eval_metric="auc",
         random_state=42,
         verbosity=0,

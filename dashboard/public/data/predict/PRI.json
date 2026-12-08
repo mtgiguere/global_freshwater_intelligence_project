@@ -1,0 +1,10 @@
+{
+  "iso3": "PRI",
+  "country_name": "Puerto Rico",
+  "year": 2023,
+  "scarcity_score": 0.4354,
+  "instability_probability": 0.0058,
+  "migration_score": 0.0376,
+  "compound_risk_score": 14.6,
+  "is_trained": true
+}

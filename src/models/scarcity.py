@@ -152,7 +152,10 @@ def build_scarcity_target(
         ``log_freshwater_percap`` at year Y + horizon_years for each row.
         The final ``horizon_years`` rows per country are NaN.
     """
-    result = panel.copy().sort_values(["iso3", "year"]).reset_index(drop=True)
+    # Keep the panel's own row labels (no reset_index): train_all joins this target
+    # to the feature matrix by label, so a re-indexed target would pair each row
+    # with another country-year's future.
+    result = panel.sort_values(["iso3", "year"])
     target = pd.Series(np.nan, index=result.index)
 
     for _, grp in result.groupby("iso3"):

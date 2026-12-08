@@ -1,10 +1,10 @@
 {
   "iso3": "PSE",
   "country_name": "Palestine, State of",
-  "year": 2024,
-  "scarcity_score": 0.1346,
-  "instability_probability": 0.0394,
-  "migration_score": 0.118,
-  "compound_risk_score": 9.5,
+  "year": 2022,
+  "scarcity_score": 0.6289,
+  "instability_probability": 0.0284,
+  "migration_score": 0.7609,
+  "compound_risk_score": 46.5,
   "is_trained": true
 }
