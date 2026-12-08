@@ -1,10 +1,10 @@
 {
   "iso3": "LBY",
   "country_name": "Libya",
-  "year": 2026,
-  "scarcity_score": 0.3608,
-  "instability_probability": 0.7717,
-  "migration_score": 0.415,
-  "compound_risk_score": 52.4,
+  "year": 2023,
+  "scarcity_score": 0.6717,
+  "instability_probability": 0.772,
+  "migration_score": 0.6499,
+  "compound_risk_score": 69.9,
   "is_trained": true
 }

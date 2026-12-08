@@ -1,10 +1,10 @@
 {
   "iso3": "ZWE",
   "country_name": "Zimbabwe",
-  "year": 2026,
-  "scarcity_score": 0.366,
-  "instability_probability": 0.7717,
-  "migration_score": 0.415,
-  "compound_risk_score": 52.5,
+  "year": 2023,
+  "scarcity_score": 0.5237,
+  "instability_probability": 0.4567,
+  "migration_score": 0.5666,
+  "compound_risk_score": 51.5,
   "is_trained": true
 }

@@ -1,10 +1,10 @@
 {
   "iso3": "ESP",
   "country_name": "Spain",
-  "year": 2026,
-  "scarcity_score": 0.3358,
-  "instability_probability": 0.4497,
-  "migration_score": 0.415,
-  "compound_risk_score": 40.3,
+  "year": 2023,
+  "scarcity_score": 0.4289,
+  "instability_probability": 0.0311,
+  "migration_score": 0.2196,
+  "compound_risk_score": 21.6,
   "is_trained": true
 }

@@ -69,6 +69,18 @@ def test_build_scarcity_target_value_is_future_freshwater():
     assert abs(target.iloc[0] - val_2003) < 1e-9
 
 
+def test_build_scarcity_target_keeps_panel_index_so_rows_match_features():
+    """The target must stay on the panel's own row labels. Training drops rows with
+    missing freshwater, so the real panel index has gaps and isn't 0..n-1. If the
+    target is re-indexed, joining it to the features by label pairs each country-year
+    with some other row's future — which silently scrambled the trained model."""
+    panel = _make_declining_panel(n_countries=1, n_years=10)
+    panel.index = panel.index + 1000  # labels that are not 0..n-1, as after dropna
+    target = build_scarcity_target(panel, horizon_years=3)
+    val_2003 = panel.loc[panel["year"] == 2003, "log_freshwater_percap"].iloc[0]
+    assert abs(target.loc[1000] - val_2003) < 1e-9
+
+
 # ---------------------------------------------------------------------------
 # build_scarcity_features
 # ---------------------------------------------------------------------------

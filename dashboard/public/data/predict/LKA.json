@@ -1,10 +1,10 @@
 {
   "iso3": "LKA",
   "country_name": "Sri Lanka",
-  "year": 2026,
-  "scarcity_score": 0.3358,
-  "instability_probability": 0.4739,
-  "migration_score": 0.415,
-  "compound_risk_score": 41.2,
+  "year": 2023,
+  "scarcity_score": 0.4313,
+  "instability_probability": 0.1582,
+  "migration_score": 0.7738,
+  "compound_risk_score": 45.6,
   "is_trained": true
 }

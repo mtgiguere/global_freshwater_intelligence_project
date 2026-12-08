@@ -1,10 +1,10 @@
 {
   "iso3": "URY",
   "country_name": "Uruguay",
-  "year": 2026,
-  "scarcity_score": 0.3624,
-  "instability_probability": 0.4339,
-  "migration_score": 0.415,
-  "compound_risk_score": 40.6,
+  "year": 2023,
+  "scarcity_score": 0.253,
+  "instability_probability": 0.0334,
+  "migration_score": 0.2608,
+  "compound_risk_score": 17.9,
   "is_trained": true
 }
