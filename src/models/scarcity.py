@@ -159,11 +159,10 @@ def build_scarcity_target(
     target = pd.Series(np.nan, index=result.index)
 
     for _, grp in result.groupby("iso3"):
-        grp = grp.sort_values("year")
-        n = len(grp)
-        for pos in range(n - horizon_years):
-            future_val = grp.iloc[pos + horizon_years]["log_freshwater_percap"]
-            target.loc[grp.index[pos]] = future_val
+        # Look ahead by calendar year, not by row: if the series has a gap, "the row
+        # 5 places later" could be 7 years later. A year with no data gives NaN.
+        by_year = grp.set_index("year")["log_freshwater_percap"]
+        target.loc[grp.index] = (grp["year"] + horizon_years).map(by_year).to_numpy()
 
     return target
 

@@ -68,4 +68,39 @@ describe('MLFutures', () => {
       expect(screen.getByText(/could not load predictions/i)).toBeInTheDocument()
     )
   })
+
+  it('says which year of data the forecast is based on', async () => {
+    // The forecast for "year" is made from the previous year's observed data
+    // (sources publish 1-3 years late). Readers must see how old the data is.
+    vi.mocked(api.predictCountry).mockResolvedValue({ ...MOCK_PREDICTION, year: 2023 })
+    render(<MLFutures iso3="AFG" />)
+    await waitFor(() =>
+      expect(screen.getByLabelText(/compound risk score/i)).toHaveTextContent(
+        /based on data through 2022/i
+      )
+    )
+  })
+
+  it('reads the instability probability against the typical country, not fixed thresholds', async () => {
+    // In the training data about 8 in 100 country-years saw a sharp fragility jump or a
+    // new conflict within 3 years. A 30% probability is high relative to that, and the
+    // reader needs that baseline to judge any number.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      instability_probability: 0.3,
+    })
+    render(<MLFutures iso3="AFG" />)
+    await waitFor(() => expect(screen.getByText(/30 in 100/)).toBeInTheDocument())
+    expect(screen.getByText(/30 in 100/)).toHaveTextContent(/about 8 in 100/)
+  })
+
+  it('shows scarcity and displacement as relative scores, not percentages', async () => {
+    // These two are positions on a scale running from the least to the most affected
+    // country-years in the training data. Writing "78%" would read as a probability.
+    vi.mocked(api.predictCountry).mockResolvedValue(MOCK_PREDICTION)
+    render(<MLFutures iso3="AFG" />)
+    await waitFor(() => expect(screen.getByText(/scarcity score 78 of 100/i)).toBeInTheDocument())
+    expect(screen.getByText(/scarcity score 78 of 100/i)).not.toHaveTextContent('%')
+    expect(screen.getByText(/displacement score 85 of 100/i)).not.toHaveTextContent('%')
+  })
 })

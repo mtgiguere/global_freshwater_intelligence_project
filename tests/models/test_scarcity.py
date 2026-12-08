@@ -167,3 +167,15 @@ def test_scarcity_model_beats_persistence_baseline():
         f"Model RMSE {result['model_rmse']:.4f} did not beat "
         f"persistence baseline {result['baseline_rmse']:.4f}"
     )
+
+
+def test_build_scarcity_target_looks_ahead_in_years_not_rows():
+    """The target is freshwater in year Y + horizon. When a country's series has a gap
+    (a missing year, or a row dropped for missing data), counting rows ahead would
+    silently stretch the horizon: with 2002 missing, 3 rows after 2000 is 2004."""
+    panel = _make_declining_panel(n_countries=1, n_years=10)
+    panel = panel[panel["year"] != 2002]
+    target = build_scarcity_target(panel, horizon_years=3)
+    row_2000 = panel.index[panel["year"] == 2000][0]
+    val_2003 = panel.loc[panel["year"] == 2003, "log_freshwater_percap"].iloc[0]
+    assert abs(target.loc[row_2000] - val_2003) < 1e-9
