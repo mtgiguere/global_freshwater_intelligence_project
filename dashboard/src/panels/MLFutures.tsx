@@ -65,7 +65,10 @@ const VARIABLES: Record<string, { label: string; format: (v: number) => string }
     format: v => `$${Math.round(v).toLocaleString("en-US")}`,
   },
   population: {
-    label: "Population",
+    // Labelled as SIZE on purpose: the models use population as a country-size measure
+    // (bigger countries have more places where trouble can start), not as crowding.
+    // "Population: 128.6 million ▲ raises risk" read as "too crowded" to a first reader.
+    label: "Country size (population)",
     format: v => (v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : Math.round(v).toLocaleString("en-US")),
   },
   safe_water_access_pct: {
