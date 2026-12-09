@@ -15,20 +15,6 @@
         "contribution": 0.24522431552355556,
         "value": 2948.0617040233396,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.020326344761888323,
-        "value": 6250.627209520635,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.019042395841679535,
-        "value": 80.6962568341004,
-        "typical": 80.6420172046077
       }
     ],
     "instability": [

@@ -15,20 +15,6 @@
         "contribution": -3.902021674087628,
         "value": 61.61035021024683,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": -0.010668281687067065,
-        "value": -1.312936963103866,
-        "typical": -1.9419215410198487
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": -0.008944732438067149,
-        "value": 34085200.00000002,
-        "typical": 6916100.0
       }
     ],
     "instability": [
@@ -61,20 +47,6 @@
         "contribution": 2.905535693820566,
         "value": 31145.0,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.15434533186489716,
-        "value": 34085200.00000002,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.053410412322264164,
-        "value": 61.61035021024683,
-        "typical": 2488.72708535984
       }
     ]
   }

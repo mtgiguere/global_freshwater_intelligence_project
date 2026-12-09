@@ -15,20 +15,6 @@
         "contribution": -1.0750525341682804,
         "value": 847.3858147614607,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.02923217070005194,
-        "value": 8498.6998601243,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": -0.011442612180653669,
-        "value": null,
-        "typical": -1.9419215410198487
       }
     ],
     "instability": [
@@ -38,20 +24,6 @@
         "contribution": -2.116680250495847,
         "value": 11799.999999999998,
         "typical": 6916100.0
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.5195444650133141,
-        "value": null,
-        "typical": -1.9419215410198487
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.41187513015727745,
-        "value": 8498.6998601243,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
@@ -61,20 +33,6 @@
         "contribution": -5.431732294500107,
         "value": 5.0,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.47060488918097687,
-        "value": 11799.999999999998,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.015473941145464779,
-        "value": 847.3858147614607,
-        "typical": 2488.72708535984
       }
     ]
   }

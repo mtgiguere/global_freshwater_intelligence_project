@@ -15,20 +15,6 @@
         "contribution": -5.427021413457841,
         "value": 8.879555489452198,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": -0.02094914891618828,
-        "value": 112618199.99999984,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.019391235397251877,
-        "value": 4029.782954579783,
-        "typical": 6792.13183495565
       }
     ],
     "instability": [
@@ -61,20 +47,6 @@
         "contribution": 2.7452124114707113,
         "value": 24389.999999999996,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.188757095283363,
-        "value": 112618199.99999984,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.10647855861112475,
-        "value": 8.879555489452198,
-        "typical": 2488.72708535984
       }
     ]
   }

@@ -15,20 +15,6 @@
         "contribution": 1.5282652853486796,
         "value": 11077.127385716796,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": 0.028862720505567267,
-        "value": 3204800.0000000023,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.024327971069114936,
-        "value": 86.9845581115841,
-        "typical": 80.6420172046077
       }
     ],
     "instability": [
@@ -61,20 +47,6 @@
         "contribution": 2.5208995960466565,
         "value": 19466.000000000007,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.16884330100147055,
-        "value": 3204800.0000000023,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.029707354917190967,
-        "value": 11077.127385716796,
-        "typical": 2488.72708535984
       }
     ]
   }

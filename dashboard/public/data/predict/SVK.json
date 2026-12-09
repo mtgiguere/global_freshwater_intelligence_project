@@ -61,20 +61,6 @@
         "contribution": -0.9999879447836428,
         "value": 569.0000000000002,
         "typical": 752.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.12883731201058254,
-        "value": 99.4559365242172,
-        "typical": 80.6420172046077
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.03377394024748355,
-        "value": 5431799.999999997,
-        "typical": 6916100.0
       }
     ]
   }

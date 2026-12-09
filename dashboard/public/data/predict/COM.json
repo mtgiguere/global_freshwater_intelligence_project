@@ -15,20 +15,6 @@
         "contribution": -0.5267640330920403,
         "value": 1438.5246491198607,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": -0.016295212117402116,
-        "value": 834200.0,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": -0.014702073899534297,
-        "value": null,
-        "typical": 80.6420172046077
       }
     ],
     "instability": [

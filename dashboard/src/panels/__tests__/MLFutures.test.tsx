@@ -136,4 +136,55 @@ describe('MLFutures', () => {
     await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
     expect(screen.getByRole('listitem')).toHaveTextContent(/safe drinking water: no data/i)
   })
+
+  it('describes refugees as a running total living abroad, not people leaving each year', async () => {
+    // UNHCR counts everyone from this country who holds refugee status abroad, at the
+    // end of the year. "Refugees who had left the country (latest year)" read as a
+    // yearly flow, so 317 for Namibia looked like a drop in the bucket of emigration.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        migration: [
+          { variable: 'refugee_outflow', effect: 'lowers', contribution: -1.4, value: 317, typical: 752 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="NAM" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(/refugees from this country living abroad \(total\): 317 people/i)
+  })
+
+  it('says income is in US dollars, not adjusted for local prices', async () => {
+    // The income figure converts at market exchange rates, so $3,906 in Namibia buys
+    // far more than $3,906 in the United States. Until the data switches to a
+    // price-adjusted measure, the label has to say so, in plain words.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        instability: [
+          { variable: 'gdp_pc_ppp', effect: 'raises', contribution: 0.57, value: 3906, typical: 6792 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="NAM" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(/income per person \(US dollars, not adjusted for local prices\): \$3,906/i)
+  })
+
+  it('warns that a "no data" driver comes from a gap the model filled with zero', async () => {
+    // A missing input reaches the model as 0. For safe drinking water that means
+    // "nobody has safe water", so "no data ▲ raises risk" is the model reacting to
+    // the gap, not to anything known about the country. The reader needs to know.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        instability: [
+          { variable: 'safe_water_access_pct', effect: 'raises', contribution: 0.27, value: null, typical: 80.6 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="NAM" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(/no data, so the model counted it as zero; treat with caution/i)
+  })
 })

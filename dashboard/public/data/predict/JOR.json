@@ -15,20 +15,6 @@
         "contribution": -3.9437415538528144,
         "value": 60.588491935556206,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": 0.025252750292893325,
-        "value": -15.35280136360728,
-        "typical": -1.9419215410198487
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.021572302092881728,
-        "value": 3909.8022886904473,
-        "typical": 6792.13183495565
       }
     ],
     "instability": [
@@ -61,20 +47,6 @@
         "contribution": 0.6769567013345659,
         "value": 3549.9999999999977,
         "typical": 752.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.058831591103225944,
-        "value": 85.2926964809527,
-        "typical": 80.6420172046077
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.03220998733537272,
-        "value": 11256299.999999998,
-        "typical": 6916100.0
       }
     ]
   }

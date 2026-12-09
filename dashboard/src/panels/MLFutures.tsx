@@ -62,7 +62,10 @@ const VARIABLES: Record<string, { label: string; format: (v: number) => string }
     format: v => `${Math.round(v).toLocaleString("en-US")} m³ a year`,
   },
   gdp_pc_ppp: {
-    label: "Income per person",
+    // World Bank NY.GDP.PCAP.KD: constant 2015 US dollars at market exchange rates. It
+    // is not adjusted for what money buys locally (that would be "PPP", purchasing
+    // power parity), so poorer countries look poorer than daily life there is.
+    label: "Income per person (US dollars, not adjusted for local prices)",
     format: v => `$${Math.round(v).toLocaleString("en-US")}`,
   },
   population: {
@@ -85,7 +88,10 @@ const VARIABLES: Record<string, { label: string; format: (v: number) => string }
     format: v => v.toFixed(1),
   },
   refugee_outflow: {
-    label: "Refugees who had left the country (latest year)",
+    // UNHCR's count of everyone from this country holding refugee status abroad at the
+    // end of the year: a running total, not people leaving that year, and not ordinary
+    // emigration. "Refugees who had left the country (latest year)" read as a yearly flow.
+    label: "Refugees from this country living abroad (total)",
     format: v => `${Math.round(v).toLocaleString("en-US")} people`,
   },
   ucdp_conflict_binary: {
@@ -97,8 +103,17 @@ const VARIABLES: Record<string, { label: string; format: (v: number) => string }
 /** One line of "Why this score?": direction, what, this country's value vs. typical. */
 function DriverLine({ driver }: { driver: Driver }) {
   const variable = VARIABLES[driver.variable] ?? { label: driver.variable, format: String };
-  const value = driver.value === null ? "no data" : variable.format(driver.value);
-  const typical = driver.typical === null ? "" : ` (typical: ${variable.format(driver.typical)})`;
+  // A missing input reaches the model as 0 (the feature builders zero-fill gaps). For
+  // safe water that means "nobody has safe water", so the driver reflects the gap, not
+  // the country. Say so, and leave out the typical value, which would invite a
+  // comparison with a number we do not have.
+  const missing = driver.value === null;
+  const value =
+    driver.value === null
+      ? "no data, so the model counted it as zero; treat with caution"
+      : variable.format(driver.value);
+  const typical =
+    missing || driver.typical === null ? "" : ` (typical: ${variable.format(driver.typical)})`;
   const arrow = driver.effect === "raises" ? "▲ raises risk" : "▼ lowers risk";
   return (
     <li style={{ margin: "2px 0" }}>

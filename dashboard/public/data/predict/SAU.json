@@ -15,20 +15,6 @@
         "contribution": -3.7688757722473745,
         "value": 74.5915552911147,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": 0.04185095880955487,
-        "value": -12.003070377307964,
-        "typical": -1.9419215410198487
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": -0.021462256503873504,
-        "value": 26706.917926066006,
-        "typical": 6792.13183495565
       }
     ],
     "instability": [

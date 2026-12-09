@@ -117,3 +117,23 @@ def test_driver_value_is_empty_when_the_input_was_missing_not_zero():
     row = pd.DataFrame([{"safe_water_access_pct_lag1": 0.0}])
     driver = describe_drivers(contributions, row, risk_sign=1, missing={"safe_water_access_pct"})[0]
     assert driver["value"] is None
+
+
+def test_drivers_too_small_to_matter_are_left_out():
+    """Listing a driver says "this mattered". When one input dominates, the runners-up
+    can be tiny: in Namibia's water forecast, income moved the score about a sixth as
+    much as water per person did, yet it was listed beside it, and it pointed the
+    opposite way from income in the instability forecast. That read as a contradiction
+    when it was really noise. A driver is shown only when it moved the score at least
+    a quarter as much as the strongest one. Measuring against the strongest driver,
+    not a fixed number, keeps the rule the same for every model, whatever its units."""
+    contributions = pd.Series(
+        {
+            "log_freshwater_percap_lag1": 0.104,
+            "log_gdp_pc_ppp_lag1": -0.017,
+            "safe_water_access_pct_lag1": 0.016,
+        }
+    )
+    row = pd.DataFrame([dict.fromkeys(contributions.index, 1.0)])
+    drivers = describe_drivers(contributions, row, risk_sign=1)
+    assert [d["variable"] for d in drivers] == ["freshwater_percap"]

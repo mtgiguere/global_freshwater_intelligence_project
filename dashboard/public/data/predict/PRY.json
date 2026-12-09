@@ -15,20 +15,6 @@
         "contribution": 1.9719835504100411,
         "value": 17306.504405614807,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.013848788992518166,
-        "value": 6218.197906941616,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": 0.009720382047489692,
-        "value": 6760500.000000001,
-        "typical": 6916100.0
       }
     ],
     "instability": [
@@ -61,20 +47,6 @@
         "contribution": -1.9948896036483348,
         "value": 138.99999999999994,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.016215043989941478,
-        "value": 6760500.000000001,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.015778569243848323,
-        "value": 64.1624896239257,
-        "typical": 80.6420172046077
       }
     ]
   }

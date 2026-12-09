@@ -61,20 +61,6 @@
         "contribution": 3.676878403108567,
         "value": 58621.00000000002,
         "typical": 752.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.01705063027329743,
-        "value": null,
-        "typical": 80.6420172046077
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.01021124245133251,
-        "value": 2488.72708535984,
-        "typical": 2488.72708535984
       }
     ]
   }

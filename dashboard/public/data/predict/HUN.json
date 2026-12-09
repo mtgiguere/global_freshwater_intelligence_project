@@ -15,20 +15,6 @@
         "contribution": -1.3960108871989905,
         "value": 624.6698359637832,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.025016258669747913,
-        "value": 16487.79739359441,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": 0.018921388857161218,
-        "value": -13.757388523182234,
-        "typical": -1.9419215410198487
       }
     ],
     "instability": [
@@ -61,20 +47,6 @@
         "contribution": -0.5183816134487279,
         "value": 99.6589320571195,
         "typical": 80.6420172046077
-      },
-      {
-        "variable": "refugee_outflow",
-        "effect": "lowers",
-        "contribution": -0.10147695388644934,
-        "value": 1952.9999999999993,
-        "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.0189001645357348,
-        "value": 9605100.00000001,
-        "typical": 6916100.0
       }
     ]
   }

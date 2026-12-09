@@ -15,20 +15,6 @@
         "contribution": -2.2597328508783905,
         "value": 263.82996686295587,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": -0.0318705980109371,
-        "value": 1137100.0000000007,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.024394995280908917,
-        "value": 2959.7867301126807,
-        "typical": 6792.13183495565
       }
     ],
     "instability": [

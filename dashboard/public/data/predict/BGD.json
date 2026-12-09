@@ -15,20 +15,6 @@
         "contribution": -1.3859148507685315,
         "value": 619.8899775580352,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": 0.024121770939418637,
-        "value": 169384899.99999982,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.014675148795977293,
-        "value": 59.1601050160444,
-        "typical": 80.6420172046077
       }
     ],
     "instability": [
@@ -45,13 +31,6 @@
         "contribution": 0.8214376801479375,
         "value": 1804.3493461776004,
         "typical": 6792.13183495565
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.14527435804135166,
-        "value": 2.4262003406307766,
-        "typical": -1.9419215410198487
       }
     ],
     "migration": [
@@ -61,20 +40,6 @@
         "contribution": 2.631082195881754,
         "value": 23935.0,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.20056862489087507,
-        "value": 169384899.99999982,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.02597362522734329,
-        "value": 619.8899775580352,
-        "typical": 2488.72708535984
       }
     ]
   }
