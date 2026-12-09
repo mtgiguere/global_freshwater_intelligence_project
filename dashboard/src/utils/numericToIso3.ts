@@ -69,6 +69,10 @@ export const numericToIso3: Record<string, string> = {
   '840': 'USA', '858': 'URY', '860': 'UZB', '548': 'VUT', '862': 'VEN',
   '704': 'VNM', '887': 'YEM', '894': 'ZMB', '716': 'ZWE', '275': 'PSE',
   '336': 'VAT', '352': 'ISL', '690': 'SYC',
+  // Shapes on the world map that were missing until a test checked every one
+  // (Armenia and Puerto Rico are scored and had been drawn grey):
+  '51':  'ARM', '630': 'PRI', '304': 'GRL', '732': 'ESH', '238': 'FLK',
+  '260': 'ATF', '540': 'NCL', '10':  'ATA',
 }
 
 /**

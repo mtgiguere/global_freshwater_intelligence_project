@@ -8,7 +8,8 @@
  * is removed. Visual correctness of the globe is verified in the browser.
  */
 
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, act } from '@testing-library/react'
+import { GeoJsonLayer } from '@deck.gl/layers'
 import { vi, beforeEach } from 'vitest'
 import GlobalWaterAtlas from '../GlobalWaterAtlas'
 import { api } from '../../api/client'
@@ -63,5 +64,20 @@ describe('GlobalWaterAtlas', () => {
     await waitFor(() =>
       expect(screen.queryByRole('table')).not.toBeInTheDocument()
     )
+  })
+
+  it('explains why a country without a forecast is grey, using its map name', async () => {
+    // Greenland (304) has no AQUASTAT freshwater or Fragile States Index data, so
+    // the models cannot score it. A reader who clicks it should learn why, not
+    // see a bare "GRL" and a dash.
+    vi.mocked(api.globalRisk).mockResolvedValue(MOCK_RISKS)
+    render(<GlobalWaterAtlas onCountrySelect={() => {}} onNavigate={() => {}} />)
+    await waitFor(() => expect(screen.getByTestId('deckgl-canvas')).toBeInTheDocument())
+    const props = vi.mocked(GeoJsonLayer).mock.calls.at(-1)![0] as unknown as {
+      onClick: (info: { object: unknown }) => void
+    }
+    act(() => props.onClick({ object: { id: '304', properties: { name: 'Greenland' } } }))
+    expect(screen.getByRole('heading', { name: 'Greenland' })).toBeInTheDocument()
+    expect(screen.getByText(/no forecast/i)).toBeInTheDocument()
   })
 })

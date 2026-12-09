@@ -133,7 +133,9 @@ export default function GlobalWaterAtlas({
       const iso3 = iso3FromMapId(object.id)
       if (!iso3) return
       const score = riskIndex.get(iso3)
-      const name = nameIndex.get(iso3) ?? iso3
+      // Unscored places (e.g. Greenland) are not in the risk list; fall back to the
+      // map's own name so the card never shows a bare code.
+      const name = nameIndex.get(iso3) ?? object.properties?.name ?? iso3
       setSelected({ iso3, name, score })
       onCountrySelect(iso3)
     },
@@ -202,23 +204,35 @@ export default function GlobalWaterAtlas({
                 </button>
                 <div className="eyebrow" style={{ marginBottom: 2 }}>{selected.iso3}</div>
                 <h3 style={{ marginBottom: 10 }}>{selected.name}</h3>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 4 }}>
-                  <span style={{ font: '600 36px/1 var(--serif)', color: 'var(--ink)' }}>
-                    {selected.score !== undefined ? selected.score.toFixed(1) : '—'}
-                  </span>
-                  <span style={{ fontSize: 14, color: 'var(--text)', fontWeight: 600 }}>
-                    {tierLabel(selected.score)}
-                  </span>
-                </div>
-                <div className="caption" style={{ marginBottom: 14 }}>Compound Risk Score, 0–100</div>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <button className="btn btn-primary" onClick={() => onNavigate('futures')}>
-                    Forecast →
-                  </button>
-                  <button className="btn btn-ghost" onClick={() => onNavigate('country')}>
-                    Country history
-                  </button>
-                </div>
+                {selected.score === undefined ? (
+                  <p className="caption" style={{ margin: 0, fontSize: 14 }}>
+                    <strong style={{ color: 'var(--ink)' }}>No forecast.</strong> The datasets
+                    the models need (freshwater from FAO AQUASTAT, the Fragile States Index,
+                    armed-conflict records) do not report this place separately, so it is left
+                    grey rather than guessed. Territories such as Greenland are often reported
+                    with, or without, the country they belong to.
+                  </p>
+                ) : (
+                  <>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 4 }}>
+                      <span style={{ font: '600 36px/1 var(--serif)', color: 'var(--ink)' }}>
+                        {selected.score.toFixed(1)}
+                      </span>
+                      <span style={{ fontSize: 14, color: 'var(--text)', fontWeight: 600 }}>
+                        {tierLabel(selected.score)}
+                      </span>
+                    </div>
+                    <div className="caption" style={{ marginBottom: 14 }}>Compound Risk Score, 0–100</div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <button className="btn btn-primary" onClick={() => onNavigate('futures')}>
+                        Forecast →
+                      </button>
+                      <button className="btn btn-ghost" onClick={() => onNavigate('country')}>
+                        Country history
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
