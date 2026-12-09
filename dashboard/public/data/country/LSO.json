@@ -605,5 +605,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1998,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1998: fighting between the government and Military faction (Lesotho).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/411"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1999,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1998: fighting between the government and Military faction (Lesotho).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/411"
+    }
   ]
 }

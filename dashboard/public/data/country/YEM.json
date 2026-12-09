@@ -614,5 +614,15 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "fsi_score",
+      "year": 2012,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 2011: fighting between the government and AQAP.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/230"
+    }
   ]
 }

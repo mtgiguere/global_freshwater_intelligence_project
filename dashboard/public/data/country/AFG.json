@@ -605,5 +605,31 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2001,
+      "label": "War began",
+      "sentence": "War began in 2001: fighting between Afghanistan, United Kingdom and United States of America.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13692"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2021,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 2002,
+      "label": "War began",
+      "sentence": "War began in 2001: fighting between Afghanistan, United Kingdom and United States of America.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13692"
+    }
   ]
 }

@@ -605,5 +605,15 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1991,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1991: fighting between the government and FRUD.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/379"
+    }
   ]
 }

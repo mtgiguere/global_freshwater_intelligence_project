@@ -614,5 +614,15 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1971,
+      "label": "War began",
+      "sentence": "War began in 1971: fighting between India and Pakistan.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/218"
+    }
   ]
 }

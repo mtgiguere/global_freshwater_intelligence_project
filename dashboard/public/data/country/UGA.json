@@ -605,5 +605,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1971,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1971: fighting between the government and Military faction (forces of Idi Amin).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/314"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1980,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1979: fighting between the government and Fronasa, Kikosi Maalum, UNLF.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/314"
+    }
   ]
 }

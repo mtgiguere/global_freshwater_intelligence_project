@@ -605,5 +605,31 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 2020,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2020,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2021,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    }
   ]
 }

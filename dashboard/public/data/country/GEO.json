@@ -605,5 +605,47 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 2021,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1991,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1991: fighting between the government and National Guard and Mkhedrioni.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/380"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1992,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1991: fighting between the government and National Guard and Mkhedrioni.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/380"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1993,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1993: fighting between the government and Republic of Abkhazia over Abkhazia.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/392"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2009,
+      "label": "Financial crisis",
+      "sentence": "Global financial crisis (2008-2009).",
+      "source": "IMF",
+      "url": "https://www.imf.org/en/publications/weo/issues/2016/12/31/crisis-and-recovery"
+    }
   ]
 }

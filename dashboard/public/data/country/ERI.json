@@ -605,5 +605,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1998,
+      "label": "War began",
+      "sentence": "War began in 1998: fighting between Eritrea and Ethiopia.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/409"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1999,
+      "label": "War began",
+      "sentence": "War began in 1998: fighting between Eritrea and Ethiopia.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/409"
+    }
   ]
 }
