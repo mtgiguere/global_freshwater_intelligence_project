@@ -2,11 +2,11 @@
   "iso3": "ATG",
   "country_name": "Antigua and Barbuda",
   "year": 2023,
-  "scarcity_score": 0.5332,
-  "instability_probability": 0.0063,
-  "migration_score": 0.2188,
+  "scarcity_score": 0.5341,
+  "instability_probability": 0.0018,
+  "migration_score": 0.2239,
   "compound_risk_score": 23.9,
-  "expected_refugees": 59.0,
+  "expected_refugees": 57.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.3778631247257362,
+        "contribution": -1.3827003536942357,
         "value": 560.1034037052991,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,14 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.4275109281891492,
+        "contribution": -2.3456805762374278,
         "value": 92800.00000000007,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.6324760611495003,
-        "value": null,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.48839172540610887,
+        "contribution": -0.6040027706908586,
         "value": 17456.872224310406,
         "typical": 6792.13183495565
       }
@@ -46,7 +39,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.974304448598996,
+        "contribution": -2.9694401422934606,
         "value": 58.000000000000014,
         "typical": 752.0
       }

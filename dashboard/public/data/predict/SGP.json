@@ -2,11 +2,11 @@
   "iso3": "SGP",
   "country_name": "Singapore",
   "year": 2023,
-  "scarcity_score": 0.6699,
-  "instability_probability": 0.0189,
-  "migration_score": 0.1819,
-  "compound_risk_score": 27.1,
-  "expected_refugees": 35.0,
+  "scarcity_score": 0.6685,
+  "instability_probability": 0.0152,
+  "migration_score": 0.1764,
+  "compound_risk_score": 26.8,
+  "expected_refugees": 29.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.1835502716494375,
+        "contribution": -3.1749684257363695,
         "value": 106.439180120283,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.5243479531693447,
+        "value": 100.0,
+        "typical": 80.6420172046077
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.4759519550285768,
+        "contribution": -0.4464095107303001,
         "value": null,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.3700557500537252,
-        "value": 68218.80533356198,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.18062989571131766,
-        "value": 100.0,
-        "typical": 80.6420172046077
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.25873195774591295,
+        "value": 106.439180120283,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.5487030781246722,
+        "contribution": -3.6544930164003744,
         "value": 33.00000000000001,
         "typical": 752.0
       }

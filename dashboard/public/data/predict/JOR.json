@@ -2,11 +2,11 @@
   "iso3": "JOR",
   "country_name": "Jordan",
   "year": 2023,
-  "scarcity_score": 0.7197,
-  "instability_probability": 0.5621,
-  "migration_score": 0.5029,
-  "compound_risk_score": 58.9,
-  "expected_refugees": 3042.0,
+  "scarcity_score": 0.7155,
+  "instability_probability": 0.3402,
+  "migration_score": 0.5089,
+  "compound_risk_score": 51.2,
+  "expected_refugees": 3061.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.9437415538528144,
+        "contribution": -3.8906324181745005,
         "value": 60.588491935556206,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 1.2917822357127444,
+        "contribution": 0.7255271516359062,
         "value": 60.588491935556206,
         "typical": 2488.72708535984
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8020379551826045,
+        "contribution": 0.67077444749797,
         "value": 11256299.999999998,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.7279870988242328,
+        "contribution": 0.5758476197940763,
         "value": -15.35280136360728,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.6769567013345659,
+        "contribution": 0.7109253877121955,
         "value": 3549.9999999999977,
         "typical": 752.0
       }

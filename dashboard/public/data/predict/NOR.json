@@ -2,11 +2,11 @@
   "iso3": "NOR",
   "country_name": "Norway",
   "year": 2023,
-  "scarcity_score": 0.1867,
-  "instability_probability": 0.0726,
-  "migration_score": 0.0544,
-  "compound_risk_score": 10.0,
-  "expected_refugees": 5.0,
+  "scarcity_score": 0.1872,
+  "instability_probability": 0.0882,
+  "migration_score": 0.0484,
+  "compound_risk_score": 10.4,
+  "expected_refugees": 4.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.36141090312125,
+        "contribution": 3.349382097687849,
         "value": 70000.20340373236,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.5225886541049113,
+        "value": 99.1184367586336,
+        "typical": 80.6420172046077
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3681464621407213,
+        "contribution": 0.40954785810143224,
         "value": -79.55192482550484,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.332187134870619,
-        "value": 70000.20340373236,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.25644247623335104,
-        "value": 99.1184367586336,
-        "typical": 80.6420172046077
+        "contribution": -0.13788250906218308,
+        "value": 79620.16354550795,
+        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.280970585900359,
+        "contribution": -5.402899639646057,
         "value": 5.0,
         "typical": 752.0
       }

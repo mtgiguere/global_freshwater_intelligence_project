@@ -226,11 +226,16 @@ def build_instability_features(panel: pd.DataFrame) -> pd.DataFrame:
         not the end — this mirrors the real-world prediction scenario where an
         analyst is looking forward, not backward.
 
-    Missing values in features are filled with 0. This is conservative — it
-    effectively treats "unknown" as "no stress / no conflict" which will cause
-    the model to under-predict risk for countries with sparse data. An
-    alternative (country mean imputation) introduces its own assumptions;
-    zero-fill is chosen for simplicity and interpretability.
+    Missing values stay missing. Most inputs are reported for only part of history
+    (safe-water access for about a quarter of country-years, the Fragile States Index
+    from 2006, GRACE groundwater from 2002). Filling those gaps with 0 used to tell the
+    model "nobody has safe water" for most of history, so it learned that 0 meant
+    "an early year" rather than "a dry country", and it penalised every country whose
+    data was missing. XGBoost handles gaps natively: at each split it learns from the
+    training data which side missing values should go to.
+
+    The one exception is armed conflict. UCDP lists only conflict years, so in the
+    Master Panel a blank conflict year means peace, and it is set to 0 before lagging.
 
     Args:
         panel: Master Panel DataFrame that has already had log transforms applied
@@ -241,8 +246,11 @@ def build_instability_features(panel: pd.DataFrame) -> pd.DataFrame:
     Returns:
         A DataFrame with one row per (iso3, year) and columns corresponding to
         the subset of ``_FEATURE_COLS`` that are present after feature construction.
-        All NaN values are filled with 0.
+        Unreported inputs are NaN; conflict gaps are 0 (no conflict).
     """
+    panel = panel.copy()
+    if "ucdp_conflict_binary" in panel.columns:
+        panel["ucdp_conflict_binary"] = panel["ucdp_conflict_binary"].fillna(0)
     p = add_lag_features(
         panel,
         cols=[
@@ -261,7 +269,7 @@ def build_instability_features(panel: pd.DataFrame) -> pd.DataFrame:
         windows=[3],
     )
     available = [c for c in _FEATURE_COLS if c in p.columns]
-    return p[available].fillna(0)
+    return p[available]
 
 
 def train_instability_model(

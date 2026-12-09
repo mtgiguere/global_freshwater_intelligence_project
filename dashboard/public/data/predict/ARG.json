@@ -2,11 +2,11 @@
   "iso3": "ARG",
   "country_name": "Argentina",
   "year": 2023,
-  "scarcity_score": 0.3557,
-  "instability_probability": 0.1349,
-  "migration_score": 0.3101,
-  "compound_risk_score": 26.2,
-  "expected_refugees": 211.0,
+  "scarcity_score": 0.355,
+  "instability_probability": 0.0717,
+  "migration_score": 0.3147,
+  "compound_risk_score": 24.2,
+  "expected_refugees": 203.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.0054948344613333,
+        "contribution": 1.0098790868506877,
         "value": 6430.598514302715,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.1194498134255992,
+        "contribution": 1.0411663895309902,
         "value": 45407899.99999997,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.4236174736599787,
+        "contribution": -0.3762868289733888,
         "value": 6430.598514302715,
         "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.3411354239232605,
+        "value": 13276.823211018893,
+        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.877644213056192,
+        "contribution": -1.8665775228943675,
         "value": 194.0,
         "typical": 752.0
       }

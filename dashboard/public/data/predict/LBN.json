@@ -2,11 +2,11 @@
   "iso3": "LBN",
   "country_name": "Lebanon",
   "year": 2023,
-  "scarcity_score": 0.5114,
-  "instability_probability": 0.4074,
-  "migration_score": 0.5629,
-  "compound_risk_score": 49.3,
-  "expected_refugees": 6974.0,
+  "scarcity_score": 0.5104,
+  "instability_probability": 0.1974,
+  "migration_score": 0.5678,
+  "compound_risk_score": 42.1,
+  "expected_refugees": 6956.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.0814283455853184,
+        "contribution": -1.079048630867528,
         "value": 835.5834609483982,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 1.0825345876580104,
+        "contribution": 0.723834122082335,
         "value": -3.8025203075450458,
         "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.7274341612233547,
+        "contribution": 0.48578725028492037,
         "value": 835.5834609483982,
         "typical": 2488.72708535984
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.5918317616562127,
+        "contribution": 0.42321386847143005,
         "value": 47.7,
         "typical": 80.6420172046077
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.5687460665032267,
+        "contribution": 1.6416857705824077,
         "value": 6794.000000000005,
         "typical": 752.0
       }

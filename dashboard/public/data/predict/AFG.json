@@ -2,11 +2,11 @@
   "iso3": "AFG",
   "country_name": "Afghanistan",
   "year": 2023,
-  "scarcity_score": 0.4878,
-  "instability_probability": 0.1143,
-  "migration_score": 0.9788,
-  "compound_risk_score": 52.9,
-  "expected_refugees": 2183446.0,
+  "scarcity_score": 0.487,
+  "instability_probability": 0.0761,
+  "migration_score": 0.9892,
+  "compound_risk_score": 51.9,
+  "expected_refugees": 2479825.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.7101895528160458,
+        "contribution": -0.7120279249084525,
         "value": 1161.9355722373696,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.6117585556264384,
+        "contribution": 0.9231774632190354,
         "value": 377.66562708070506,
         "typical": 6792.13183495565
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.39087370506778824,
+        "contribution": -0.7073315581365023,
         "value": 1.0,
         "typical": null
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.29221100695314817,
-        "value": -12.57695377158062,
-        "typical": -1.9419215410198487
+        "contribution": 0.4600969090301078,
+        "value": 40578799.999999985,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 7.261604651361704,
+        "contribution": 7.374064551033079,
         "value": 5661716.999999996,
         "typical": 752.0
       }

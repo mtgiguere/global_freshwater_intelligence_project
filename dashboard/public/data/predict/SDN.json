@@ -2,11 +2,11 @@
   "iso3": "SDN",
   "country_name": "Sudan",
   "year": 2023,
-  "scarcity_score": 0.6968,
-  "instability_probability": 0.2524,
-  "migration_score": 0.9305,
-  "compound_risk_score": 62.3,
-  "expected_refugees": 1120757.0,
+  "scarcity_score": 0.6914,
+  "instability_probability": 0.1522,
+  "migration_score": 0.9368,
+  "compound_risk_score": 58.9,
+  "expected_refugees": 1194973.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.5567379946276922,
+        "contribution": -3.5031894229898715,
         "value": 80.99896673668077,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.941665197374532,
+        "contribution": 0.8962862320677959,
         "value": 973.2252807617189,
         "typical": 6792.13183495565
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.6841769727671636,
+        "contribution": 0.6903789016098016,
         "value": 80.99896673668077,
         "typical": 2488.72708535984
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.6352492427502875,
+        "contribution": 0.5934113185171737,
         "value": 49383300.00000006,
         "typical": 6916100.0
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 6.624904155172407,
+        "contribution": 6.678627818115055,
         "value": 837188.0000000007,
         "typical": 752.0
       }

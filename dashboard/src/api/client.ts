@@ -139,7 +139,7 @@ export interface HypothesisResult {
 /**
  * ML model predictions for one country, as returned by GET /api/v1/predict/{iso3}.
  *
- * The three component scores come from the Phase 4 ML models (GBR, XGBoost, RF).
+ * The three component scores come from the Phase 4 ML models (XGBoost, XGBoost, RF).
  * The compound_risk_score is the weighted combination (scarcity 30%, instability 35%,
  * migration 35%) scaled to 0–100.
  *

@@ -2,11 +2,11 @@
   "iso3": "MWI",
   "country_name": "Malawi",
   "year": 2023,
-  "scarcity_score": 0.5222,
-  "instability_probability": 0.165,
-  "migration_score": 0.3699,
-  "compound_risk_score": 34.4,
-  "expected_refugees": 484.0,
+  "scarcity_score": 0.5209,
+  "instability_probability": 0.1767,
+  "migration_score": 0.3798,
+  "compound_risk_score": 35.1,
+  "expected_refugees": 505.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.1592057317523359,
+        "contribution": -1.1573069312784172,
         "value": 784.6863452129849,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.8501150994349155,
+        "contribution": 0.8378508068615338,
         "value": 560.635759714941,
         "typical": 6792.13183495565
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.63190919898625,
+        "contribution": 0.47144894462660886,
         "value": 20568700.0,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5243005792243639,
+        "contribution": -0.32532288955611877,
         "value": 4.493316328519632,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.1013215816393496,
+        "contribution": -1.0626377857010811,
         "value": 498.99999999999983,
         "typical": 752.0
       }

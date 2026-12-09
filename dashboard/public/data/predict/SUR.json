@@ -2,11 +2,11 @@
   "iso3": "SUR",
   "country_name": "Suriname",
   "year": 2023,
-  "scarcity_score": 0.1267,
-  "instability_probability": 0.0255,
-  "migration_score": 0.1871,
-  "compound_risk_score": 11.2,
-  "expected_refugees": 38.0,
+  "scarcity_score": 0.1276,
+  "instability_probability": 0.0253,
+  "migration_score": 0.1879,
+  "compound_risk_score": 11.3,
+  "expected_refugees": 34.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 4.15753790435505,
+        "contribution": 4.133041356765143,
         "value": 158866.68677908208,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.7391917054491932,
+        "contribution": -0.6747122201131424,
         "value": 623200.0000000002,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.4706588744331384,
-        "value": 7081.33357325783,
-        "typical": 6792.13183495565
+        "contribution": -0.2588643005056656,
+        "value": 28.197350804297027,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.46235589802818133,
+        "contribution": 0.2390806021080061,
         "value": 158866.68677908208,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.4542737687611953,
+        "contribution": -3.5439788133930414,
         "value": 35.0,
         "typical": 752.0
       }

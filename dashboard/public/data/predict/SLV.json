@@ -2,11 +2,11 @@
   "iso3": "SLV",
   "country_name": "El Salvador",
   "year": 2023,
-  "scarcity_score": 0.4247,
-  "instability_probability": 0.0689,
-  "migration_score": 0.712,
-  "compound_risk_score": 40.1,
-  "expected_refugees": 54747.0,
+  "scarcity_score": 0.4253,
+  "instability_probability": 0.062,
+  "migration_score": 0.7146,
+  "compound_risk_score": 39.9,
+  "expected_refugees": 53913.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,21 +14,21 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.056911927263936374,
+        "contribution": 0.053000299352588626,
         "value": 2488.72708535984,
         "typical": 2488.72708535984
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": 0.032034066949927366,
+        "contribution": 0.022071357231470756,
         "value": -6.509151980815664,
         "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": 0.021965484702632238,
+        "contribution": 0.015474773085406924,
         "value": 4355.960838883589,
         "typical": 6792.13183495565
       }
@@ -37,30 +37,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.505048383497342,
+        "contribution": -0.31674226554925555,
         "value": 2488.72708535984,
         "typical": 2488.72708535984
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3810003512253752,
+        "contribution": 0.25795095086708897,
         "value": -6.509151980815664,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.2487569362326758,
-        "value": null,
-        "typical": 80.6420172046077
+        "contribution": 0.15658205981133505,
+        "value": 6280300.000000005,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 3.676878403108567,
+        "contribution": 3.698519722241908,
         "value": 58621.00000000002,
         "typical": 752.0
       }

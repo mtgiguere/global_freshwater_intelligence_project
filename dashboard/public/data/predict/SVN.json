@@ -2,11 +2,11 @@
   "iso3": "SVN",
   "country_name": "Slovenia",
   "year": 2023,
-  "scarcity_score": 0.328,
-  "instability_probability": 0.014,
-  "migration_score": 0.0634,
-  "compound_risk_score": 12.5,
-  "expected_refugees": 6.0,
+  "scarcity_score": 0.3276,
+  "instability_probability": 0.0117,
+  "migration_score": 0.0584,
+  "compound_risk_score": 12.3,
+  "expected_refugees": 5.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.375875630542214,
+        "contribution": 1.3707028346712287,
         "value": 8839.644027961125,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -1.2627641412013326,
+        "contribution": -1.1647506903631437,
         "value": 25275.715967756998,
         "typical": 6792.13183495565
       },
       {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.8508372840622905,
-        "value": 2112099.9999999986,
-        "typical": 6916100.0
-      },
-      {
         "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.6562707116425736,
+        "contribution": 0.7444012915311032,
         "value": 99.1805295844644,
         "typical": 80.6420172046077
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.7170592475272133,
+        "value": 2112099.9999999986,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.162304879305884,
+        "contribution": -5.259230135076214,
         "value": 6.999999999999998,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "MLI",
   "country_name": "Mali",
   "year": 2023,
-  "scarcity_score": 0.4317,
-  "instability_probability": 0.1084,
-  "migration_score": 0.8028,
-  "compound_risk_score": 44.8,
-  "expected_refugees": 191988.0,
+  "scarcity_score": 0.4311,
+  "instability_probability": 0.0523,
+  "migration_score": 0.8054,
+  "compound_risk_score": 43.0,
+  "expected_refugees": 191078.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,46 +14,46 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.08960291218390921,
+        "contribution": 0.08272279026818069,
         "value": 2600.482649579761,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": -0.04041443218686254,
+        "contribution": -0.04628724564834556,
         "value": 877.8178424329343,
         "typical": 6792.13183495565
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.6892203819405404,
-        "value": 23072600.000000004,
-        "typical": 6916100.0
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.48405688106111483,
+        "contribution": 0.7466570590843912,
         "value": 877.8178424329343,
         "typical": 6792.13183495565
       },
       {
-        "variable": "ucdp_conflict_binary",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.3329852160921291,
-        "value": 1.0,
-        "typical": null
+        "contribution": -0.5024216435599373,
+        "value": 6.9925327660744,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.4570981366292108,
+        "value": 23072600.000000004,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.8441405614092945,
+        "contribution": 4.867278635893017,
         "value": 225726.0,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "BDI",
   "country_name": "Burundi",
   "year": 2023,
-  "scarcity_score": 0.5266,
-  "instability_probability": 0.1722,
-  "migration_score": 0.8344,
-  "compound_risk_score": 51.0,
-  "expected_refugees": 296921.0,
+  "scarcity_score": 0.5251,
+  "instability_probability": 0.0896,
+  "migration_score": 0.8333,
+  "compound_risk_score": 48.1,
+  "expected_refugees": 281990.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.2159974551505002,
+        "contribution": -1.2104032513879337,
         "value": 755.1930595505759,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.3987685680916184,
+        "contribution": 1.1727522742224392,
         "value": 263.58755005163795,
         "typical": 6792.13183495565
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.3761208293779055,
+        "contribution": -0.7056955098523758,
         "value": 1.0,
         "typical": null
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.3547468152386136,
+        "contribution": 0.4794575241621351,
         "value": 755.1930595505759,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 5.241238443944603,
+        "contribution": 5.317581951245666,
         "value": 320702.0000000002,
         "typical": 752.0
       }

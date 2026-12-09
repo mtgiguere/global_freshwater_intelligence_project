@@ -2,11 +2,11 @@
   "iso3": "HND",
   "country_name": "Honduras",
   "year": 2023,
-  "scarcity_score": 0.3359,
-  "instability_probability": 0.0359,
-  "migration_score": 0.7171,
-  "compound_risk_score": 36.4,
-  "expected_refugees": 58776.0,
+  "scarcity_score": 0.3344,
+  "instability_probability": 0.0554,
+  "migration_score": 0.7203,
+  "compound_risk_score": 37.2,
+  "expected_refugees": 58395.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.3149790078364822,
+        "contribution": 1.313140646064585,
         "value": 8664.096808523655,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.49640686156548325,
+        "value": 10463899.999999996,
+        "typical": 6916100.0
+      },
+      {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.7143962712399662,
+        "contribution": -0.4514954254194163,
         "value": 64.8354617771336,
         "typical": 80.6420172046077
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.5384390995217836,
-        "value": 8664.096808523655,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
+        "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.48110883573273894,
-        "value": 10463899.999999996,
-        "typical": 6916100.0
+        "contribution": 0.44002971834182975,
+        "value": 2482.2238490471395,
+        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 3.7325618871301414,
+        "contribution": 3.7435276105813684,
         "value": 64785.00000000006,
         "typical": 752.0
       }

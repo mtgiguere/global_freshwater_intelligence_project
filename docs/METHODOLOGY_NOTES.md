@@ -76,25 +76,57 @@ Fragile States Index.
 
 | Forecast as of | Countries | Onsets | Model AUC | FSI baseline AUC |
 |---|---|---|---|---|
-| 2010 | 171 | 17 | 0.647 | 0.577 |
-| 2013 | 173 | 23 | 0.686 | 0.742 |
-| 2016 | 173 | 9 | 0.763 | 0.730 |
-| 2019 | 173 | 16 | 0.729 | 0.665 |
-| **Average** | | | **0.706** | **0.679** |
+| 2010 | 171 | 17 | 0.643 | 0.577 |
+| 2013 | 173 | 23 | 0.695 | 0.742 |
+| 2016 | 173 | 9 | 0.751 | 0.730 |
+| 2019 | 173 | 16 | 0.695 | 0.665 |
+| **Average** | | | **0.696** | **0.679** |
 
 **Reading it:** modestly better than the obvious baseline in 3 of 4 years. With only 9-23
-onsets per year, differences of a few AUC points are within noise. Caught: Syria (2013),
-Lebanon (2016), Azerbaijan (2013, 2019). Missed: the Arab Spring (Tunisia, Libya, Yemen at
-3-8% in 2010), Myanmar 2021 (3%), Sudan 2019.
+onsets per year, differences of a few AUC points are within noise. Caught: Syria, Niger and
+Bangladesh (2013), Lebanon (2016). Missed: the Arab Spring (Tunisia, Libya at 3% in 2010),
+Myanmar 2021 (4%), Sudan 2019.
 
-**Ablations** (average AUC): without GRACE 0.690; without safe-water access 0.720. Both
-within noise of the full model (0.706), so neither input is removed. Known quirk kept on
+**Ablations** (average AUC, measured before the missing-values change below): without
+GRACE 0.690; without safe-water access 0.720. Both within noise of the full model (then
+0.706), so neither input is removed. Known quirk kept on
 record: GRACE measures all stored water, so glacier and ice loss (e.g. Norway, -79.6 cm)
 looks like groundwater depletion to the model.
 
+## Missing Values Stay Missing (December 2026)
+
+Until December 2026 every model filled unreported inputs with 0. Most inputs cover only
+part of history: safe-water access about a quarter of country-years (from 2000), the
+Fragile States Index from 2006, GRACE groundwater from 2002. So for most training years
+the models saw "nobody has safe water, fragility zero". They learned that those zeros
+meant "an early year", and they penalised any country whose data was missing today (for
+example Namibia, which reports no "safely managed" water figure). Now gaps stay gaps:
+XGBoost and the Random Forest learn from the data which way a missing value should go.
+The one exception is armed conflict, where UCDP's blank years mean peace and stay 0.
+
+The scarcity model moved from scikit-learn's GradientBoostingRegressor, which refuses
+missing values, to XGBoost with exact splits (the default 256-bin approximation is too
+coarse for a forecast this close to last year's value). Before and after, on the same data:
+
+| Model | Measure | Before | After | Baseline |
+|---|---|---|---|---|
+| Instability | backtest AUC, average of 4 years | 0.706 | 0.696 | 0.679 (FSI) |
+| Instability | average probability today vs. real onset rate (8.2%) | 11.5% | 8.4% | |
+| Scarcity | RMSE on 2015+ (log m³ per person) | 0.0635 | 0.0624 | 0.1016 (same as last year) |
+| Displacement | RMSE on 2015+ (log refugees + 1) | 0.470 | 0.475 | 0.420 (same as last year) |
+
+Ranking accuracy is unchanged within noise, but the instability probabilities are now
+honest on average: the old model overstated today's risk by about 40%, and 14 countries
+were above a 30% chance against 4 now. Twenty countries changed band on the risk map.
+
+**Open issue — the displacement model loses to "same as last year"**, before and after
+this change, and it underestimates the largest crises (Syria about 2.6 million predicted
+against 6.5 million). Planned fix: predict the change from last year's count rather than
+the count itself, and keep it only if it beats the baseline.
+
 **Earlier figure corrected:** a test-AUC of 0.74 quoted before this backtest came from a
 split that trained on 2012-2014 rows whose outcome windows reached into the test years
-(slight leakage). The backtest's 0.71 is the honest number.
+(slight leakage). The backtest's average (about 0.70) is the honest number.
 
 ## H1, H2, H3, H5 Measure Population Growth, Not Changing Water
 

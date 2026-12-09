@@ -2,11 +2,11 @@
   "iso3": "PHL",
   "country_name": "Philippines",
   "year": 2023,
-  "scarcity_score": 0.3899,
-  "instability_probability": 0.0983,
-  "migration_score": 0.4463,
-  "compound_risk_score": 30.8,
-  "expected_refugees": 1391.0,
+  "scarcity_score": 0.3885,
+  "instability_probability": 0.0834,
+  "migration_score": 0.443,
+  "compound_risk_score": 30.1,
+  "expected_refugees": 1219.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,55 +14,41 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.5964232103391988,
+        "contribution": 0.5941388984838887,
         "value": 4203.069209246841,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.7413239259051625,
-        "value": 113964300.00000009,
-        "typical": 6916100.0
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.5202625815424835,
+        "contribution": 0.8322064223955385,
         "value": 3577.701365732443,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.7095306387497112,
+        "value": 113964300.00000009,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.32831523501081394,
-        "value": 3.892861261797432,
-        "typical": -1.9419215410198487
+        "contribution": -0.5225302073173225,
+        "value": 1.0,
+        "typical": null
       }
     ],
     "migration": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.03168717732885853,
-        "value": 3577.701365732443,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.026835246337577702,
+        "contribution": -0.1562189563550055,
         "value": 586.0000000000002,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.025690517460461706,
-        "value": 113964300.00000009,
-        "typical": 6916100.0
       }
     ]
   }

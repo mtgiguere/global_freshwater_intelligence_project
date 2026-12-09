@@ -147,6 +147,27 @@ def test_build_instability_features_no_future_columns():
     assert "fsi_score" not in X.columns  # raw current FSI is future-leaky as a feature
 
 
+def test_build_instability_features_leave_unreported_inputs_missing_not_zero():
+    """Safe-water access is reported for about a quarter of country-years, the Fragile
+    States Index from 2006, satellite groundwater from 2002. Filling those gaps with 0
+    told the model "nobody has safe water" for most of history, and it learned that 0
+    meant "an early year", not "a dry country". A gap stays a gap: XGBoost learns where
+    to send missing values from the data itself."""
+    panel = _make_stable_panel()
+    panel["safe_water_access_pct"] = np.nan
+    X = build_instability_features(panel)
+    assert X["safe_water_access_pct_lag1"].isna().all()
+
+
+def test_build_instability_features_count_a_blank_conflict_year_as_no_conflict():
+    """UCDP lists only years with armed conflict, so in the Master Panel a blank
+    conflict year means peace, not "unknown". That one gap really is a zero."""
+    panel = _make_stable_panel()
+    panel["ucdp_conflict_binary"] = np.nan
+    X = build_instability_features(panel)
+    assert (X["ucdp_conflict_binary_lag1"].iloc[1:] == 0).all()
+
+
 # ---------------------------------------------------------------------------
 # train and predict
 # ---------------------------------------------------------------------------

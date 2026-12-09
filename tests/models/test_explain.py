@@ -110,12 +110,21 @@ def test_contributions_can_be_measured_against_a_chosen_reference_group():
 
 
 def test_driver_value_is_empty_when_the_input_was_missing_not_zero():
-    """Missing inputs are zero-filled before the model sees them, so the feature row
-    says 0. Showing "safe water access: 0%" for a country with no data would be false;
-    a variable listed as missing gets no value ("no data") instead."""
+    """A variable the API lists as unreported gets no value ("no data"), whatever
+    number the feature row holds: showing "safe water access: 0%" for a country with
+    no data would be false."""
     contributions = pd.Series({"safe_water_access_pct_lag1": 0.3})
     row = pd.DataFrame([{"safe_water_access_pct_lag1": 0.0}])
     driver = describe_drivers(contributions, row, risk_sign=1, missing={"safe_water_access_pct"})[0]
+    assert driver["value"] is None
+
+
+def test_driver_value_is_empty_when_the_feature_row_holds_a_gap():
+    """Models now receive unreported inputs as gaps (NaN), not zeros. A gap has no
+    value to show, and NaN is not valid JSON, so the driver says "no data" (None)."""
+    contributions = pd.Series({"safe_water_access_pct_lag1": 0.3})
+    row = pd.DataFrame([{"safe_water_access_pct_lag1": np.nan}])
+    driver = describe_drivers(contributions, row, risk_sign=1)[0]
     assert driver["value"] is None
 
 

@@ -2,10 +2,10 @@
   "iso3": "NRU",
   "country_name": "Nauru",
   "year": 2023,
-  "scarcity_score": 0.5112,
-  "instability_probability": 0.0037,
-  "migration_score": 0.0172,
-  "compound_risk_score": 16.1,
+  "scarcity_score": 0.5167,
+  "instability_probability": 0.0019,
+  "migration_score": 0.0252,
+  "compound_risk_score": 16.4,
   "expected_refugees": 3.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.0750525341682804,
+        "contribution": -1.0426902714465176,
         "value": 847.3858147614607,
         "typical": 2488.72708535984
       }
@@ -23,7 +23,7 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.116680250495847,
+        "contribution": -2.528990228681869,
         "value": 11799.999999999998,
         "typical": 6916100.0
       }
@@ -32,7 +32,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.431732294500107,
+        "contribution": -5.530677730558673,
         "value": 5.0,
         "typical": 752.0
       }

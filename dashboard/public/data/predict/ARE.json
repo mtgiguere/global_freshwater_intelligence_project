@@ -2,11 +2,11 @@
   "iso3": "ARE",
   "country_name": "United Arab Emirates",
   "year": 2023,
-  "scarcity_score": 0.8154,
-  "instability_probability": 0.1675,
-  "migration_score": 0.3113,
-  "compound_risk_score": 41.2,
-  "expected_refugees": 215.0,
+  "scarcity_score": 0.8058,
+  "instability_probability": 0.0809,
+  "migration_score": 0.3154,
+  "compound_risk_score": 38.0,
+  "expected_refugees": 205.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -5.185539030752115,
+        "contribution": -5.088561758756909,
         "value": 14.888371457324403,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -1.031092514435295,
+        "contribution": -0.9004429948655889,
         "value": 41828.555329810435,
         "typical": 6792.13183495565
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9650804816803429,
+        "contribution": 0.7436887140074395,
         "value": -3.1980444607141307,
         "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.6579757249687099,
+        "contribution": 0.6179644857742823,
         "value": 14.888371457324403,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.7703489959426224,
+        "contribution": -1.7663803314231337,
         "value": 198.99999999999991,
         "typical": 752.0
       }

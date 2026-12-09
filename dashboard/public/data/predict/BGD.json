@@ -2,11 +2,11 @@
   "iso3": "BGD",
   "country_name": "Bangladesh",
   "year": 2023,
-  "scarcity_score": 0.5314,
-  "instability_probability": 0.3249,
-  "migration_score": 0.6508,
-  "compound_risk_score": 50.1,
-  "expected_refugees": 23487.0,
+  "scarcity_score": 0.5321,
+  "instability_probability": 0.2577,
+  "migration_score": 0.6541,
+  "compound_risk_score": 47.9,
+  "expected_refugees": 23190.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.3859148507685315,
+        "contribution": -1.3945055813620821,
         "value": 619.8899775580352,
         "typical": 2488.72708535984
       }
@@ -23,14 +23,14 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.1986648762747063,
+        "contribution": 1.2380916567530948,
         "value": 169384899.99999982,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.8214376801479375,
+        "contribution": 0.7734534722330864,
         "value": 1804.3493461776004,
         "typical": 6792.13183495565
       }
@@ -39,7 +39,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.631082195881754,
+        "contribution": 2.6394561981409788,
         "value": 23935.0,
         "typical": 752.0
       }

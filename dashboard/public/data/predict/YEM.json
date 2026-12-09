@@ -2,11 +2,11 @@
   "iso3": "YEM",
   "country_name": "Yemen",
   "year": 2019,
-  "scarcity_score": 0.7217,
-  "instability_probability": 0.3569,
-  "migration_score": 0.6748,
-  "compound_risk_score": 57.8,
-  "expected_refugees": 32728.0,
+  "scarcity_score": 0.7191,
+  "instability_probability": 0.4434,
+  "migration_score": 0.6792,
+  "compound_risk_score": 60.9,
+  "expected_refugees": 32907.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.902021674087628,
+        "contribution": -3.896281606824559,
         "value": 61.61035021024683,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.9777174678785376,
+        "contribution": 1.2552666108083212,
         "value": 61.61035021024683,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.9203552567804582,
+        "contribution": 1.0432790511898928,
         "value": 1079.3293836625503,
         "typical": 6792.13183495565
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5117125636970741,
+        "contribution": 0.6973874966287985,
         "value": 34085200.00000002,
         "typical": 6916100.0
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.905535693820566,
+        "contribution": 2.9079753035865723,
         "value": 31145.0,
         "typical": 752.0
       }

@@ -218,9 +218,8 @@ def trim_to_forecast_year(country_rows: pd.DataFrame) -> pd.DataFrame:
     """Drop a country's blank recent years, so its last row is the year to forecast from.
 
     The Master Panel runs up to the current calendar year, but the sources publish 1-3
-    years late, so a country's most recent rows are blank. The feature builders zero-fill
-    blanks, so forecasting from a blank row tells the models the country has a population
-    of 1, an income of $1 and no safe water — and nearly every country then gets the same
+    years late, so a country's most recent rows are blank. Forecasting from a blank row
+    would feed the models nothing but gaps, and nearly every country would get the same
     score. Instead we forecast from the year just after the last year in which the core
     inputs were all actually observed: that year's lag-1 features are real data.
 

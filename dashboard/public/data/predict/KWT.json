@@ -2,11 +2,11 @@
   "iso3": "KWT",
   "country_name": "Kuwait",
   "year": 2023,
-  "scarcity_score": 0.9971,
-  "instability_probability": 0.0675,
-  "migration_score": 0.3889,
-  "compound_risk_score": 45.9,
-  "expected_refugees": 629.0,
+  "scarcity_score": 0.9929,
+  "instability_probability": 0.0112,
+  "migration_score": 0.4027,
+  "compound_risk_score": 44.3,
+  "expected_refugees": 695.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -7.636429813223294,
+        "contribution": -7.626406053114188,
         "value": 0.0,
         "typical": 2488.72708535984
       }
@@ -23,39 +23,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 1.8631956884422107,
+        "contribution": 1.0795016205692083,
         "value": 0.0,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -1.0360836252890295,
+        "contribution": -1.0064264546451158,
         "value": 26579.83216468758,
         "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.530596334963775,
+        "value": 100.0,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.555003989492543,
+        "contribution": -0.5448111762409098,
         "value": 100.0,
         "typical": 80.6420172046077
-      },
-      {
-        "variable": "refugee_outflow",
-        "effect": "lowers",
-        "contribution": -0.3745566671993583,
-        "value": 1981.0000000000007,
-        "typical": 752.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.21752686948748304,
-        "value": 0.0,
-        "typical": 2488.72708535984
       }
     ]
   }

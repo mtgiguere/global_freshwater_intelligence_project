@@ -2,11 +2,11 @@
   "iso3": "HTI",
   "country_name": "Haiti",
   "year": 2023,
-  "scarcity_score": 0.4917,
-  "instability_probability": 0.1193,
-  "migration_score": 0.6666,
-  "compound_risk_score": 42.3,
-  "expected_refugees": 29243.0,
+  "scarcity_score": 0.4915,
+  "instability_probability": 0.134,
+  "migration_score": 0.6706,
+  "compound_risk_score": 42.9,
+  "expected_refugees": 29187.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.7490386310951727,
+        "contribution": -0.7529783797219534,
         "value": 1130.6889335396195,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.9365893741525361,
+        "contribution": 1.0286973728396698,
         "value": 1256.7214359244804,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.7072702230047434,
-        "value": 3.083344459081109,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.4626433477108367,
+        "contribution": 0.45057593840290794,
         "value": 11503600.000000017,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.4443441004387569,
+        "value": 3.083344459081109,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.8800023937784136,
+        "contribution": 2.902606004662812,
         "value": 30307.000000000015,
         "typical": 752.0
       }

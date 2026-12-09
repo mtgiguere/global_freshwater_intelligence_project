@@ -106,6 +106,15 @@ def test_build_scarcity_features_no_future_leakage():
     assert "log_freshwater_percap" not in X.columns
 
 
+def test_build_scarcity_features_leave_unreported_inputs_missing_not_zero():
+    """A gap in safe-water or groundwater data is unknown, not zero. Zero-filling told
+    the model "nobody has safe water" for most of history (see build_instability_features)."""
+    panel = _make_declining_panel()
+    panel["safe_water_access_pct"] = np.nan
+    X = build_scarcity_features(panel)
+    assert X["safe_water_access_pct_lag1"].isna().all()
+
+
 # ---------------------------------------------------------------------------
 # train, predict, and benchmark
 # ---------------------------------------------------------------------------

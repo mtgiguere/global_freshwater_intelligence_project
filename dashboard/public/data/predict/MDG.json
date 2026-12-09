@@ -2,11 +2,11 @@
   "iso3": "MDG",
   "country_name": "Madagascar",
   "year": 2023,
-  "scarcity_score": 0.3243,
-  "instability_probability": 0.14,
-  "migration_score": 0.3716,
-  "compound_risk_score": 27.6,
-  "expected_refugees": 495.0,
+  "scarcity_score": 0.3253,
+  "instability_probability": 0.214,
+  "migration_score": 0.3806,
+  "compound_risk_score": 30.6,
+  "expected_refugees": 511.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.5032540686762879,
+        "contribution": 1.5013243039108237,
         "value": 11071.955521884793,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.6144499551961781,
-        "value": 30437300.000000052,
-        "typical": 6916100.0
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.48067786595696815,
+        "contribution": 0.9680261917161989,
         "value": 438.5162633531891,
         "typical": 6792.13183495565
       },
       {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.8450621282000793,
+        "value": 30437300.000000052,
+        "typical": 6916100.0
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.24456599157536402,
+        "contribution": -0.24694421592867002,
         "value": 11071.955521884793,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.1728347227722407,
+        "contribution": -1.0824196147359908,
         "value": 494.0,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "ECU",
   "country_name": "Ecuador",
   "year": 2023,
-  "scarcity_score": 0.2623,
-  "instability_probability": 0.1401,
-  "migration_score": 0.5116,
-  "compound_risk_score": 30.7,
-  "expected_refugees": 3431.0,
+  "scarcity_score": 0.262,
+  "instability_probability": 0.0576,
+  "migration_score": 0.5165,
+  "compound_risk_score": 28.0,
+  "expected_refugees": 3400.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.3009613261669077,
+        "contribution": 2.2970406319447467,
         "value": 24820.610217844103,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.194744815241429,
+        "contribution": 0.7718761907596491,
         "value": 17823900.000000015,
         "typical": 6916100.0
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5029096056442358,
+        "contribution": -0.2811768420750741,
         "value": 69.4563704697226,
         "typical": 80.6420172046077
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.22752188193640904,
+        "value": 24820.610217844103,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.7627667237073184,
+        "contribution": 0.7958823620714247,
         "value": 3204.999999999999,
         "typical": 752.0
       }

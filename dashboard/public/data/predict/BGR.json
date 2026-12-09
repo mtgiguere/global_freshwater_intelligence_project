@@ -3,10 +3,10 @@
   "country_name": "Bulgaria",
   "year": 2023,
   "scarcity_score": 0.4047,
-  "instability_probability": 0.0397,
-  "migration_score": 0.399,
-  "compound_risk_score": 27.5,
-  "expected_refugees": 724.0,
+  "instability_probability": 0.0236,
+  "migration_score": 0.4015,
+  "compound_risk_score": 27.0,
+  "expected_refugees": 684.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.3296581872889328,
+        "contribution": 0.32979285087729293,
         "value": 3248.2111250612293,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5125312666909303,
+        "contribution": 0.4432493350838195,
         "value": -13.411005060738992,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "population",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.4494761484555784,
-        "value": 6465099.999999999,
-        "typical": 6916100.0
+        "contribution": -0.338939669104584,
+        "value": 9597.867964065486,
+        "typical": 6792.13183495565
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.32188428248860873,
+        "contribution": -0.3229276102790027,
         "value": 3248.2111250612293,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.623471817728132,
+        "contribution": -0.624355779606849,
         "value": 790.0000000000003,
         "typical": 752.0
       }

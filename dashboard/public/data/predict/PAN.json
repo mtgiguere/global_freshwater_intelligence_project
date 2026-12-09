@@ -2,11 +2,11 @@
   "iso3": "PAN",
   "country_name": "Panama",
   "year": 2023,
-  "scarcity_score": 0.2428,
-  "instability_probability": 0.0119,
-  "migration_score": 0.3028,
-  "compound_risk_score": 18.3,
-  "expected_refugees": 191.0,
+  "scarcity_score": 0.2419,
+  "instability_probability": 0.0162,
+  "migration_score": 0.3118,
+  "compound_risk_score": 18.7,
+  "expected_refugees": 195.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.5669626552546103,
+        "contribution": 2.567668987246852,
         "value": 31040.00138157551,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.5185637183309882,
+        "contribution": -0.5283776330540423,
         "value": 15956.065393205909,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.4805170678999275,
-        "value": 2.230452622258995,
-        "typical": -1.9419215410198487
+        "contribution": -0.27049231842160226,
+        "value": 31040.00138157551,
+        "typical": 2488.72708535984
       },
       {
-        "variable": "population",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.42584089632582617,
-        "value": 4400800.000000002,
-        "typical": 6916100.0
+        "contribution": -0.22242423820571275,
+        "value": 2.230452622258995,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.9811321769841015,
+        "contribution": -1.8933728186786174,
         "value": 140.00000000000003,
         "typical": 752.0
       }

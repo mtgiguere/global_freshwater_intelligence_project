@@ -2,11 +2,11 @@
   "iso3": "CUB",
   "country_name": "Cuba",
   "year": 2023,
-  "scarcity_score": 0.4025,
-  "instability_probability": 0.0982,
-  "migration_score": 0.6146,
-  "compound_risk_score": 37.0,
-  "expected_refugees": 14261.0,
+  "scarcity_score": 0.4017,
+  "instability_probability": 0.0492,
+  "migration_score": 0.6136,
+  "compound_risk_score": 35.2,
+  "expected_refugees": 13177.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.39912170045159656,
+        "contribution": 0.3951206311589522,
         "value": 3446.7107059608597,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.4802522924958612,
+        "contribution": 0.36628338646376507,
         "value": 11059799.999999994,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.20522670132515486,
-        "value": 0.5254546846969803,
-        "typical": -1.9419215410198487
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.319151335702627,
+        "value": 7552.331522188427,
+        "typical": 6792.13183495565
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.13991833953303284,
+        "contribution": -0.14042906542046696,
         "value": 3446.7107059608597,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.1621730362810196,
+        "contribution": 2.168579263929278,
         "value": 14676.000000000002,
         "typical": 752.0
       }

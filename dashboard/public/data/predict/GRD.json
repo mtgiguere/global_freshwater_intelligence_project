@@ -2,11 +2,11 @@
   "iso3": "GRD",
   "country_name": "Grenada",
   "year": 2023,
-  "scarcity_score": 0.4615,
-  "instability_probability": 0.002,
-  "migration_score": 0.2166,
-  "compound_risk_score": 21.5,
-  "expected_refugees": 57.0,
+  "scarcity_score": 0.4608,
+  "instability_probability": 0.0015,
+  "migration_score": 0.2228,
+  "compound_risk_score": 21.7,
+  "expected_refugees": 56.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.3834336769468427,
+        "contribution": -0.36361811828726787,
         "value": 1710.67374885599,
         "typical": 2488.72708535984
       }
@@ -23,7 +23,7 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.485146090547787,
+        "contribution": -2.629357513965151,
         "value": 116900.00000000004,
         "typical": 6916100.0
       }
@@ -32,7 +32,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.0209280033037067,
+        "contribution": -2.995390906264074,
         "value": 51.00000000000001,
         "typical": 752.0
       }

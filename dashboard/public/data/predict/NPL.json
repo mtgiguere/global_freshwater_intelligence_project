@@ -2,11 +2,11 @@
   "iso3": "NPL",
   "country_name": "Nepal",
   "year": 2023,
-  "scarcity_score": 0.3615,
-  "instability_probability": 0.141,
-  "migration_score": 0.5667,
-  "compound_risk_score": 35.6,
-  "expected_refugees": 7356.0,
+  "scarcity_score": 0.3619,
+  "instability_probability": 0.2197,
+  "migration_score": 0.5753,
+  "compound_risk_score": 38.7,
+  "expected_refugees": 7731.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.996449820717644,
+        "contribution": 1.0062540402150808,
         "value": 6669.934104281694,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.8038495509364293,
-        "value": 29715399.99999996,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.5798841735805036,
-        "value": 6669.934104281694,
-        "typical": 2488.72708535984
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.5315436831474654,
+        "contribution": 0.961220742011792,
         "value": 1113.5546234122303,
         "typical": 6792.13183495565
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.845863956893445,
+        "value": 29715399.99999996,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.5964959337562323,
+        "contribution": 1.674183598794043,
         "value": 7328.999999999994,
         "typical": 752.0
       }

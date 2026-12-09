@@ -22,7 +22,7 @@ Phase 1  ✓  Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
 Phase 2  ✓  EDA: notebooks/01_eda.ipynb
 Phase 3  ✓  H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/) — results hardcoded in API
             H1/H2/H3/H5 measure population growth on fixed water (see docs/METHODOLOGY_NOTES.md)
-Phase 4  ✓  3 ML models (XGBoost, GBR, RF) + Compound Risk Score + FastAPI
+Phase 4  ✓  3 ML models (XGBoost ×2, RF) + Compound Risk Score + FastAPI
 Phase 5  ✓  React dashboard (4 panels, Deck.gl flat map, Recharts, search)
             Deployed to GitHub Pages — fully static, no backend required
 ```
@@ -65,7 +65,7 @@ PowerShell before running any `src.*` script.
 |------|---------|
 | `features.py` | `add_lag_features`, `add_rolling_features`, `add_log_transforms`, `temporal_train_test_split` |
 | `instability.py` | XGBoost binary classifier — P(FSI jump OR conflict onset within 3yr) |
-| `scarcity.py` | GradientBoosting regression — log(freshwater/cap 5yr ahead) |
+| `scarcity.py` | XGBoost regression — log(freshwater/cap 5yr ahead) |
 | `migration.py` | RandomForest regression — log(refugee outflow + 1) |
 | `compound_risk.py` | `compute_compound_risk_score` — weights: scarcity 30%, instability 35%, migration 35% |
 | `train_all.py` | CLI: trains all three models, evaluates vs baselines, saves to `data/models/` |

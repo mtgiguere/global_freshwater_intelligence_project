@@ -2,11 +2,11 @@
   "iso3": "LBY",
   "country_name": "Libya",
   "year": 2023,
-  "scarcity_score": 0.6717,
-  "instability_probability": 0.772,
-  "migration_score": 0.6499,
-  "compound_risk_score": 69.9,
-  "expected_refugees": 23199.0,
+  "scarcity_score": 0.6681,
+  "instability_probability": 0.2985,
+  "migration_score": 0.6506,
+  "compound_risk_score": 53.3,
+  "expected_refugees": 22093.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.2598782916583513,
+        "contribution": -3.2476883925604305,
         "value": 96.9018405120293,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 1.4848202563286759,
+        "contribution": 1.0387109119212254,
         "value": 96.9018405120293,
         "typical": 2488.72708535984
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 1.1634780270024203,
+        "contribution": 0.6160423474980052,
         "value": -4.572401285410975,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.6263467970665079,
+        "contribution": 0.3343690671666991,
         "value": 7223799.999999999,
         "typical": 6916100.0
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.5164546987228094,
+        "contribution": 2.5469301814772187,
         "value": 17810.999999999985,
         "typical": 752.0
       }

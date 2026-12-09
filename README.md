@@ -88,7 +88,7 @@ picture of a country's future.
 Phase 1  ✓  Data Engineering    — Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
 Phase 2  ✓  EDA                 — notebooks/01_eda.ipynb
 Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/)
-Phase 4  ✓  ML Modelling        — XGBoost + GBR + RandomForest + Compound Risk Score
+Phase 4  ✓  ML Modelling        — XGBoost (instability and scarcity) + RandomForest + Compound Risk Score
 Phase 5  ✓  Dashboard           — React 19 + Deck.gl + Recharts, deployed to GitHub Pages
 ```
 

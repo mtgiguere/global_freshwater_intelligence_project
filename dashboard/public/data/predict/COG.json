@@ -2,11 +2,11 @@
   "iso3": "COG",
   "country_name": "Congo",
   "year": 2023,
-  "scarcity_score": 0.2369,
-  "instability_probability": 0.0658,
-  "migration_score": 0.609,
-  "compound_risk_score": 30.7,
-  "expected_refugees": 13197.0,
+  "scarcity_score": 0.2366,
+  "instability_probability": 0.0467,
+  "migration_score": 0.614,
+  "compound_risk_score": 30.2,
+  "expected_refugees": 13249.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.6974765006229426,
+        "contribution": 2.689928828558886,
         "value": 36784.78448755812,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.6109366509134998,
+        "contribution": 0.823047655634,
         "value": 1686.0023439138504,
         "typical": 6792.13183495565
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.2793823102590977,
-        "value": 36784.78448755812,
-        "typical": 2488.72708535984
+        "contribution": -0.5569377094818628,
+        "value": 8.650717387933438,
+        "typical": -1.9419215410198487
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.26300665784336164,
-        "value": null,
-        "typical": 80.6420172046077
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.39166381570743397,
+        "value": 36784.78448755812,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.08127114046365,
+        "contribution": 2.1202738219685853,
         "value": 13331.000000000011,
         "typical": 752.0
       }

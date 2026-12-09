@@ -2,11 +2,11 @@
   "iso3": "CHL",
   "country_name": "Chile",
   "year": 2023,
-  "scarcity_score": 0.2177,
-  "instability_probability": 0.2854,
-  "migration_score": 0.4481,
-  "compound_risk_score": 32.2,
-  "expected_refugees": 1426.0,
+  "scarcity_score": 0.2179,
+  "instability_probability": 0.0802,
+  "migration_score": 0.4543,
+  "compound_risk_score": 25.2,
+  "expected_refugees": 1428.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.881160023620032,
+        "contribution": 2.8826778551710417,
         "value": 45261.51335270902,
         "typical": 2488.72708535984
       }
@@ -23,46 +23,46 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.277103582652053,
+        "contribution": 0.9146428396707051,
         "value": 19552999.99999998,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.5369636667409213,
-        "value": 97.6223377586439,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.44789014307956676,
+        "contribution": -0.490054789778369,
         "value": 45261.51335270902,
         "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.3327179681099369,
+        "value": -33.68680062543585,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.04140944460406899,
+        "contribution": 0.05209635007195175,
         "value": 1499.9999999999998,
         "typical": 752.0
       },
       {
-        "variable": "population",
+        "variable": "fsi_score",
         "effect": "raises",
-        "contribution": 0.02333725646371022,
-        "value": 19552999.99999998,
-        "typical": 6916100.0
+        "contribution": 0.029052561002317817,
+        "value": 43.2,
+        "typical": 68.19999999999999
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.010522762692999094,
-        "value": 45261.51335270902,
-        "typical": 2488.72708535984
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.027816882132319733,
+        "value": 19552999.99999998,
+        "typical": 6916100.0
       }
     ]
   }

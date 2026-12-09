@@ -2,11 +2,11 @@
   "iso3": "BWA",
   "country_name": "Botswana",
   "year": 2023,
-  "scarcity_score": 0.5005,
-  "instability_probability": 0.0113,
-  "migration_score": 0.2594,
-  "compound_risk_score": 24.5,
-  "expected_refugees": 104.0,
+  "scarcity_score": 0.4989,
+  "instability_probability": 0.0159,
+  "migration_score": 0.2632,
+  "compound_risk_score": 24.7,
+  "expected_refugees": 99.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9286097141968276,
+        "contribution": -0.9297690993299147,
         "value": 983.6500959878549,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5434537561499746,
+        "contribution": -0.4341599107714137,
         "value": 5.313051563269097,
         "typical": -1.9419215410198487
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.37693150091537975,
+        "contribution": -0.3954245184501633,
         "value": 64.5355149117976,
         "typical": 80.6420172046077
       },
       {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.33613353158376413,
-        "value": 2439900.0,
-        "typical": 6916100.0
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.3426220766856568,
+        "value": 983.6500959878549,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.5773073827195914,
+        "contribution": -2.5858657608600333,
         "value": 81.00000000000001,
         "typical": 752.0
       }

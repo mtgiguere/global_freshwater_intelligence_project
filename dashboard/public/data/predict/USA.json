@@ -2,11 +2,11 @@
   "iso3": "USA",
   "country_name": "United States",
   "year": 2023,
-  "scarcity_score": 0.3356,
-  "instability_probability": 0.2239,
-  "migration_score": 0.4394,
-  "compound_risk_score": 33.3,
-  "expected_refugees": 1265.0,
+  "scarcity_score": 0.3352,
+  "instability_probability": 0.23,
+  "migration_score": 0.4515,
+  "compound_risk_score": 33.9,
+  "expected_refugees": 1375.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.3387375896581035,
+        "contribution": 1.3354559164811326,
         "value": 8436.688227913783,
         "typical": 2488.72708535984
       }
@@ -23,32 +23,32 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.7072598238813226,
+        "contribution": 1.9787575367616954,
         "value": 334017299.99999964,
         "typical": 6916100.0
       }
     ],
     "migration": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.09827907833736389,
-        "value": 63886.13170698415,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.04104433886473999,
+        "contribution": 0.05030488184769638,
         "value": 334017299.99999964,
         "typical": 6916100.0
       },
       {
-        "variable": "refugee_outflow",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.03850988361053169,
-        "value": 1326.9999999999998,
-        "typical": 752.0
+        "contribution": -0.045078737905714664,
+        "value": 63886.13170698415,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "fsi_score",
+        "effect": "raises",
+        "contribution": 0.03208748119068332,
+        "value": 46.6,
+        "typical": 68.19999999999999
       }
     ]
   }

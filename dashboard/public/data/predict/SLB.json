@@ -2,11 +2,11 @@
   "iso3": "SLB",
   "country_name": "Solomon Islands",
   "year": 2023,
-  "scarcity_score": 0.2055,
-  "instability_probability": 0.0235,
-  "migration_score": 0.2076,
-  "compound_risk_score": 14.3,
-  "expected_refugees": 50.0,
+  "scarcity_score": 0.2047,
+  "instability_probability": 0.0312,
+  "migration_score": 0.22,
+  "compound_risk_score": 14.9,
+  "expected_refugees": 53.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.1437633929760342,
+        "contribution": 3.1286799068186704,
         "value": 57229.4786868203,
         "typical": 2488.72708535984
       }
@@ -23,14 +23,14 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.4869321950912127,
+        "contribution": -1.2861477450467647,
         "value": 781100.0000000003,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.5816457498943782,
+        "contribution": 0.6667773441721511,
         "value": 1788.6172792205703,
         "typical": 6792.13183495565
       }
@@ -39,7 +39,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.1776517754467206,
+        "contribution": -3.106683168201707,
         "value": 43.99999999999999,
         "typical": 752.0
       }

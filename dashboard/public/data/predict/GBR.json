@@ -2,11 +2,11 @@
   "iso3": "GBR",
   "country_name": "United Kingdom",
   "year": 2023,
-  "scarcity_score": 0.4377,
-  "instability_probability": 0.0624,
-  "migration_score": 0.3038,
+  "scarcity_score": 0.4367,
+  "instability_probability": 0.0533,
+  "migration_score": 0.3117,
   "compound_risk_score": 25.9,
-  "expected_refugees": 194.0,
+  "expected_refugees": 195.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.09173192122450928,
+        "contribution": -0.08405211760791644,
         "value": 2144.8435003845902,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.8217012330546276,
-        "value": 48433.009835767036,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7733795183792245,
+        "contribution": 1.0958898351422977,
         "value": 67603999.99999991,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.5272638176212786,
-        "value": 2144.8435003845902,
-        "typical": 2488.72708535984
+        "contribution": -0.6499940384097863,
+        "value": 48433.009835767036,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.33702410225203494,
+        "value": 99.8409886959696,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.7886341849900782,
+        "contribution": -1.771194533277303,
         "value": 216.99999999999997,
         "typical": 752.0
       }

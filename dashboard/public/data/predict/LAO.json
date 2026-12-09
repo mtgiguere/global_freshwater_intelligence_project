@@ -2,11 +2,11 @@
   "iso3": "LAO",
   "country_name": "Lao People's Democratic Republic",
   "year": 2023,
-  "scarcity_score": 0.2647,
-  "instability_probability": 0.0609,
-  "migration_score": 0.5596,
-  "compound_risk_score": 29.7,
-  "expected_refugees": 6662.0,
+  "scarcity_score": 0.2638,
+  "instability_probability": 0.0421,
+  "migration_score": 0.5641,
+  "compound_risk_score": 29.1,
+  "expected_refugees": 6606.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.3089538375550545,
+        "contribution": 2.301557180059772,
         "value": 25188.493673838406,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.5046710124833044,
-        "value": 2589.05015191628,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.3873950042296201,
+        "contribution": -0.4993852811274701,
         "value": 10.50158845120334,
         "typical": -1.9419215410198487
       },
       {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.470206434270367,
+        "value": 2589.05015191628,
+        "typical": 6792.13183495565
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.3118998671442387,
+        "contribution": -0.3534766738349572,
         "value": 25188.493673838406,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.52303705483675,
+        "contribution": 1.5970390365459024,
         "value": 6653.000000000005,
         "typical": 752.0
       }

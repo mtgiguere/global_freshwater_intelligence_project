@@ -8,7 +8,7 @@ Full workflow:
     3. Drop rows where the primary exposure variable (log_freshwater_percap) is
        missing — these rows cannot inform any of the three models.
     4. Train three models on a temporal split (pre-2015 train / 2015+ test):
-         a. Water Scarcity Forecaster (GradientBoostingRegressor)
+         a. Water Scarcity Forecaster (XGBRegressor)
             — predicts log freshwater per capita 5 years ahead
          b. Instability Risk Predictor (XGBoost binary classifier)
             — predicts P(FSI jump OR conflict onset within 3 years)
@@ -35,7 +35,7 @@ Prerequisites:
 
 Outputs written to data/models/:
     - instability_model.joblib    — XGBoost binary classifier (pickled via joblib)
-    - scarcity_model.joblib       — GradientBoosting regressor (pickled via joblib)
+    - scarcity_model.joblib       — XGBoost regressor (pickled via joblib)
     - migration_model.joblib      — RandomForest regressor (pickled via joblib)
     - normalization_stats.json    — min/max ranges for scarcity and migration outputs,
                                     used by the API to map raw model predictions to [0, 1]
@@ -137,8 +137,9 @@ def _prepare_panel(panel: pd.DataFrame) -> pd.DataFrame:
         models — scarcity predicts it directly, instability and migration use it
         as a key feature. A row with no freshwater data provides essentially no
         signal on the dimension we care most about and would introduce noise.
-        Other columns (GDP, conflict, FSI) may still be missing after this step;
-        those are handled by the individual model feature builders via zero-fill.
+        Other columns (GDP, conflict, FSI) may still be missing after this step.
+        They stay missing: the models learn from gaps natively (see the feature
+        builders). Only blank conflict years become 0, because they mean peace.
 
     We drop individual ROWS with missing freshwater, not entire COUNTRIES. This
     preserves data for countries that have incomplete time coverage (e.g. South
@@ -163,13 +164,13 @@ def _prepare_panel(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def train_scarcity(panel: pd.DataFrame) -> dict:
-    """Train the water scarcity forecaster (GradientBoosting) and return model + stats.
+    """Train the water scarcity forecaster (XGBoost) and return model + stats.
 
     Workflow:
         1. Build the 5-year-ahead log freshwater target for each country-year.
         2. Build the feature matrix (lagged and rolling water/economic variables).
         3. Split at 2015: train on pre-2015 data, evaluate on 2015 onward.
-        4. Train the GradientBoostingRegressor on the training split.
+        4. Train the XGBRegressor on the training split.
         5. Compare model RMSE to persistence baseline RMSE on the test split.
            Print a warning if the model does not beat the baseline.
         6. Compute and return the normalisation range from the full training dataset
@@ -202,7 +203,7 @@ def train_scarcity(panel: pd.DataFrame) -> dict:
 
     Returns:
         A dict with two keys:
-            ``model`` — the fitted GradientBoostingRegressor
+            ``model`` — the fitted XGBRegressor
             ``norm``  — dict with ``min`` and ``max`` of training-time predictions,
                         for consistent normalisation in the API
     """
@@ -330,23 +331,20 @@ def train_migration(panel: pd.DataFrame) -> dict:
     """Train the migration pressure estimator (RandomForest) and return model + stats.
 
     Workflow:
-        1. Drop rows where ``refugee_outflow`` is NaN. Unlike the other two models,
-           which can zero-fill missing features, the migration model CANNOT treat
-           unreported refugee data as zero — missing reports are not the same as
-           peaceful situations. (See the ``migration.py`` module docstring for the
-           full rationale.)
+        1. Drop rows where ``refugee_outflow`` is NaN: it is the target, and a missing
+           report is not the same as zero refugees. (See the ``migration.py`` module
+           docstring for the full rationale.)
         2. Build the log(refugee_outflow + 1) target and the feature matrix.
-        3. Filter to rows where both target and all features are available.
+        3. Keep rows where the target is available. Inputs may have gaps.
         4. Train on the pre-2015 split using ``train_migration_model``.
         5. Compute and return the normalisation range from all valid predictions.
 
-    Why the additional ``features.notna().all(axis=1)`` filter?
-        The migration feature matrix includes ``log_refugee_outflow_lag1`` — the
-        lagged own outflow, which requires two consecutive years of UNHCR data.
-        For countries that begin reporting mid-series, the first valid year will
-        have a NaN lag-1 feature even after zero-fill. The
-        ``features.notna().all(axis=1)`` check catches any residual NaNs that
-        zero-fill missed (this should rarely trigger but is a safety net).
+    Why no filter on the inputs?
+        Rows used to need every input reported. Safe-water access, the Fragile States
+        Index and last year's refugee count each cover only part of history, so that
+        rule threw away most of the training data, and with it most of the years
+        before 2006. The Random Forest learns from gaps natively, so only the target
+        has to be present.
 
     Normalization range:
         As with scarcity, the training-time min/max of all valid predictions is
@@ -378,7 +376,7 @@ def train_migration(panel: pd.DataFrame) -> dict:
     # Align to common index before filtering — lag features drop early rows.
     common = features.index.intersection(target.index)
     features, target = features.loc[common], target.loc[common]
-    valid = target.notna() & features.notna().all(axis=1)
+    valid = target.notna()
     # X and y follow universal ML naming conventions (PEP8 exemption)
     X, y = features[valid], target[valid]
     print(f"  Training rows: {len(X)}")
@@ -458,7 +456,7 @@ def save_models(
               endpoint to compute instability probabilities.
 
         scarcity_model.joblib
-            — Pickled GradientBoostingRegressor. Loaded by the API to predict
+            — Pickled XGBRegressor. Loaded by the API to predict
               log freshwater per capita 5 years ahead.
 
         migration_model.joblib

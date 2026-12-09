@@ -2,11 +2,11 @@
   "iso3": "BIH",
   "country_name": "Bosnia and Herzegovina",
   "year": 2023,
-  "scarcity_score": 0.316,
+  "scarcity_score": 0.3165,
   "instability_probability": 0.0164,
-  "migration_score": 0.6383,
-  "compound_risk_score": 32.4,
-  "expected_refugees": 19768.0,
+  "migration_score": 0.6429,
+  "compound_risk_score": 32.6,
+  "expected_refugees": 19829.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.5282652853486796,
+        "contribution": 1.5197323040912851,
         "value": 11077.127385716796,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "population",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.5334877099929145,
-        "value": 3204800.0000000023,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.36881301979767156,
-        "value": 86.9845581115841,
-        "typical": 80.6420172046077
+        "contribution": -0.27933734007907335,
+        "value": 6327.162068491737,
+        "typical": 6792.13183495565
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.2591083439911017,
+        "contribution": -0.2521900008994271,
         "value": null,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.24139494392904454,
+        "value": 3204800.0000000023,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.5208995960466565,
+        "contribution": 2.571900296229869,
         "value": 19466.000000000007,
         "typical": 752.0
       }

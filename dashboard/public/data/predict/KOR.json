@@ -2,11 +2,11 @@
   "iso3": "KOR",
   "country_name": "Korea, Republic of",
   "year": 2023,
-  "scarcity_score": 0.4787,
-  "instability_probability": 0.0518,
-  "migration_score": 0.2974,
-  "compound_risk_score": 26.6,
-  "expected_refugees": 177.0,
+  "scarcity_score": 0.4775,
+  "instability_probability": 0.1885,
+  "migration_score": 0.3057,
+  "compound_risk_score": 31.6,
+  "expected_refugees": 179.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.6561838791528316,
+        "contribution": -0.6557724929075448,
         "value": 1255.0179186949301,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.9887776928802486,
-        "value": 35809.013810514414,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.6415605679264991,
+        "contribution": 1.142315528858744,
         "value": 51672599.999999985,
         "typical": 6916100.0
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.4440440721255436,
+        "contribution": 0.9670548894963577,
         "value": 99.1703476690398,
         "typical": 80.6420172046077
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.8011232452478726,
+        "value": 35809.013810514414,
+        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.923780316794291,
+        "contribution": -1.865145988529548,
         "value": 132.0,
         "typical": 752.0
       }

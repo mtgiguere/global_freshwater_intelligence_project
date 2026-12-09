@@ -2,11 +2,11 @@
   "iso3": "MUS",
   "country_name": "Mauritius",
   "year": 2023,
-  "scarcity_score": 0.4399,
-  "instability_probability": 0.008,
-  "migration_score": 0.3134,
-  "compound_risk_score": 24.4,
-  "expected_refugees": 221.0,
+  "scarcity_score": 0.439,
+  "instability_probability": 0.0061,
+  "migration_score": 0.3174,
+  "compound_risk_score": 24.5,
+  "expected_refugees": 211.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,44 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.07159891126353614,
+        "contribution": -0.08220818754567517,
         "value": 2178.97020489924,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.020994842986765433,
-        "value": 10688.438311272193,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": -0.02093162108838442,
-        "value": 1262500.0,
-        "typical": 6916100.0
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.0182172107984662,
+        "contribution": -1.0930433618533426,
         "value": 1262500.0,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.5273128709814046,
+        "contribution": -0.569490218724095,
         "value": 10688.438311272193,
         "typical": 6792.13183495565
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.3880588968883967,
+        "contribution": -0.3701584596090834,
         "value": 4.247028919899282,
         "typical": -1.9419215410198487
       }
@@ -60,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.6847646136023104,
+        "contribution": -1.6860647680610419,
         "value": 207.99999999999997,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "UZB",
   "country_name": "Uzbekistan",
   "year": 2023,
-  "scarcity_score": 0.554,
-  "instability_probability": 0.3467,
-  "migration_score": 0.5406,
-  "compound_risk_score": 47.7,
-  "expected_refugees": 5127.0,
+  "scarcity_score": 0.5531,
+  "instability_probability": 0.3191,
+  "migration_score": 0.544,
+  "compound_risk_score": 46.8,
+  "expected_refugees": 4992.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.688355678932785,
+        "contribution": -1.6823098419113922,
         "value": 467.6728310849591,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.8311851962824585,
-        "value": 34938999.99999997,
-        "typical": 6916100.0
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.8006516253351583,
+        "contribution": 0.8830405280829291,
         "value": 3576.7155271605398,
         "typical": 6792.13183495565
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.6738469776013517,
-        "value": 79.8452973794026,
-        "typical": 80.6420172046077
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.8489935512057855,
+        "value": 34938999.99999997,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.44679803149425423,
+        "value": 467.6728310849591,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.291193647030741,
+        "contribution": 1.306240682825446,
         "value": 4347.000000000002,
         "typical": 752.0
       }

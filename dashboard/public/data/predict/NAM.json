@@ -2,11 +2,11 @@
   "iso3": "NAM",
   "country_name": "Namibia",
   "year": 2023,
-  "scarcity_score": 0.4407,
-  "instability_probability": 0.0735,
-  "migration_score": 0.344,
-  "compound_risk_score": 27.8,
-  "expected_refugees": 338.0,
+  "scarcity_score": 0.4395,
+  "instability_probability": 0.0518,
+  "migration_score": 0.3494,
+  "compound_risk_score": 27.2,
+  "expected_refugees": 330.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.10405868512490997,
+        "contribution": -0.10281279703971449,
         "value": 2131.73720663524,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.5666344598805881,
+        "contribution": 0.6476546041236725,
         "value": 3905.551352681638,
         "typical": 6792.13183495565
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.2725451162875834,
-        "value": null,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.22831350132473743,
+        "contribution": -0.4107241385697853,
         "value": 4.777196251352024,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.24114277526561637,
+        "value": null,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.4371422704774885,
+        "contribution": -1.4210857739113272,
         "value": 317.0,
         "typical": 752.0
       }

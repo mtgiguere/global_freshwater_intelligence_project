@@ -2,11 +2,11 @@
   "iso3": "PER",
   "country_name": "Peru",
   "year": 2023,
-  "scarcity_score": 0.2149,
-  "instability_probability": 0.152,
-  "migration_score": 0.5291,
-  "compound_risk_score": 30.3,
-  "expected_refugees": 4374.0,
+  "scarcity_score": 0.2145,
+  "instability_probability": 0.0933,
+  "migration_score": 0.5345,
+  "compound_risk_score": 28.4,
+  "expected_refugees": 4375.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.965167165755047,
+        "contribution": 2.954632921001703,
         "value": 49021.01654353257,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7861583329370478,
+        "contribution": 0.7278233392169932,
         "value": 33475399.999999944,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.538791212371143,
+        "contribution": -0.4117068736828514,
         "value": 49021.01654353257,
         "typical": 2488.72708535984
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.4736834112007637,
+        "contribution": 0.3735308328186511,
         "value": -2.3317834951199337,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.09790648072958,
+        "contribution": 1.126056486396119,
         "value": 4020.9999999999973,
         "typical": 752.0
       }

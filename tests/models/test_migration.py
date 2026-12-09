@@ -90,6 +90,23 @@ def test_build_migration_features_no_raw_refugee_outflow():
     """Raw refugee_outflow must not appear as a feature — it is the target."""
     X = build_migration_features(_make_migration_panel())
     assert "refugee_outflow" not in X.columns
+
+
+def test_build_migration_features_leave_unreported_inputs_missing_not_zero():
+    """Same rule as the instability model: a gap in safe-water data is unknown, not
+    "nobody has safe water". The Random Forest handles missing values natively."""
+    panel = _make_migration_panel()
+    panel["safe_water_access_pct"] = np.nan
+    X = build_migration_features(panel)
+    assert X["safe_water_access_pct_lag1"].isna().all()
+
+
+def test_build_migration_features_count_a_blank_conflict_year_as_no_conflict():
+    """UCDP lists only conflict years: a blank conflict year means peace, so it is 0."""
+    panel = _make_migration_panel(n_countries=1)
+    panel["ucdp_conflict_binary"] = np.nan
+    X = build_migration_features(panel)
+    assert (X["ucdp_conflict_binary_lag1"].iloc[1:] == 0).all()
     assert "log_refugee_outflow" not in X.columns
 
 

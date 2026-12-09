@@ -2,11 +2,11 @@
   "iso3": "RUS",
   "country_name": "Russian Federation",
   "year": 2023,
-  "scarcity_score": 0.2448,
-  "instability_probability": 0.0522,
-  "migration_score": 0.7394,
-  "compound_risk_score": 35.1,
-  "expected_refugees": 79975.0,
+  "scarcity_score": 0.2449,
+  "instability_probability": 0.0319,
+  "migration_score": 0.7418,
+  "compound_risk_score": 34.4,
+  "expected_refugees": 78764.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.5229449894821303,
+        "contribution": 2.522227206762309,
         "value": 29895.25574562791,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.093960885643901,
+        "contribution": 0.9779273950087373,
         "value": 144236900.0000001,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.356744857962185,
-        "value": 76.115615937165,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.347661366147222,
+        "contribution": -0.37962979041185463,
         "value": 29895.25574562791,
         "typical": 2488.72708535984
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.35712006166693755,
+        "value": 1.0,
+        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.045321123860776,
+        "contribution": 4.045773447342217,
         "value": 80093.00000000001,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "TLS",
   "country_name": "Timor-Leste",
   "year": 2023,
-  "scarcity_score": 0.3727,
-  "instability_probability": 0.0347,
-  "migration_score": 0.059,
-  "compound_risk_score": 14.5,
-  "expected_refugees": 6.0,
+  "scarcity_score": 0.372,
+  "instability_probability": 0.0261,
+  "migration_score": 0.0585,
+  "compound_risk_score": 14.1,
+  "expected_refugees": 5.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.8881781727425186,
+        "contribution": 0.8762769060349274,
         "value": 5999.437666828548,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,23 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.2059348704479635,
+        "contribution": -1.4630057837406638,
         "value": 1369300.0000000012,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.7452404510905035,
+        "contribution": 0.8878815091088472,
         "value": 1579.7108527640305,
         "typical": 6792.13183495565
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.3874567175706034,
-        "value": 5999.437666828548,
-        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.210103964256123,
+        "contribution": -5.29778147519799,
         "value": 5.999999999999999,
         "typical": 752.0
       }

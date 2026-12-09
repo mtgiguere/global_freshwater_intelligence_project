@@ -118,7 +118,7 @@ class CountryPrediction(BaseModel):
     the composite), where higher always means more risk:
 
     - scarcity_score: How much water stress is the country likely to face in
-      the next 5 years? Produced by a GradientBoosting regression model trained
+      the next 5 years? Produced by an XGBoost (gradient-boosted trees) regression model trained
       to predict log(renewable freshwater per capita). The raw prediction (more
       water = lower risk) is inverted so that 1.0 = severe scarcity.
 
