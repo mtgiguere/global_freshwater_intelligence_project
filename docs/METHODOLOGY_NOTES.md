@@ -95,3 +95,25 @@ looks like groundwater depletion to the model.
 **Earlier figure corrected:** a test-AUC of 0.74 quoted before this backtest came from a
 split that trained on 2012-2014 rows whose outcome windows reached into the test years
 (slight leakage). The backtest's 0.71 is the honest number.
+
+## H1, H2, H3, H5 Measure Population Growth, Not Changing Water
+
+AQUASTAT's total renewable water resources is a long-term average, fixed for each
+country (Egypt: 1.0 billion m³ in every year 1961-2022). With country fixed effects,
+the only within-country variation left in log(freshwater per capita) is
+-log(population): across the panel the two correlate at -1.000 after demeaning.
+
+So H1, H2, H3 and H5 estimate the association between **population growth on a fixed
+water supply** and each outcome. That is a real form of water stress, but it cannot be
+separated from every other effect of population growth. For H1 part of the effect is
+mechanical, because GDP per capita also divides by population. The scarcity forecast
+is likewise, in effect, a population projection over a fixed supply.
+
+Not affected: H4, H4b and H6 (safe-water access varies over time) and H7 (GRACE
+storage varies over time).
+
+**Todo: re-test with water that changes.** The standard approach in the literature
+uses rainfall and drought shocks, which vary from year to year independently of
+population (e.g. Miguel, Satyanath & Sergenti 2004). Candidate open dataset: SPEI
+(Standardised Precipitation-Evapotranspiration Index, global gridded, CC BY).
+Aggregate to country-year, then re-run H1-H3 and H5 with it as the exposure.

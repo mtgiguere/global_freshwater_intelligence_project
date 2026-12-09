@@ -177,13 +177,15 @@ class HypothesisResult(BaseModel):
     on 1,000-10,000 country-year observations, and ask: "How surprised should
     we be by this data if there really were no relationship?" The p_value
     answers that question. A p_value of 0.05 means there is only a 5% chance
-    of seeing data this extreme by pure chance, so we have 95% confidence the
-    relationship is real.
+    of seeing data this extreme if there were truly no relationship. It is not
+    the probability that the relationship is real, and a significant result is
+    an association, not proof of cause.
 
     The `beta` coefficient tells us the SIZE of the relationship, not just
-    whether it exists. A beta of 0.47 on log(freshwater) → log(GDP) means:
-    doubling freshwater per capita is associated with a 47% higher GDP per
-    capita, all else equal.
+    whether it exists. A beta of 0.47 on log(freshwater per capita) → log(GDP)
+    means: doubling freshwater per capita is associated with a 47% higher GDP per
+    capita. Within a country, though, freshwater per capita changes only through
+    population, so for H1, H2, H3 and H5 this is a population-growth effect.
     """
 
     id: str = Field(..., description="Hypothesis identifier: H1, H2, H3 ... H7 (or H4b)")

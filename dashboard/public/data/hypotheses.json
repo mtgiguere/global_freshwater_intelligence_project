@@ -1,7 +1,7 @@
 [
   {
     "id": "H1",
-    "label": "Freshwater → GDP per capita",
+    "label": "Less water per person (population growth) → GDP per capita",
     "exposure": "log_freshwater_percap",
     "outcome": "log_gdp_pc_ppp",
     "beta": 0.4689,
@@ -12,7 +12,7 @@
   },
   {
     "id": "H2",
-    "label": "Freshwater → State fragility",
+    "label": "Less water per person (population growth) → State fragility",
     "exposure": "log_freshwater_percap",
     "outcome": "fsi_score",
     "beta": -11.059,
@@ -23,14 +23,14 @@
   },
   {
     "id": "H3",
-    "label": "Freshwater → Conflict probability",
+    "label": "Less water per person (population growth) → Conflict probability",
     "exposure": "log_freshwater_percap",
     "outcome": "ucdp_conflict_binary",
     "beta": -0.049,
     "p_value": 0.082,
     "n_obs": 10438,
-    "confirmed": true,
-    "note": "Directionally confirmed; p=0.08"
+    "confirmed": false,
+    "note": "Right direction but not significant (p=0.08)"
   },
   {
     "id": "H4",
@@ -56,7 +56,7 @@
   },
   {
     "id": "H5",
-    "label": "Freshwater → Refugee outflow",
+    "label": "Less water per person (population growth) → Refugee outflow",
     "exposure": "log_freshwater_percap",
     "outcome": "log_refugee_outflow",
     "beta": -0.929,
@@ -73,8 +73,8 @@
     "beta": -0.1,
     "p_value": 0.113,
     "n_obs": 1520,
-    "confirmed": true,
-    "note": "Directionally confirmed; p=0.11"
+    "confirmed": false,
+    "note": "Right direction but not significant (p=0.11)"
   },
   {
     "id": "H7",
