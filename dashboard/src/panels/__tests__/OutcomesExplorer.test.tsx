@@ -21,4 +21,21 @@ describe('OutcomesExplorer', () => {
     await waitFor(() => expect(screen.getByText('Not significant')).toBeInTheDocument())
     expect(screen.queryByText('Confirmed')).not.toBeInTheDocument()
   })
+
+  it('describes the statistics in plain words: no raw variable names, no "not yet"', async () => {
+    // "not yet significant" implies more data would get there, which we cannot know.
+    vi.mocked(api.hypotheses).mockResolvedValue([
+      {
+        id: 'H3', label: 'Less water per person (population growth) → Conflict probability',
+        exposure: 'log_freshwater_percap', outcome: 'ucdp_conflict_binary',
+        beta: -0.049, p_value: 0.082, n_obs: 10438, confirmed: false,
+      },
+    ])
+    vi.mocked(api.countryDetail).mockRejectedValue(new Error('offline'))
+    const { container } = render(<OutcomesExplorer iso3="EGY" />)
+    await waitFor(() => expect(screen.getByText('Not significant')).toBeInTheDocument())
+    expect(container).not.toHaveTextContent('log_freshwater_percap')
+    expect(container).not.toHaveTextContent('ucdp_conflict_binary')
+    expect(container).not.toHaveTextContent(/not yet/i)
+  })
 })

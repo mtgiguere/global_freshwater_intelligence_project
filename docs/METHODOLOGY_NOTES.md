@@ -117,3 +117,32 @@ uses rainfall and drought shocks, which vary from year to year independently of
 population (e.g. Miguel, Satyanath & Sergenti 2004). Candidate open dataset: SPEI
 (Standardised Precipitation-Evapotranspiration Index, global gridded, CC BY).
 Aggregate to country-year, then re-run H1-H3 and H5 with it as the exposure.
+
+## Known Blind Spots — Shared Water (todo / limitations)
+
+Recorded 2026-12-08 so they are not lost. None are modelled yet.
+
+**1. Upstream dependency (todo).** GFIP treats a country's water as one number. It
+does not know who controls it. Egypt gets about 97% of its renewable water from
+upstream (the Nile, now regulated by Ethiopia's GERD), and Pakistan about three
+quarters (the Indus, under a treaty India declared "in abeyance" in April 2025).
+AQUASTAT publishes this as the *dependency ratio*, so it is available. Candidate
+input for the instability model, to be tested with the backtest (scripts/backtest.py),
+not added on faith.
+
+**2. Disputes inside countries (limitation).** The unit of analysis is the whole
+country, so disputes between jurisdictions sharing a river are invisible: the
+Colorado River (seven US states, a 1922 compact that over-allocated the river) or
+the Cauvery (Karnataka and Tamil Nadu, deadly riots in 2016). The US scores low risk
+nationally, which is fair at that level but hides basin-level stress. The literature
+suggests institutions (binding agreements, accepted courts) decide whether shared-
+water tension stays in courtrooms or turns violent.
+
+**3. News and narratives (scope note).** Rhetoric can raise tension
+(Yanagizawa-Drott 2014, on radio in Rwanda) and news text improves conflict
+forecasts (Mueller & Rauh 2018, APSR). Note the counterpoint for water: in shared
+river basins, cooperative events outnumber conflictive ones roughly two to one
+(Wolf et al. 2003), so "water wars" framing may overstate the risk. GDELT-style news
+data could sharpen the instability model, which missed fast-moving events like the
+Arab Spring. Machine-coded news is noisy and grows in volume over time, so this
+would be its own project.

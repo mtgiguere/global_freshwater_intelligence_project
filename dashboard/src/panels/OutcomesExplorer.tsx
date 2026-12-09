@@ -280,9 +280,12 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
  * @returns A plain-English sentence summarising the finding.
  */
 const interpret = (h: HypothesisResult): string => {
-  const dir = h.beta > 0 ? "increases" : "decreases";
-  const sig = h.p_value < 0.05 ? "statistically significant" : "directionally consistent but not yet statistically significant";
-  return `A unit improvement in ${h.exposure} ${dir} ${h.outcome} by ${Math.abs(h.beta).toFixed(3)} units. This result is ${sig} (p = ${h.p_value.toFixed(3)}, n = ${h.n_obs.toLocaleString()} country-years).`;
+  // The size of the effect is explained in plain words in the card's lead text,
+  // so this line only says how much confidence the numbers support.
+  const stats = `p = ${h.p_value.toFixed(3)}, n = ${h.n_obs.toLocaleString()} country-years`;
+  return h.p_value < 0.05
+    ? `Statistically significant (${stats}): unlikely to be chance alone.`
+    : `Not statistically significant (${stats}): a result this size could plausibly be chance.`;
 };
 
 // ---------------------------------------------------------------------------

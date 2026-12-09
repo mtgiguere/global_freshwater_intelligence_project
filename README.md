@@ -61,6 +61,9 @@ its value, whether nature supplies it or people make it:
 - **Other critical bottlenecks.** Taiwan and advanced microchips, a handful of countries
   and critical minerals, global grain exporters and food: a country rich in something
   the world needs is stable partly *because* of it, and exposed if that changes.
+- **Talk and narratives.** News and political rhetoric, such as Egypt's warnings over
+  Ethiopia's Nile dam or the 2025 suspension of the Indus Waters Treaty, can both raise
+  tension and signal it early. GFIP's models read no news.
 
 Following every one of these would be a different and much larger project. GFIP stays
 deliberately with water. Treat its forecasts as one lens among several, not a complete
