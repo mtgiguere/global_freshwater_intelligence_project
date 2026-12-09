@@ -39,7 +39,7 @@ import worldAtlas from 'world-atlas/countries-110m.json'
 import { api } from '../api/client'
 import type { CountryRisk } from '../api/client'
 import { riskColor, buildRiskIndex } from '../utils/riskColors'
-import { numericToIso3 } from '../utils/numericToIso3'
+import { iso3FromMapId } from '../utils/numericToIso3'
 
 // Convert the TopoJSON topology to a GeoJSON FeatureCollection once at module
 // load — this is a pure transform of a static file, so it never needs to run again.
@@ -130,7 +130,7 @@ export default function GlobalWaterAtlas({
     // The world-atlas shapefile uses ISO 3166-1 numeric IDs; numericToIso3
     // bridges to the alpha-3 codes used throughout the GFIP data stack.
     getFillColor: (f) => {
-      const iso3 = numericToIso3[String(f.id)]
+      const iso3 = iso3FromMapId(f.id)
       return riskColor(iso3 ? riskIndex.get(iso3) : undefined)
     },
     getLineColor: [255, 255, 255, 40],
@@ -139,7 +139,7 @@ export default function GlobalWaterAtlas({
     // CountryDeepDive and MLFutures are primed for this country.
     onClick: ({ object }) => {
       if (!object) { setSelected(null); return }
-      const iso3 = numericToIso3[String(object.id)]
+      const iso3 = iso3FromMapId(object.id)
       if (!iso3) return
       const score = riskIndex.get(iso3)
       const name = nameIndex.get(iso3) ?? iso3
