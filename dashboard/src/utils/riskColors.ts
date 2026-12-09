@@ -62,10 +62,36 @@ export function buildRiskIndex(risks: CountryRisk[]): Map<string, number> {
  * @param score - CRS value 0–100, or undefined if no data exists for the country.
  * @returns RGBA tuple [r, g, b, a] with values 0–255.
  */
+/**
+ * The four risk bands, lowest first, as a traffic light: green, amber, orange,
+ * dark red. Readers understand green-to-red without thinking about it.
+ *
+ * Adjusted for the 1 in 12 men with red-green colour blindness. In the original
+ * traffic light, green and orange were nearly identical to them (colour-blind
+ * difference dE 2.3; 8 is the target). Here the green leans blue-green and the
+ * red is darker, so every pair stays distinguishable (worst pair dE 9.5, checked
+ * with the dataviz palette validator) and severity also shows as darkness from
+ * amber upward. Labels in the legend and country card carry the band names, so
+ * colour is never the only cue.
+ * Used by both the map fill and its legend, so the two cannot drift apart.
+ */
+export const RISK_BANDS = [
+  { label: 'Low', range: 'under 30', min: 0, hex: '#3fae7a' },
+  { label: 'Elevated', range: '30–50', min: 30, hex: '#f0c330' },
+  { label: 'High', range: '50–70', min: 50, hex: '#e2742a' },
+  { label: 'Critical', range: '70 and above', min: 70, hex: '#8f1a1f' },
+] as const
+
+/** Countries without a score: neutral grey (no hue), so it never reads as a band. */
+export const NO_DATA_HEX = '#c4c4c4'
+
+function hexToRgba(hex: string, alpha = 255): RGBA {
+  const n = parseInt(hex.slice(1), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255, alpha]
+}
+
 export function riskColor(score: number | undefined): RGBA {
-  if (score === undefined) return [150, 150, 150, 100]  // No data — neutral grey
-  if (score >= 70) return [198, 40, 40, 200]            // Critical — deep red
-  if (score >= 50) return [230, 81, 0, 200]             // High — orange
-  if (score >= 30) return [249, 168, 37, 200]           // Elevated — amber
-  return [46, 125, 50, 200]                             // Low — green
+  if (score === undefined) return hexToRgba(NO_DATA_HEX, 140)
+  const band = [...RISK_BANDS].reverse().find(b => score >= b.min) ?? RISK_BANDS[0]
+  return hexToRgba(band.hex)
 }

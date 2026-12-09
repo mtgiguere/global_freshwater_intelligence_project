@@ -7,44 +7,31 @@ import { riskColor } from '../riskColors'
 // as Deck.gl layer fill colours.
 //
 // Thresholds (from GlobalWaterAtlas legend, matching Phase 3 CRS bins):
-//   ≥ 70  → Critical  (deep red)
+//   ≥ 70  → Critical  (dark red)
 //   ≥ 50  → High      (orange)
 //   ≥ 30  → Elevated  (amber)
-//   < 30  → Low       (green)
+//   < 30  → Low       (blue-green)
+// Traffic light, adjusted for colour-blind readers (see riskColors.ts).
 //   undefined → No data (grey, lower alpha so base map shows through)
 // ------------------------------------------------------------
 
 describe('riskColor', () => {
-  it('returns deep red for a Critical score (≥70)', () => {
-    const [r, g, b, a] = riskColor(75)
-    expect(r).toBeGreaterThan(150)   // red channel dominant
-    expect(g).toBeLessThan(80)
-    expect(b).toBeLessThan(80)
-    expect(a).toBeGreaterThan(0)
+  it('reads as a traffic light: green for low risk, red for critical', () => {
+    // Green-to-red is understood at a glance. The green leans blue-green so that
+    // red-green colour-blind readers can still tell Low from High (validated with
+    // the dataviz palette checker: worst colour-blind pair dE 9.5, target >= 8).
+    const [lr, lg, lb] = riskColor(20)
+    expect(lg).toBeGreaterThan(lr)
+    expect(lg).toBeGreaterThan(lb)
+    const [cr, cg, cb] = riskColor(75)
+    expect(cr).toBeGreaterThan(cg * 2)
+    expect(cr).toBeGreaterThan(cb * 2)
   })
 
-  it('returns orange for a High score (50–69)', () => {
-    const [r, g, b, a] = riskColor(55)
-    expect(r).toBeGreaterThan(150)   // red + green channels → orange
-    expect(g).toBeGreaterThan(0)
-    expect(b).toBeLessThan(50)
-    expect(a).toBeGreaterThan(0)
-  })
-
-  it('returns amber for an Elevated score (30–49)', () => {
-    const [r, g, b, a] = riskColor(40)
-    expect(r).toBeGreaterThan(150)
-    expect(g).toBeGreaterThan(100)   // amber has a high green channel
-    expect(b).toBeLessThan(80)
-    expect(a).toBeGreaterThan(0)
-  })
-
-  it('returns green for a Low score (<30)', () => {
-    const [r, g, b, a] = riskColor(20)
-    expect(r).toBeLessThan(100)
-    expect(g).toBeGreaterThan(80)    // green channel dominant
-    expect(b).toBeLessThan(100)
-    expect(a).toBeGreaterThan(0)
+  it('gets darker from Elevated to Critical, so severity also shows as lightness', () => {
+    const lightness = ([r, g, b]: number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b
+    const bands = [40, 55, 75].map(score => lightness(riskColor(score)))
+    for (let i = 1; i < bands.length; i++) expect(bands[i]).toBeLessThan(bands[i - 1])
   })
 
   it('returns grey with lower alpha when score is undefined (no data)', () => {
@@ -59,10 +46,9 @@ describe('riskColor', () => {
   // Boundary conditions — these are exactly the threshold values.
   // An off-by-one error here silently miscategorises countries.
   it('score of exactly 70 is Critical, not High', () => {
-    // Critical is deep red; High is orange. Both have high R, but Critical has
-    // much lower G channel (40 vs 81) — so comparing full tuples is clearest.
-    expect(riskColor(70)).toEqual([198, 40, 40, 200])
-    expect(riskColor(69)).toEqual([230, 81, 0, 200])
+    expect(riskColor(70)).toEqual(riskColor(95))
+    expect(riskColor(69)).toEqual(riskColor(55))
+    expect(riskColor(70)).not.toEqual(riskColor(69))
   })
 
   it('score of exactly 50 is High, not Elevated', () => {

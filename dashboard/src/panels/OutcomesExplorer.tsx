@@ -280,9 +280,12 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
  * @returns A plain-English sentence summarising the finding.
  */
 const interpret = (h: HypothesisResult): string => {
-  const dir = h.beta > 0 ? "increases" : "decreases";
-  const sig = h.p_value < 0.05 ? "statistically significant" : "directionally consistent but not yet statistically significant";
-  return `A unit improvement in ${h.exposure} ${dir} ${h.outcome} by ${Math.abs(h.beta).toFixed(3)} units. This result is ${sig} (p = ${h.p_value.toFixed(3)}, n = ${h.n_obs.toLocaleString()} country-years).`;
+  // The size of the effect is explained in plain words in the card's lead text,
+  // so this line only says how much confidence the numbers support.
+  const stats = `p = ${h.p_value.toFixed(3)}, n = ${h.n_obs.toLocaleString()} country-years`;
+  return h.p_value < 0.05
+    ? `Statistically significant (${stats}): unlikely to be chance alone.`
+    : `Not statistically significant (${stats}): a result this size could plausibly be chance.`;
 };
 
 // ---------------------------------------------------------------------------
@@ -381,20 +384,20 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
 
   return (
     <div style={{ maxWidth: 900 }}>
-      <h2>Global Outcomes Explorer</h2>
+      <p className="eyebrow">What we found</p>
+      <h2 style={{ fontSize: 40, marginBottom: 12 }}>Seven questions about water and people</h2>
 
       {/* Global study banner — makes clear these are worldwide findings, not per-country */}
       <div style={{
-        background: "#1a3a5c",
+        background: "var(--navy)",
         color: "white",
-        borderRadius: 8,
+        borderRadius: 10,
         padding: "12px 18px",
         marginBottom: 20,
         display: "flex",
         alignItems: "center",
         gap: 14,
       }}>
-        <span style={{ fontSize: 28 }}>🌍</span>
         <div>
           <div style={{ fontWeight: 700, fontSize: 15 }}>
             Worldwide findings · up to 10,000 country-year observations
@@ -421,10 +424,8 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
         {hypotheses.map(h => {
           const desc = DESCRIPTIONS[h.id];
           return (
-            <div key={h.id} style={{
-              border: "1px solid #ddd",
-              borderRadius: 8,
-              padding: 16,
+            <div key={h.id} className="card" style={{
+              padding: "20px 22px",
               // Green border = statistically significant (p < 0.05).
               // Amber border = right direction, but could plausibly be chance.
               borderLeft: `4px solid ${h.confirmed ? "#2e7d32" : "#e65100"}`,

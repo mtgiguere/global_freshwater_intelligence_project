@@ -63,8 +63,8 @@ export default function CountrySearch({
         onChange={e => setQuery(e.target.value)}
         placeholder="Search country…"
         style={{
-          padding: '5px 10px', borderRadius: 4, border: '1px solid rgba(255,255,255,0.3)',
-          background: 'rgba(255,255,255,0.1)', color: 'white', fontSize: 13, width: 180,
+          padding: '8px 16px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.25)',
+          background: 'rgba(255,255,255,0.08)', color: 'white', fontSize: 14, width: 210,
         }}
       />
       {suggestions.length > 0 && (
@@ -73,7 +73,7 @@ export default function CountrySearch({
           style={{
             position: 'absolute', top: '100%', left: 0, right: 0, margin: 0,
             padding: 0, listStyle: 'none', background: 'white', border: '1px solid #ddd',
-            borderRadius: 4, boxShadow: '0 4px 12px rgba(0,0,0,0.15)', zIndex: 100,
+            borderRadius: 10, boxShadow: '0 8px 24px rgba(0,0,0,0.18)', zIndex: 100, overflow: 'hidden',
           }}
         >
           {suggestions.map(c => (

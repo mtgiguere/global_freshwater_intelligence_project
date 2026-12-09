@@ -41,6 +41,7 @@
 
 import { useEffect, useState } from "react";
 import type { CountryPrediction, Driver } from "../api/client";
+import { RISK_BANDS } from "../utils/riskColors";
 import { api } from "../api/client";
 
 /**
@@ -101,7 +102,7 @@ function DriverLine({ driver }: { driver: Driver }) {
   const arrow = driver.effect === "raises" ? "▲ raises risk" : "▼ lowers risk";
   return (
     <li style={{ margin: "2px 0" }}>
-      <strong style={{ color: driver.effect === "raises" ? "#b71c1c" : "#2e7d32" }}>{arrow}</strong>
+      <strong style={{ color: driver.effect === "raises" ? "#ad3826" : "#1f6fb2" }}>{arrow}</strong>
       {" — "}
       {variable.label}: {value}
       {typical}
@@ -237,13 +238,13 @@ const MODELS: Array<{
  */
 function ScoreBar({ value, color }: { value: number; color: string }) {
   return (
-    <div style={{ background: "#eee", borderRadius: 4, height: 10, margin: "6px 0" }}>
+    <div style={{ background: "var(--water-soft)", borderRadius: 999, height: 8, margin: "10px 0 14px" }}>
       <div
         style={{
           width: `${Math.round(value * 100)}%`,
           background: color,
           height: "100%",
-          borderRadius: 4,
+          borderRadius: 999,
           transition: "width 0.4s ease",
         }}
       />
@@ -296,26 +297,23 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
     };
   }, [iso3]);
 
+  const band = prediction
+    ? [...RISK_BANDS].reverse().find(b => prediction.compound_risk_score >= b.min) ?? RISK_BANDS[0]
+    : null;
+
   return (
-    <div style={{ maxWidth: 800 }}>
-      <h2>Risk Forecast — {prediction?.country_name ?? iso3}</h2>
-      <p style={{ color: "#555", marginBottom: 16, lineHeight: 1.6 }}>
-        These scores come from three machine learning models trained on the GFIP Master
-        Panel. Each answers one question about this country's near-term future. They are not
-        statements that something will happen — they are <em>risk signals</em>: the models
-        learned which patterns came before past crises, and flag whether those patterns are
-        present in the most recent year of data. Because the data sources publish one to three
-        years late, that year is shown next to the score below.
-      </p>
-      <p style={{ color: "#777", fontSize: 13, marginBottom: 20, lineHeight: 1.5 }}>
-        Together they feed the <strong>Compound Risk Score</strong> — a single 0–100 index
-        for comparing countries' overall water-related risk. The map colours it as Critical
-        (70+), High (50–70), Elevated (30–50) and Low (under 30). These bands are for
-        comparison; they have not been validated as alarm thresholds.
+    <div style={{ maxWidth: 860 }}>
+      <p className="eyebrow">Risk forecast</p>
+      <h2 style={{ fontSize: 40, marginBottom: 12 }}>{prediction?.country_name ?? iso3}</h2>
+      <p className="lede">
+        Three models each answer one question about this country's near-term future. These
+        are <em>risk signals</em>, not predictions that something will happen: the models
+        learned which patterns came before past crises, and check whether those patterns are
+        present in the latest data.
       </p>
 
       {loading && <p>Loading predictions…</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p style={{ color: "#ad3826" }}>{error}</p>}
 
       {prediction && (
         <>
@@ -335,7 +333,7 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
                 padding: "8px 12px",
                 marginBottom: 16,
                 fontSize: 13,
-                color: "#e65100",
+                color: "#8a3b00",
               }}
             >
               Synthetic data — models not yet trained on real Master Panel. Run{" "}
@@ -343,51 +341,56 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
             </div>
           )}
 
+          {/* Summary: the compound score, its band on the map, and the data year. */}
           <div
             aria-label="Compound Risk Score"
-            style={{
-              background: "#f5f5f5",
-              borderRadius: 8,
-              padding: 16,
-              marginBottom: 24,
-              textAlign: "center",
-            }}
+            className="card"
+            style={{ padding: "24px 28px", margin: "8px 0 28px", display: "flex", gap: 32, alignItems: "center", flexWrap: "wrap" }}
           >
-            <div style={{ fontSize: 48, fontWeight: 700, color: "#37474f" }}>
-              {prediction.compound_risk_score.toFixed(1)}
+            <div>
+              <div style={{ font: "600 64px/1 var(--serif)", color: "var(--ink)" }}>
+                {prediction.compound_risk_score.toFixed(1)}
+              </div>
+              {band && (
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, fontWeight: 600, color: "var(--ink)" }}>
+                  <span className="swatch" style={{ background: band.hex }} />
+                  {band.label} on the risk map
+                </div>
+              )}
             </div>
-            <div style={{ fontSize: 14, color: "#555" }}>
-              Compound Risk Score (0–100) · based on data through {prediction.year - 1}
+            <div style={{ flex: 1, minWidth: 260, fontSize: 14, color: "var(--text)" }}>
+              <strong>Compound Risk Score (0–100)</strong> · based on data through {prediction.year - 1}.
+              <div className="caption" style={{ marginTop: 6 }}>
+                Combines the three forecasts below. The data sources publish one to three years
+                late, so the score reflects the latest year available. Bands are for comparing
+                countries, not validated alarm thresholds.
+              </div>
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 24 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 20, marginBottom: 28 }}>
             {MODELS.map(m => {
               const raw = prediction[m.key];
               const score = typeof raw === "number" ? raw : 0;
               return (
-                <div
-                  key={m.key}
-                  style={{ border: `2px solid ${m.color}`, borderRadius: 8, padding: 16 }}
-                >
-                  <h3 style={{ margin: "0 0 8px", color: m.color }}>{m.label}</h3>
-                  <ScoreBar value={score} color={m.color} />
+                <section key={m.key} className="card" style={{ padding: "22px 26px" }}>
+                  <h3 style={{ marginBottom: 2 }}>{m.label}</h3>
+                  <ScoreBar value={score} color="var(--water)" />
                   {/* Plain-language verdict — the so-what, shown immediately after the bar */}
-                  <p style={{ margin: "8px 0 10px", fontSize: 14, color: "#1a1a1a",
-                    background: "#fafafa", padding: "8px 10px", borderRadius: 4, lineHeight: 1.6 }}>
+                  <p style={{ margin: "0 0 16px", fontSize: 16, color: "var(--ink)", lineHeight: 1.6 }}>
                     {m.interpret(score)}
                   </p>
                   {/* "Why this score?" — the inputs that moved this country's prediction
                       most, measured against the typical country today (SHAP values). */}
                   {prediction.drivers?.[m.driversKey] && (
-                    <div style={{ fontSize: 13, color: "#333", margin: "0 0 10px" }}>
-                      <strong>Why this score?</strong>{" "}
-                      <span style={{ color: "#777" }}>
+                    <div style={{ fontSize: 14, margin: "0 0 14px", padding: "14px 16px", background: "var(--page)", borderRadius: 8 }}>
+                      <strong style={{ color: "var(--ink)" }}>Why this score?</strong>{" "}
+                      <span className="caption">
                         The inputs that moved this country's score most, compared with the
                         typical country today. These are patterns the model learned from past
                         data, not proven causes.
                       </span>
-                      <ul style={{ margin: "4px 0 0", paddingLeft: 20, lineHeight: 1.6 }}>
+                      <ul style={{ margin: "8px 0 0", paddingLeft: 20, lineHeight: 1.7 }}>
                         {prediction.drivers[m.driversKey].map(d => (
                           <DriverLine key={d.variable} driver={d} />
                         ))}
@@ -395,33 +398,33 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
                     </div>
                   )}
                   {/* Method and technical detail — for researchers, tucked away */}
-                  <details style={{ fontSize: 13 }}>
-                    <summary style={{ cursor: "pointer", color: "#1a3a5c", fontWeight: 600 }}>
+                  <details style={{ fontSize: 14 }}>
+                    <summary style={{ cursor: "pointer", color: "var(--water)", fontWeight: 600 }}>
                       How does this model work?
                     </summary>
-                    <div style={{ marginTop: 8, paddingLeft: 12, borderLeft: `3px solid ${m.color}` }}>
-                      <p style={{ margin: "0 0 6px", color: "#666", fontSize: 12 }}>
+                    <div style={{ marginTop: 10, paddingLeft: 14, borderLeft: "3px solid var(--line)" }}>
+                      <p className="caption" style={{ margin: "0 0 8px" }}>
                         <strong>Method:</strong> {m.method} · <strong>Output:</strong> {m.predicts}
                       </p>
-                      <p style={{ margin: "0 0 8px", color: "#444", lineHeight: 1.6 }}>
+                      <p style={{ margin: "0 0 8px", lineHeight: 1.6 }}>
                         <strong>Why we built it:</strong> {m.why}
                       </p>
-                      <p style={{ margin: 0, color: "#444", lineHeight: 1.6 }}>
+                      <p style={{ margin: 0, lineHeight: 1.6 }}>
                         <strong>How it works:</strong> {m.how}
                       </p>
                     </div>
                   </details>
-                </div>
+                </section>
               );
             })}
           </div>
 
-          <div style={{ background: "#f5f5f5", borderRadius: 8, padding: 16 }}>
-            <h3 style={{ margin: "0 0 8px" }}>Compound Risk Score Formula</h3>
-            <p style={{ margin: "0 0 8px", fontFamily: "monospace", fontSize: 14 }}>
+          <div className="card" style={{ padding: "22px 26px", boxShadow: "none", background: "transparent" }}>
+            <h3>How the Compound Risk Score is built</h3>
+            <p style={{ fontFamily: "var(--mono)", fontSize: 14, color: "var(--ink)" }}>
               CRS = 100 × (0.30 × Scarcity + 0.35 × Instability + 0.35 × Displacement)
             </p>
-            <p style={{ margin: 0, fontSize: 13, color: "#555" }}>
+            <p className="caption" style={{ margin: 0, fontSize: 14 }}>
               Each component runs from 0 to 1 before combining. Instability and displacement
               carry slightly more weight because they move fastest and matter most for
               near-term response. Because instability is a true probability (most countries are

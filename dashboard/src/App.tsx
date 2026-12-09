@@ -138,46 +138,83 @@ export default function App() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "system-ui, sans-serif", margin: 0 }}>
-      <header style={{ position: "sticky", top: 0, zIndex: 100, background: "#1a3a5c", color: "white", padding: "12px 24px", display: "flex", alignItems: "center", gap: 24 }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: 18 }}>Global Freshwater Intelligence Project</h1>
-          <p style={{ margin: 0, fontSize: 12, opacity: 0.7 }}>Water · Stability · Human Welfare · 274 Countries · 1946–2024</p>
-        </div>
-        <nav style={{ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center" }}>
-          {NAV.map(({ id, label }) => (
-            <button key={id} onClick={() => setActive(id)}
-              style={{ background: active === id ? "#2196f3" : "transparent", color: "white", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 4, padding: "6px 14px", cursor: "pointer", fontSize: 13 }}>
-              {label}
-            </button>
-          ))}
+    <div>
+      <header className="site-header">
+        <div className="container">
+          <a
+            className="brand"
+            href="#map"
+            onClick={e => { e.preventDefault(); setActive("atlas"); }}
+          >
+            {/* A single water drop: the project's mark. */}
+            <svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true">
+              <path d="M11 1C11 1 2 12.5 2 18.5a9 9 0 0 0 18 0C20 12.5 11 1 11 1z" fill="#7fb8e6" />
+              <path d="M6.5 18.5a4.5 4.5 0 0 0 4.5 4.5" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.8" />
+            </svg>
+            <span>
+              <div className="brand-name">Global Freshwater Intelligence Project</div>
+              <div className="brand-sub">Water · Stability · Human welfare</div>
+            </span>
+          </a>
+          <nav className="tabs" aria-label="Sections">
+            {NAV.map(({ id, label }) => (
+              <button
+                key={id}
+                className="tab"
+                aria-current={active === id ? "page" : undefined}
+                onClick={() => setActive(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
           <CountrySearch
             countries={allCountries}
             onSelect={iso3 => { setCountry(iso3); setActive("country"); }}
           />
-        </nav>
+        </div>
       </header>
       {/* Data currency notice — sources like FSI, UCDP, and World Bank publish
-          with a 12–18 month lag. This banner sets honest expectations so users
-          don't interpret missing 2025–2026 events as a gap in the project. */}
-      <div style={{ background: "#fff8e1", borderBottom: "1px solid #ffe082", padding: "6px 24px", fontSize: 12, color: "#5d4037", display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ fontWeight: 600 }}>Data through 2024</span>
-        <span style={{ opacity: 0.7 }}>·</span>
-        <span>Source datasets (FSI, UCDP, World Bank, AQUASTAT) publish annually with a 12–18 month lag — 2025 and 2026 events are not yet reflected in any public dataset.</span>
+          with a 12–18 month lag. This sets honest expectations so readers don't
+          take missing 2025–2026 events as a gap in the project. */}
+      <div className="notice">
+        <div className="container">
+          <strong>Data through 2024.</strong> The source datasets (FSI, UCDP, World Bank,
+          AQUASTAT) publish 12–18 months late, so 2025 and 2026 events are not yet in any
+          public dataset.
+        </div>
       </div>
-      <main style={{ padding: 24 }}>
+      <main>
         <PanelErrorBoundary>
-          {active === "atlas"    && (
-          <GlobalWaterAtlas
-            onCountrySelect={setCountry}
-            onNavigate={(panel) => setActive(panel)}
-          />
-        )}
-          {active === "outcomes" && <OutcomesExplorer iso3={country} />}
-          {active === "country"  && <CountryDeepDive key={country} iso3={country} />}
-          {active === "futures"  && <MLFutures iso3={country} />}
+          {active === "atlas" && (
+            <GlobalWaterAtlas
+              onCountrySelect={setCountry}
+              onNavigate={(panel) => setActive(panel)}
+            />
+          )}
+          {active !== "atlas" && (
+            <div className="container page">
+              {active === "outcomes" && <OutcomesExplorer iso3={country} />}
+              {active === "country" && <CountryDeepDive key={country} iso3={country} />}
+              {active === "futures" && <MLFutures iso3={country} />}
+            </div>
+          )}
         </PanelErrorBoundary>
       </main>
+      <footer className="site-footer">
+        <div className="container">
+          <p>
+            <strong>Open science.</strong> Every number here can be traced and rerun: the data
+            pipeline, statistical tests, models and this site are public on{" "}
+            <a href="https://github.com/mtgiguere/global_freshwater_intelligence_project">GitHub</a>.
+          </p>
+          <p>
+            Sources: FAO AQUASTAT, World Bank, NASA GRACE, Fund for Peace (FSI), UCDP, ACLED,
+            UNODC, WHO, UNHCR, UN DESA. Forecasts are risk signals for comparison, not
+            predictions of events. GFIP is an independent project, not an official UN product.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

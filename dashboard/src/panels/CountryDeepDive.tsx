@@ -110,27 +110,28 @@ export default function CountryDeepDive({ iso3 }: { iso3: string }) {
   const chartData = prepareChartData(detail.timeseries)
 
   return (
-    <div style={{ maxWidth: 900 }}>
-      <h2>
-        Country Deep Dive — {detail.country_name}{' '}
-        <span style={{ color: '#aaa', fontSize: 16, fontWeight: 400 }}>({detail.iso3})</span>
+    <div>
+      <p className="eyebrow">Country history</p>
+      <h2 style={{ fontSize: 40, marginBottom: 12 }}>
+        {detail.country_name}{' '}
+        <span style={{ color: 'var(--muted)', fontSize: 18, fontWeight: 400, fontFamily: 'var(--sans)' }}>{detail.iso3}</span>
       </h2>
-      <p style={{ color: '#555', marginBottom: 24 }}>
-        Annual observations from the Master Panel (1990 onwards).
-        Sources: FAO AQUASTAT (water), World Bank (economy), WHO (health), FSI (fragility).
-        Missing years appear as gaps in the line.
+      <p className="lede">
+        Annual observations from 1990. Sources: FAO AQUASTAT (water), World Bank (economy),
+        WHO (health), Fund for Peace (fragility). Missing years appear as gaps in the line.
       </p>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-        {CHARTS.map(({ key, heading, unit, color }) => (
-          <div key={key}>
-            <h3 style={{ margin: '0 0 4px', color: '#1a3a5c', fontSize: 15 }}>{heading}</h3>
-            <p style={{ margin: '0 0 8px', fontSize: 12, color: '#888' }}>{unit}</p>
-            <ResponsiveContainer width="100%" height={200}>
-              <LineChart data={chartData} margin={{ top: 4, right: 16, bottom: 4, left: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
-                <XAxis dataKey="year" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} width={60} />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))', gap: 20, marginTop: 24 }}>
+        {CHARTS.map(({ key, heading, unit }) => (
+          <section key={key} className="card" style={{ padding: '18px 18px 8px' }}>
+            <h3 style={{ margin: '0 0 2px', fontSize: 18 }}>{heading}</h3>
+            <p className="caption" style={{ margin: '0 0 10px' }}>{unit}</p>
+            <ResponsiveContainer width="100%" height={210}>
+              <LineChart data={chartData} margin={{ top: 4, right: 12, bottom: 4, left: 0 }}>
+                {/* Recessive grid and axes: the line is the only thing that should stand out. */}
+                <CartesianGrid vertical={false} stroke="#edf1f4" />
+                <XAxis dataKey="year" tick={{ fontSize: 11, fill: '#66727e' }} tickLine={false} axisLine={{ stroke: '#dfe5eb' }} minTickGap={24} />
+                <YAxis tick={{ fontSize: 11, fill: '#66727e' }} tickLine={false} axisLine={false} width={52} />
                 <Tooltip
                   formatter={(value) =>
                     value == null ? 'No data' : Number(value).toLocaleString()
@@ -139,7 +140,7 @@ export default function CountryDeepDive({ iso3 }: { iso3: string }) {
                 <Line
                   type="monotone"
                   dataKey={key}
-                  stroke={color}
+                  stroke="#1f6fb2"
                   strokeWidth={2}
                   dot={false}
                   // connectNulls={false} is intentional — do NOT change this to true.
@@ -159,11 +160,11 @@ export default function CountryDeepDive({ iso3 }: { iso3: string }) {
                 />
               </LineChart>
             </ResponsiveContainer>
-          </div>
+          </section>
         ))}
       </div>
 
-      <p style={{ color: '#999', fontSize: 12, marginTop: 16 }}>
+      <p className="caption" style={{ marginTop: 16 }}>
         {chartData.length} years of data (1990–present). "—" indicates data not available for that year.
       </p>
     </div>
