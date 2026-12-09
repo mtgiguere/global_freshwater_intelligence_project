@@ -19,25 +19,20 @@ from src.ingest.undesa import load_undesa
 from src.ingest.unhcr import load_unhcr
 from src.ingest.unodc import load_unodc
 from src.ingest.who import load_who
-from src.ingest.worldbank import load_worldbank
+from src.ingest.worldbank import INDICATOR_NAMES, load_worldbank
 from src.pipeline.master_panel import build_master_panel
+from src.pipeline.r_panel import build_r_panel
 from src.pipeline.validate import validate_master_panel
 
 RAW = Path(__file__).parents[2] / "data" / "raw"
 PROCESSED = Path(__file__).parents[2] / "data" / "processed"
 
-_WB_INDICATORS = [
-    "NY.GDP.PCAP.KD",
-    "SI.POV.GINI",
-    "NV.AGR.TOTL.ZS",
-    "SH.H2O.SMDW.ZS",
-]
-
 
 def _load_worldbank_combined() -> pd.DataFrame:
     """Load and merge all World Bank indicator files."""
     dfs = []
-    for code in _WB_INDICATORS:
+    # One file per indicator the ingest module reads (HDI has no file and is skipped).
+    for code in INDICATOR_NAMES:
         path = RAW / "worldbank" / f"{code}.csv"
         if path.exists():
             dfs.append(load_worldbank(path))
@@ -87,6 +82,12 @@ def assemble(save_parquet: bool = True) -> pd.DataFrame:
         out = PROCESSED / "master_panel.parquet"
         panel.to_parquet(out, index=False)
         print(f"\nSaved: {out} ({out.stat().st_size:,} bytes)")
+
+        # The R hypothesis tests (analysis/) read this CSV copy. Writing it here,
+        # every time, keeps R from testing an older version of the panel.
+        r_out = PROCESSED / "master_panel_r.csv"
+        build_r_panel(panel).to_csv(r_out, index=False)
+        print(f"Saved: {r_out} ({r_out.stat().st_size:,} bytes)")
 
     return panel
 

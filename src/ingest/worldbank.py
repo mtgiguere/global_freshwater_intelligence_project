@@ -77,12 +77,102 @@ import pandas as pd
 # so they must exactly match what the World Bank API returns.
 # Canonical names are documented in CLAUDE.md under "Phase 1 — Master Panel columns".
 INDICATOR_NAMES: dict[str, str] = {
-    "NY.GDP.PCAP.KD": "gdp_pc_ppp",
+    "NY.GDP.PCAP.PP.KD": "gdp_pc_ppp",
     "SI.POV.GINI": "gini",
     "HDI": "hdi",
     "NV.AGR.TOTL.ZS": "agri_value_added_pct_gdp",
-    "SH.H2O.SMDW.ZS": "safe_water_access_pct",
+    "SH.H2O.BASW.ZS": "safe_water_access_pct",
 }
+
+# Codes the World Bank uses for totals over groups of countries, not countries:
+# regions ("SSF" Sub-Saharan Africa), income groups ("LMC" lower middle income),
+# lending groups ("IDA") and the world itself ("WLD"). They look like ISO3 codes,
+# so without this list they would enter the panel as 79 extra "countries".
+# Source: the World Bank country list, entries whose region is "Aggregates"
+# (https://api.worldbank.org/v2/country?format=json&per_page=500), December 2026.
+WB_REGIONAL_TOTALS: frozenset[str] = frozenset(
+    {
+        "AFE",
+        "AFR",
+        "AFW",
+        "ARB",
+        "BEA",
+        "BEC",
+        "BHI",
+        "BLA",
+        "BMN",
+        "BSS",
+        "CAA",
+        "CEA",
+        "CEB",
+        "CEU",
+        "CLA",
+        "CME",
+        "CSA",
+        "CSS",
+        "DEA",
+        "DEC",
+        "DLA",
+        "DMN",
+        "DNS",
+        "DSA",
+        "DSF",
+        "DSS",
+        "EAP",
+        "EAR",
+        "EAS",
+        "ECA",
+        "ECS",
+        "EMU",
+        "EUU",
+        "FCV",
+        "FXS",
+        "HIC",
+        "HPC",
+        "IBB",
+        "IBD",
+        "IBT",
+        "IDA",
+        "IDB",
+        "IDX",
+        "INX",
+        "LAC",
+        "LCN",
+        "LDC",
+        "LIC",
+        "LMC",
+        "LMY",
+        "LTE",
+        "MDE",
+        "MEA",
+        "MIC",
+        "MNA",
+        "NAC",
+        "NAF",
+        "NRS",
+        "NXS",
+        "OED",
+        "OSS",
+        "PRE",
+        "PSS",
+        "PST",
+        "RRS",
+        "SAS",
+        "SSA",
+        "SSF",
+        "SST",
+        "SXZ",
+        "TEA",
+        "TEC",
+        "TLA",
+        "TMN",
+        "TSA",
+        "TSS",
+        "UMC",
+        "WLD",
+        "XZN",
+    }
+)
 
 # These two columns must be present for the module to function. Unlike AQUASTAT,
 # World Bank exports already use ISO3 codes ("Country Code"), so we only need
@@ -156,6 +246,9 @@ def load_worldbank(path) -> pd.DataFrame:
 
     # World Bank already uses ISO3 codes — just rename the column to match our convention.
     df = df.rename(columns={"Country Code": "iso3"})
+
+    # Drop totals for regions and income groups: they are not countries.
+    df = df[~df["iso3"].isin(WB_REGIONAL_TOTALS)]
 
     # "Country Name" is a human-readable label included by the World Bank for convenience.
     # We drop it here because: (1) our pipeline uses iso3 as the join key throughout,
