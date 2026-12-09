@@ -83,11 +83,29 @@ class PanelErrorBoundary extends Component<
 
 type Panel = "atlas" | "outcomes" | "country" | "futures";
 
+/**
+ * Shareable links: the address bar names the panel and country, e.g.
+ * …/#forecast/EGY opens Egypt's forecast. Lets anyone send a link straight to
+ * the view they mean.
+ */
+const LINK_NAMES: Record<Panel, string> = {
+  atlas: "map",
+  outcomes: "findings",
+  country: "country",
+  futures: "forecast",
+};
+
+function readLink(): { panel: Panel; iso3: string } {
+  const [name, iso3] = window.location.hash.replace(/^#/, "").split("/");
+  const panel = (Object.keys(LINK_NAMES) as Panel[]).find(p => LINK_NAMES[p] === name);
+  return { panel: panel ?? "atlas", iso3: iso3?.toUpperCase() || "AFG" };
+}
+
 const NAV: { id: Panel; label: string }[] = [
-  { id: "atlas", label: "Global Water Atlas" },
-  { id: "outcomes", label: "Outcomes Explorer" },
-  { id: "country", label: "Country Deep Dive" },
-  { id: "futures", label: "ML Futures" },
+  { id: "atlas", label: "Risk map" },
+  { id: "outcomes", label: "What we found" },
+  { id: "country", label: "Country history" },
+  { id: "futures", label: "Forecast" },
 ];
 
 /**
@@ -100,11 +118,17 @@ const NAV: { id: Panel; label: string }[] = [
  */
 export default function App() {
   /** Currently active panel tab — determines which panel is rendered in `<main>`. */
-  const [active, setActive] = useState<Panel>("atlas");
+  const [active, setActive] = useState<Panel>(() => readLink().panel);
   /** ISO3 code of the currently selected country; drives CountryDeepDive and MLFutures. */
-  const [country, setCountry] = useState<string>("AFG");
+  const [country, setCountry] = useState<string>(() => readLink().iso3);
   /** Full country risk list, loaded once for the CountrySearch autocomplete. */
   const [allCountries, setAllCountries] = useState<CountryRisk[]>([]);
+
+  // Keep the address bar in step with what the reader is looking at.
+  useEffect(() => {
+    const link = active === "atlas" ? "#map" : `#${LINK_NAMES[active]}/${country}`;
+    if (window.location.hash !== link) window.history.replaceState(null, "", link);
+  }, [active, country]);
 
   // Load the country list once on mount for the CountrySearch autocomplete dropdown.
   // If the API is unavailable (e.g. network error, Render cold start), CountrySearch
