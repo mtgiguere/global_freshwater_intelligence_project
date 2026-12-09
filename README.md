@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-274 countries · 1946–2025 · 206 Python tests · 53 frontend tests · 92.8% coverage
+274 countries · 1946–2025 · 206 Python tests · 57 frontend tests · 92.8% coverage
 
 ---
 
