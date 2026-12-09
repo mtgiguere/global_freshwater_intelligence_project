@@ -15,7 +15,7 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 189 Python tests · 43 frontend tests · 92.7% coverage.**
+**All five phases complete and deployed. 206 Python tests · 53 frontend tests · 92.8% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
@@ -49,7 +49,7 @@ PowerShell before running any `src.*` script.
 | Module | Key output columns |
 |--------|--------------------|
 | `aquastat` | `renewable_freshwater_percap`, `total_withdrawal_km3`, `agri_withdrawal_pct` |
-| `worldbank` | `gdp_pc_ppp`, `hdi`, `gini`, `agri_value_added_pct_gdp`, `safe_water_access_pct` |
+| `worldbank` | `gdp_pc_ppp` (misnamed: constant 2015 USD, not PPP), `hdi`, `gini`, `agri_value_added_pct_gdp`, `safe_water_access_pct` |
 | `grace` | `grace_lwe_anomaly_cm` |
 | `fsi` | `fsi_score`, `fsi_p1_legitimacy`, 10 sub-indicators |
 | `ucdp` | `ucdp_conflict_binary`, `ucdp_conflict_count` |
@@ -282,7 +282,7 @@ Additional tests as the data shape demands (aggregation correctness, spatial wei
 | Spatial / gridded | xarray, geopandas, regionmask |
 | ML | scikit-learn, xgboost |
 | API | FastAPI + Pydantic |
-| Frontend | React 18 + TypeScript + Deck.gl + Recharts |
+| Frontend | React 19 + TypeScript + Deck.gl + Recharts |
 | CI/CD | GitHub Actions |
 
 ## Repository Structure

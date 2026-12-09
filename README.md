@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-274 countries · 1946–2025 · 189 Python tests · 43 frontend tests · 92.7% coverage
+274 countries · 1946–2025 · 206 Python tests · 53 frontend tests · 92.8% coverage
 
 ---
 
@@ -89,7 +89,7 @@ Phase 1  ✓  Data Engineering    — Master Panel: 17,070 rows × 35 cols, 274 
 Phase 2  ✓  EDA                 — notebooks/01_eda.ipynb
 Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/)
 Phase 4  ✓  ML Modelling        — XGBoost + GBR + RandomForest + Compound Risk Score
-Phase 5  ✓  Dashboard           — React 18 + Deck.gl + Recharts, deployed to GitHub Pages
+Phase 5  ✓  Dashboard           — React 19 + Deck.gl + Recharts, deployed to GitHub Pages
 ```
 
 ---
@@ -207,7 +207,7 @@ gfip/
     pipeline/     # master_panel.py + validate.py (Phase 1)
     models/       # ML training + evaluation (Phase 4) + train_all.py
     api/          # FastAPI application (Phase 4–5)
-  dashboard/      # React 18 + TypeScript frontend (Phase 5)
+  dashboard/      # React 19 + TypeScript frontend (Phase 5)
     public/data/  # Pre-generated static JSON (committed, served by GitHub Pages)
   tests/          # Mirrors src/ — one test file per source module
   .github/
