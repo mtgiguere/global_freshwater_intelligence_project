@@ -605,5 +605,15 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1987,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1987: fighting between the government and CDR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/288"
+    }
   ]
 }

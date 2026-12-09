@@ -605,5 +605,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1997,
+      "label": "War began",
+      "sentence": "War began in 1997: fighting between the government and Cobras, Cocoyes.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/408"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2016,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 2016: fighting between the government and Ntsiloulous.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/408"
+    }
   ]
 }

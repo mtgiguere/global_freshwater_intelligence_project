@@ -605,5 +605,39 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1983,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1982: fighting between the government and EPLF over Eritrea.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/275"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1991,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1991: fighting between the government and IGLF over Hararghe.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11447"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1992,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1991: fighting between the government and IGLF over Hararghe.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11447"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2021,
+      "label": "War began",
+      "sentence": "War began in 2020: fighting between the government and TPLF.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/267"
+    }
   ]
 }

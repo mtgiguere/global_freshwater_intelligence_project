@@ -623,5 +623,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1967,
+      "label": "War began",
+      "sentence": "War began in 1967: fighting between Israel and Jordan.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/301"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1968,
+      "label": "War began",
+      "sentence": "War began in 1967: fighting between Israel and Jordan.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/301"
+    }
   ]
 }

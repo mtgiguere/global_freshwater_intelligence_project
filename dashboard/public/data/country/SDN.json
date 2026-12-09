@@ -605,5 +605,31 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1983,
+      "label": "War began",
+      "sentence": "War began in 1983: fighting between the government and SPLM/A.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/309"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2023,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 2023: fighting between the government and RSF, SPLM/A-North.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/309"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2024,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 2023: fighting between the government and RSF, SPLM/A-North.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/309"
+    }
   ]
 }

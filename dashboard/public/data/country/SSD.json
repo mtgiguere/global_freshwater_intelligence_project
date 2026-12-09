@@ -596,5 +596,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 2014,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 2014: fighting between the government and SPLM/A - IO.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11345"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 2015,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 2014: fighting between the government and SPLM/A - IO.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11345"
+    }
   ]
 }

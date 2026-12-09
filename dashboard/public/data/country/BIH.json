@@ -596,5 +596,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1992,
+      "label": "War began",
+      "sentence": "War began in 1992: fighting between the government and Serbian irregulars, Serbian Republic of Bosnia-Herzegovina over Serb.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/389"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1993,
+      "label": "War began",
+      "sentence": "War began in 1992: fighting between the government and Serbian irregulars, Serbian Republic of Bosnia-Herzegovina over Serb.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/389"
+    }
   ]
 }

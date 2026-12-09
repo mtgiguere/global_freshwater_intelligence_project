@@ -605,5 +605,15 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "fsi_score",
+      "year": 2013,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 2012: fighting between the government and CMA over Azawad.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/372"
+    }
   ]
 }

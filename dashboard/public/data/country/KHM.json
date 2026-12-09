@@ -677,5 +677,47 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1970,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1970: fighting between the government and KR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/300"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1975,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1975: fighting between Cambodia and Vietnam.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/328"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1976,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1975: fighting between Cambodia and Vietnam.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/328"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1977,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1977: fighting between Cambodia and Thailand.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/294"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1978,
+      "label": "War began",
+      "sentence": "War began in 1978: fighting between the government and KNUFNS.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/300"
+    }
   ]
 }

@@ -686,5 +686,15 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "fsi_score",
+      "year": 2009,
+      "label": "Financial crisis",
+      "sentence": "Global financial crisis (2008-2009).",
+      "source": "IMF",
+      "url": "https://www.imf.org/en/publications/weo/issues/2016/12/31/crisis-and-recovery"
+    }
   ]
 }

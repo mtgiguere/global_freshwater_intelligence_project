@@ -12,7 +12,7 @@
  * Visual correctness of the charts is verified in the browser.
  */
 
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { vi, beforeEach } from 'vitest'
 import CountryDeepDive from '../CountryDeepDive'
 import { api } from '../../api/client'
@@ -84,5 +84,68 @@ describe('CountryDeepDive', () => {
       expect(screen.getByRole('heading', { name: /income per person/i })).toBeInTheDocument()
     )
     expect(screen.getByText(/adjusted for local prices/i)).toBeInTheDocument()
+  })
+  it('lists the event behind a sharp jump under its chart, with a link to the source', async () => {
+    // The marker on the line is drawn by Recharts, which needs a real browser; the list
+    // under the chart carries the same words and the source link for every reader.
+    vi.mocked(api.countryDetail).mockResolvedValue({
+      ...MOCK_DETAIL,
+      events: [
+        {
+          metric: 'life_expectancy',
+          year: 2020,
+          label: 'COVID-19',
+          sentence: 'COVID-19 pandemic (2020-2021).',
+          source: 'WHO',
+          url: 'https://www.who.int/emergencies/diseases/novel-coronavirus-2019',
+        },
+      ],
+    })
+    render(<CountryDeepDive iso3="AFG" />)
+    const sentence = await screen.findByText(/COVID-19 pandemic \(2020-2021\)/)
+    const section = sentence.closest('section') as HTMLElement
+    expect(within(section).getByRole('heading', { name: 'Life expectancy' })).toBeInTheDocument()
+    expect(within(section).getByText('2020')).toBeInTheDocument()
+    expect(within(section).getByRole('link', { name: /WHO/ })).toHaveAttribute(
+      'href',
+      'https://www.who.int/emergencies/diseases/novel-coronavirus-2019'
+    )
+  })
+  it('leaves out events from years the charts do not show (before 1990)', async () => {
+    vi.mocked(api.countryDetail).mockResolvedValue({
+      ...MOCK_DETAIL,
+      events: [
+        {
+          metric: 'life_expectancy',
+          year: 1982,
+          label: 'Conflict became a war',
+          sentence: 'This fall came at the same time as an armed conflict in 1982.',
+          source: 'UCDP',
+          url: 'https://ucdp.uu.se/conflict/1',
+        },
+      ],
+    })
+    render(<CountryDeepDive iso3="AFG" />)
+    await screen.findByRole('heading', { name: /afghanistan/i })
+    expect(screen.queryByText(/armed conflict in 1982/)).not.toBeInTheDocument()
+  })
+  it('lists consecutive years with the same event on one line', async () => {
+    // Rwanda's freshwater per person jumped in 1994 and again in 1995, both with the war
+    // that began in 1994: one line, "1994–1995", not the same sentence twice.
+    const war = {
+      metric: 'renewable_freshwater_percap',
+      label: 'Conflict became a war',
+      sentence: 'Conflict became a war in 1994: fighting between the government and FPR.',
+      source: 'UCDP',
+      url: 'https://ucdp.uu.se/conflict/321',
+    }
+    vi.mocked(api.countryDetail).mockResolvedValue({
+      ...MOCK_DETAIL,
+      timeseries: [1993, 1994, 1995].map(year => ({ year, renewable_freshwater_percap: 1200 })),
+      events: [{ ...war, year: 1994 }, { ...war, year: 1995 }],
+    })
+    render(<CountryDeepDive iso3="RWA" />)
+    expect(await screen.findAllByText(/fighting between the government and FPR/)).toHaveLength(1)
+    expect(screen.getByText('1994–1995')).toBeInTheDocument()
   })
 })

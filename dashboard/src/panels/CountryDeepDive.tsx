@@ -37,10 +37,10 @@
 import { useEffect, useState } from 'react'
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer,
+  ResponsiveContainer, ReferenceDot,
 } from 'recharts'
 import { api } from '../api/client'
-import type { CountryDetail } from '../api/client'
+import type { CountryDetail, EventLabel } from '../api/client'
 import { prepareChartData } from '../utils/prepareChartData'
 import type { ChartRow } from '../utils/prepareChartData'
 
@@ -77,6 +77,23 @@ const CHARTS: {
     color: '#c62828',
   },
 ]
+
+/**
+ * Merge consecutive years that name the same event into one line ("1994–1995"), so the
+ * list under a chart never repeats a sentence. Events arrive sorted by year.
+ */
+function groupEvents(events: EventLabel[]): { first: number; last: number; event: EventLabel }[] {
+  const lines: { first: number; last: number; event: EventLabel }[] = []
+  for (const event of events) {
+    const previous = lines[lines.length - 1]
+    if (previous && previous.event.sentence === event.sentence && previous.last === event.year - 1) {
+      previous.last = event.year
+    } else {
+      lines.push({ first: event.year, last: event.year, event })
+    }
+  }
+  return lines
+}
 
 /**
  * CountryDeepDive component — historical trend charts for one country.
@@ -119,10 +136,20 @@ export default function CountryDeepDive({ iso3 }: { iso3: string }) {
       <p className="lede">
         Annual observations from 1990. Sources: FAO AQUASTAT (water), World Bank (economy),
         WHO (health), Fund for Peace (fragility). Missing years appear as gaps in the line.
+        A ringed year is a sharp jump at the same time as a recorded event, named under the
+        chart; matching dates does not prove the event caused it. A conflict means 25 or more
+        battle deaths in a year, a war 1,000 or more (UCDP).
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))', gap: 20, marginTop: 24 }}>
-        {CHARTS.map(({ key, heading, unit }) => (
+        {CHARTS.map(({ key, heading, unit }) => {
+          // Events for this line, within the charted years (the chart starts at 1990).
+          const marks = (detail.events ?? [])
+            .filter(e => e.metric === key)
+            .map(e => ({ event: e, row: chartData.find(r => r.year === e.year) }))
+            .filter(m => m.row?.[key] != null)
+          const lines = groupEvents(marks.map(m => m.event))
+          return (
           <section key={key} className="card" style={{ padding: '18px 18px 8px' }}>
             <h3 style={{ margin: '0 0 2px', fontSize: 18 }}>{heading}</h3>
             <p className="caption" style={{ margin: '0 0 10px' }}>{unit}</p>
@@ -158,10 +185,44 @@ export default function CountryDeepDive({ iso3 }: { iso3: string }) {
                   // any reader who doesn't know to look for the missing point markers.
                   connectNulls={false}
                 />
+                {/* A ring on the line at each named jump. Hovering it shows the sentence
+                    (an SVG title); the list under the chart has the same words and the
+                    source link, for keyboards, screen readers and touch screens. */}
+                {marks.map(({ event, row }) => (
+                  <ReferenceDot
+                    key={event.year}
+                    x={event.year}
+                    y={row?.[key] as number}
+                    shape={(props: { cx?: number; cy?: number }) => (
+                      <circle
+                        cx={props.cx}
+                        cy={props.cy}
+                        r={6}
+                        style={{ fill: 'var(--surface)', stroke: 'var(--ink)', strokeWidth: 2, cursor: 'help' }}
+                      >
+                        <title>{`${event.year}: ${event.sentence}`}</title>
+                      </circle>
+                    )}
+                  />
+                ))}
               </LineChart>
             </ResponsiveContainer>
+            {lines.length > 0 && (
+              <ul className="caption" style={{ listStyle: 'none', padding: 0, margin: '6px 0 10px', lineHeight: 1.6 }}>
+                {lines.map(({ first, last, event }) => (
+                  <li key={first}>
+                    <strong style={{ color: 'var(--ink)' }}>{first === last ? first : `${first}–${last}`}</strong>{' '}
+                    {event.sentence}{' '}
+                    <a href={event.url} target="_blank" rel="noopener noreferrer" style={{ whiteSpace: 'nowrap' }}>
+                      Source: {event.source}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
-        ))}
+          )
+        })}
       </div>
 
       <p className="caption" style={{ marginTop: 16 }}>

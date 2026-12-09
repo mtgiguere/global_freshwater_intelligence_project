@@ -605,5 +605,71 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 2011,
+      "label": "War began",
+      "sentence": "War began in 2011: fighting between the government and Forces of Muammar Gaddafi, NTC.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11346"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2011,
+      "label": "War began",
+      "sentence": "War began in 2011: fighting between the government and Forces of Muammar Gaddafi, NTC.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11346"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2013,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 2013: fighting between the government and ASL.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11346"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2014,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 2013: fighting between the government and ASL.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11346"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2019,
+      "label": "War began",
+      "sentence": "War began in 2019: fighting between the government and Forces of the House of Representatives.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11346"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2020,
+      "label": "War began",
+      "sentence": "War began in 2019: fighting between the government and Forces of the House of Representatives.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11346"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2012,
+      "label": "War began",
+      "sentence": "War began in 2011: fighting between the government and Forces of Muammar Gaddafi, NTC.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/11346"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2015,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 2015: fighting between the government and IS over Islamic State.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13694"
+    }
   ]
 }

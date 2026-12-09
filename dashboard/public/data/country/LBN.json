@@ -632,5 +632,71 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1975,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1975: fighting between the government and NSF.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/260"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1976,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1976: fighting between the government and LAA, NSF.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/260"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1982,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1982: fighting between the government and NSF.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/260"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 2020,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 2021,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2020,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2021,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 2014,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 2014: fighting between the government and IS over Islamic State.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13675"
+    }
   ]
 }

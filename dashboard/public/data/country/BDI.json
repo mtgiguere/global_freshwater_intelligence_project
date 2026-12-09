@@ -605,5 +605,31 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1965,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1965: fighting between the government and Military faction (forces loyal to Gervais Nyangoma).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/287"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1995,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1994: fighting between the government and CNDD.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/287"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1995,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1994: fighting between the government and CNDD.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/287"
+    }
   ]
 }

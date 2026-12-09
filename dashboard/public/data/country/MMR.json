@@ -713,5 +713,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2021,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2022,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 2022: fighting between the government and NUG, PSLF.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/222"
+    }
   ]
 }

@@ -605,5 +605,31 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1999,
+      "label": "War began",
+      "sentence": "War began in 1998: fighting between the government and UCK over Kosovo.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/412"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 2021,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1999,
+      "label": "War began",
+      "sentence": "War began in 1998: fighting between the government and UCK over Kosovo.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/412"
+    }
   ]
 }

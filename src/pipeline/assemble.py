@@ -20,6 +20,7 @@ from src.ingest.unhcr import load_unhcr
 from src.ingest.unodc import load_unodc
 from src.ingest.who import load_who
 from src.ingest.worldbank import INDICATOR_NAMES, load_worldbank
+from src.pipeline.events import conflict_events
 from src.pipeline.master_panel import build_master_panel
 from src.pipeline.r_panel import build_r_panel
 from src.pipeline.validate import validate_master_panel
@@ -88,6 +89,14 @@ def assemble(save_parquet: bool = True) -> pd.DataFrame:
         r_out = PROCESSED / "master_panel_r.csv"
         build_r_panel(panel).to_csv(r_out, index=False)
         print(f"Saved: {r_out} ({r_out.stat().st_size:,} bytes)")
+
+        # Conflict events (a conflict beginning or becoming a war, per country) name the
+        # sharp jumps on the Country history charts. See src/pipeline/events.py.
+        prio = sorted((RAW / "ucdp").glob("UcdpPrioConflict_v*.csv"))
+        if prio:
+            ev_out = PROCESSED / "conflict_events.parquet"
+            conflict_events(pd.read_csv(prio[-1])).to_parquet(ev_out, index=False)
+            print(f"Saved: {ev_out} ({ev_out.stat().st_size:,} bytes)")
 
     return panel
 

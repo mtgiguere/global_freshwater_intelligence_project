@@ -605,5 +605,71 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1990,
+      "label": "War began",
+      "sentence": "War began in 1990: fighting between the government and FPR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1991,
+      "label": "War began",
+      "sentence": "War began in 1990: fighting between the government and FPR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1994,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1994: fighting between the government and FPR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1994,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1994: fighting between the government and FPR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1994,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1994: fighting between the government and FPR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1995,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1994: fighting between the government and FPR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1996,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1996: fighting between the government and ALiR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1997,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1997: fighting between the government and ALiR.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/374"
+    }
   ]
 }

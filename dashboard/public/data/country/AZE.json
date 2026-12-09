@@ -605,5 +605,55 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1992,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1992: fighting between the government and Republic of Artsakh over Artsakh (Nagorno-Karabakh).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/388"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 2020,
+      "label": "War began",
+      "sentence": "War began in 2020: fighting between the government and Republic of Artsakh over Artsakh (Nagorno-Karabakh).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/388"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1992,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1992: fighting between the government and Republic of Artsakh over Artsakh (Nagorno-Karabakh).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/388"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1993,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1992: fighting between the government and Republic of Artsakh over Artsakh (Nagorno-Karabakh).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/388"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1994,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1993: fighting between the government and Military faction (forces of Suret Husseinov).",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/396"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1995,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1995: fighting between the government and OPON Forces.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/396"
+    }
   ]
 }

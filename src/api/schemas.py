@@ -81,6 +81,21 @@ class TimeSeriesPoint(BaseModel):
     compound_risk_score: float | None = None
 
 
+class EventLabel(BaseModel):
+    """A sharp jump in one of a country's history lines, with the event at the same time.
+
+    Built by src/pipeline/events.py. The sentence says "at the same time as", never
+    "because of": matching dates is not proof of a cause.
+    """
+
+    metric: str = Field(..., description="The line that jumped, e.g. 'life_expectancy'")
+    year: int
+    label: str = Field(..., description="A few words for the chart, e.g. 'Conflict began'")
+    sentence: str = Field(..., description="The hover text, naming the event")
+    source: str = Field(..., description="Who records the event, e.g. 'UCDP'")
+    url: str = Field(..., description="The source's page for the event")
+
+
 class CountryDetail(BaseModel):
     """The complete historical record for one country across all available years.
 
@@ -94,6 +109,10 @@ class CountryDetail(BaseModel):
     iso3: str
     country_name: str
     timeseries: list[TimeSeriesPoint]
+    events: list[EventLabel] = Field(
+        default_factory=list,
+        description="Sharp jumps in the history lines, each named with an event at the same time.",
+    )
 
 
 class Driver(BaseModel):

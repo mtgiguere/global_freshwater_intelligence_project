@@ -605,5 +605,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1963,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1963: fighting between the government and PAIGC over Guinea-Bissau.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/279"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1998,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1998: fighting between the government and Military Junta for the Consolidation of Democracy, Peace and Justice.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/410"
+    }
   ]
 }

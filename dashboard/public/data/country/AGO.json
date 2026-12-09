@@ -605,5 +605,23 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1992,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1992: fighting between the government and UNITA.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/327"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1993,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1992: fighting between the government and UNITA.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/327"
+    }
   ]
 }

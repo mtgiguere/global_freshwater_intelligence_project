@@ -605,5 +605,47 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1988,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1988: fighting between the government and SNM.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/337"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1991,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1990: fighting between the government and SNM, SPM, USC/SSA.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/337"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2007,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 2007: fighting between the government and ARS/UIC.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/337"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1978,
+      "label": "War began",
+      "sentence": "War began in 1977: fighting between Ethiopia and Somalia.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/268"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 1980,
+      "label": "Conflict began",
+      "sentence": "Conflict began in 1980: fighting between Ethiopia and Somalia.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/268"
+    }
   ]
 }

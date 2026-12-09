@@ -641,5 +641,63 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1980,
+      "label": "War began",
+      "sentence": "War began in 1980: fighting between Iran and Iraq.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/324"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1981,
+      "label": "War began",
+      "sentence": "War began in 1980: fighting between Iran and Iraq.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/324"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 1988,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1988: fighting between the government and KDP, PUK over Kurdistan.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/271"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 2020,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 1991,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1991: fighting between the government and KDP, PUK over Kurdistan.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/271"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2003,
+      "label": "War began",
+      "sentence": "War began in 2003: fighting between Australia, United Kingdom, United States of America and Iraq.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/420"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2020,
+      "label": "COVID-19",
+      "sentence": "COVID-19 pandemic (2020-2021).",
+      "source": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    }
   ]
 }

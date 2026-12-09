@@ -72,6 +72,7 @@ from src.api.schemas import (
 )
 from src.models.explain import VARIABLE_SOURCES, describe_drivers, explain_prediction
 from src.models.features import CORE_INPUTS, trim_to_forecast_year
+from src.pipeline.events import label_jumps
 
 app = FastAPI(
     title="GFIP API",
@@ -100,6 +101,7 @@ app.add_middleware(
 )
 
 _PANEL_PATH = Path(__file__).parents[2] / "data" / "processed" / "master_panel.parquet"
+_CONFLICT_EVENTS_PATH = Path(__file__).parents[2] / "data" / "processed" / "conflict_events.parquet"
 _MODELS_DIR = Path(__file__).parents[2] / "data" / "models"
 
 # ---------------------------------------------------------------------------
@@ -245,6 +247,17 @@ def _load_panel() -> pd.DataFrame | None:
     """
     if _PANEL_PATH.exists():
         return pd.read_parquet(_PANEL_PATH)
+    return None
+
+
+def _load_conflict_events() -> pd.DataFrame | None:
+    """Load the conflict events table written by the pipeline (assemble.py), if present.
+
+    One row per conflict starting or becoming a war, per country (see
+    src/pipeline/events.py). Without it the history charts simply carry no event labels.
+    """
+    if _CONFLICT_EVENTS_PATH.exists():
+        return pd.read_parquet(_CONFLICT_EVENTS_PATH)
     return None
 
 
@@ -422,10 +435,17 @@ def country_detail(iso3: str) -> CountryDetail:
                 ucdp_conflict_binary=_safe_int(row.get("ucdp_conflict_binary")),
             )
         )
+    # Name the event behind each sharp jump in the charted lines. With no conflict table
+    # (a fresh clone), worldwide events such as COVID-19 can still be named.
+    conflicts = _load_conflict_events()
+    if conflicts is None:
+        conflicts = pd.DataFrame(columns=["iso3", "year", "kind", "description", "url"])
+    events = label_jumps(country_data, conflicts[conflicts["iso3"] == iso3.upper()])
     return CountryDetail(
         iso3=iso3.upper(),
         country_name=_country_name(iso3.upper()),
         timeseries=timeseries,
+        events=events,
     )
 
 

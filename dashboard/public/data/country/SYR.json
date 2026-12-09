@@ -623,5 +623,71 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1982,
+      "label": "Conflict became a war",
+      "sentence": "Conflict became a war in 1982: fighting between the government and Muslim Brotherhood.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/299"
+    },
+    {
+      "metric": "life_expectancy",
+      "year": 2012,
+      "label": "War began",
+      "sentence": "War began in 2011: fighting between the government and Syrian insurgents.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/299"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2012,
+      "label": "War began",
+      "sentence": "War began in 2011: fighting between the government and Syrian insurgents.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/299"
+    },
+    {
+      "metric": "gdp_pc_ppp",
+      "year": 2013,
+      "label": "War began",
+      "sentence": "War began in 2013: fighting between the government and IS over Islamic State.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13604"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2012,
+      "label": "War began",
+      "sentence": "War began in 2011: fighting between the government and Syrian insurgents.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/299"
+    },
+    {
+      "metric": "fsi_score",
+      "year": 2014,
+      "label": "War began",
+      "sentence": "War began in 2013: fighting between the government and IS over Islamic State.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13604"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 2013,
+      "label": "War began",
+      "sentence": "War began in 2013: fighting between the government and IS over Islamic State.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13604"
+    },
+    {
+      "metric": "renewable_freshwater_percap",
+      "year": 2014,
+      "label": "War began",
+      "sentence": "War began in 2013: fighting between the government and IS over Islamic State.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/13604"
+    }
   ]
 }

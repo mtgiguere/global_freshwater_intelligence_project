@@ -650,5 +650,15 @@
       "ucdp_conflict_binary": null,
       "compound_risk_score": null
     }
+  ],
+  "events": [
+    {
+      "metric": "life_expectancy",
+      "year": 1974,
+      "label": "War began",
+      "sentence": "War began in 1974: fighting between Cyprus and Turkey.",
+      "source": "UCDP",
+      "url": "https://ucdp.uu.se/conflict/323"
+    }
   ]
 }
