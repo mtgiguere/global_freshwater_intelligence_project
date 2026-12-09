@@ -259,6 +259,7 @@ function ScoreBar({ value, color }: { value: number; color: string }) {
  *   e.g. "SDN" for Sudan. Changing this prop triggers a new API request. The
  *   `cancelled` flag in the useEffect cleanup ensures stale responses from a
  *   previous country do not overwrite the current country's data.
+ *   App.tsx keys this component on `iso3`, so each new country starts with fresh state.
  */
 export default function MLFutures({ iso3 }: { iso3: string }) {
   const [prediction, setPrediction] = useState<CountryPrediction | null>(null);
@@ -273,9 +274,12 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
     // Without this pattern, selecting Country A then quickly selecting Country B
     // could result in B's render being overwritten by A's late-arriving response.
     // The flag is cheaper and more reliable than AbortController for this use case.
+    //
+    // There is no need to reset `loading` or `error` here: App.tsx keys this
+    // component on the country code, so choosing a new country remounts it with
+    // fresh state (loading = true, error = null). Resetting state inside the
+    // effect would cost an extra render, which the React lint rule flags.
     let cancelled = false;
-    setLoading(true);
-    setError(null);
     api
       .predictCountry(iso3)
       .then(data => {

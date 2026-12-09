@@ -196,7 +196,7 @@ export default function App() {
             <div className="container page">
               {active === "outcomes" && <OutcomesExplorer iso3={country} />}
               {active === "country" && <CountryDeepDive key={country} iso3={country} />}
-              {active === "futures" && <MLFutures iso3={country} />}
+              {active === "futures" && <MLFutures key={country} iso3={country} />}
             </div>
           )}
         </PanelErrorBoundary>

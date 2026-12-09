@@ -15,11 +15,20 @@ actually translates into better or worse welfare for people.
 
 Key indicators loaded by this module
 --------------------------------------
-- gdp_pc_ppp (NY.GDP.PCAP.KD — GDP per capita, PPP, constant 2015 USD):
-    Purchasing Power Parity-adjusted GDP per capita, held in real 2015 dollars.
-    PPP adjustment allows fair comparison across countries with different price levels
-    (a dollar buys more in Ethiopia than in Switzerland). This is the economic outcome
-    variable in H7 (groundwater depletion → lower subsequent GDP growth).
+- gdp_pc_ppp (NY.GDP.PCAP.KD — GDP per capita, constant 2015 USD):
+    GDP per person, held in real 2015 US dollars so that inflation does not look
+    like growth. Despite the column name, this indicator is NOT adjusted for
+    purchasing power parity (PPP). It converts each country's output at market
+    exchange rates, so it understates living standards where prices are low
+    (a dollar buys more in Ethiopia than in Switzerland). The PPP series would be
+    NY.GDP.PCAP.PP.KD. The name is a historical mistake; renaming it touches the
+    panel, the R analysis and the trained models, so it is a planned follow-up.
+    Likely effect on the hypothesis tests is small but unconfirmed: H1 uses
+    country fixed effects (each country compared with itself over time) and H7
+    controls for each country's starting GDP, so both lean on change over time,
+    where the two measures track each other closely. Re-running both with the
+    PPP series would settle it.
+    This is the economic outcome variable in H1 and H7.
 
 - gini (SI.POV.GINI — Gini index):
     Measures income inequality from 0 (perfect equality, everyone earns the same)
