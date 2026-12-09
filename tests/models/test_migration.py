@@ -39,7 +39,7 @@ def _make_migration_panel(n_countries: int = 5, n_years: int = 15) -> pd.DataFra
                     "log_population": 17.0 + i * 0.1,
                     "ucdp_conflict_binary": int(i >= 3),  # top 2 countries have conflict
                     "fsi_score": 50.0 + i * 10.0,
-                    "safe_water_access_pct": 90.0 - i * 10.0,
+                    "basic_water_access_pct": 90.0 - i * 10.0,
                 }
             )
     return pd.DataFrame(rows)
@@ -96,9 +96,9 @@ def test_build_migration_features_leave_unreported_inputs_missing_not_zero():
     """Same rule as the instability model: a gap in safe-water data is unknown, not
     "nobody has safe water". The Random Forest handles missing values natively."""
     panel = _make_migration_panel()
-    panel["safe_water_access_pct"] = np.nan
+    panel["basic_water_access_pct"] = np.nan
     X = build_migration_features(panel)
-    assert X["safe_water_access_pct_lag1"].isna().all()
+    assert X["basic_water_access_pct_lag1"].isna().all()
 
 
 def test_build_migration_features_count_a_blank_conflict_year_as_no_conflict():

@@ -5,18 +5,18 @@ wide CSV format that src/ingest/worldbank.py expects, and stores in data/raw/.
 No API key required.
 """
 
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
 import requests
 
-# True WB API indicator codes (HDI is UNDP — handled separately)
-WB_INDICATORS = {
-    "NY.GDP.PCAP.KD": "gdp_pc_ppp",
-    "SI.POV.GINI": "gini",
-    "NV.AGR.TOTL.ZS": "agri_value_added_pct_gdp",
-    "SH.H2O.SMDW.ZS": "safe_water_access_pct",
-}
+from src.ingest.worldbank import INDICATOR_NAMES
+
+# The indicators to fetch are the ones the ingest module reads, so the two can
+# never drift apart. HDI is published by UNDP, not the World Bank API, so it is
+# handled separately.
+WB_INDICATORS = {code: name for code, name in INDICATOR_NAMES.items() if code != "HDI"}
 
 _WB_API = "https://api.worldbank.org/v2/country/all/indicator/{indicator}"
 
@@ -29,7 +29,15 @@ def _fetch_indicator(indicator: str) -> pd.DataFrame:
     while True:
         r = requests.get(
             _WB_API.format(indicator=indicator),
-            params={"format": "json", "per_page": 1000, "mrv": 65, "page": page},
+            # Ask for an explicit year range. An earlier version asked for "the most
+            # recent 65 values" (mrv=65) instead; the API pages that query wrongly and
+            # silently drops countries (safe water: 155 countries instead of 259).
+            params={
+                "format": "json",
+                "per_page": 1000,
+                "date": f"1960:{date.today().year}",
+                "page": page,
+            },
             timeout=60,
         )
         r.raise_for_status()

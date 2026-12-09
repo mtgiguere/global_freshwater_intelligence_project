@@ -17,23 +17,23 @@ panel <- load_panel()
 # confound: as population grows, freshwater per capita falls AND inequality
 # often falls (more people enter the middle class). The coefficient is spurious.
 #
-# safe_water_access_pct is the correct H6 exposure: equitable access to water
+# basic_water_access_pct is the correct H6 exposure: equitable access to water
 # is the mechanism that reduces inequality. When access reaches the poor,
 # it directly reduces the income gap. Varies year-over-year as infrastructure
 # is built. Controls for income to isolate the water-equality channel.
 #
-# Hypothesis: better safe water access = lower Gini. Expected sign: NEGATIVE.
+# Hypothesis: better drinking water access = lower Gini. Expected sign: NEGATIVE.
 
-test_that("H6: safe water access has negative coefficient on Gini inequality", {
+test_that("H6: drinking water access has negative coefficient on Gini inequality", {
   m <- fit_twoway_fe(
     panel,
     outcome  = "gini",
-    exposure = "safe_water_access_pct",
+    exposure = "basic_water_access_pct",
     controls = "log_gdp_pc_ppp"
   )
   expect_s3_class(m, "fixest")
-  beta <- coef(m)[["safe_water_access_pct"]]
-  cat(sprintf("\n  H6 safe_water beta = %.4f\n", beta))
+  beta <- coef(m)[["basic_water_access_pct"]]
+  cat(sprintf("\n  H6 basic_water beta = %.4f\n", beta))
   expect_lt(beta, 0)
 })
 

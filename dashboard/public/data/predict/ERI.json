@@ -1,12 +1,12 @@
 {
   "iso3": "ERI",
   "country_name": "Eritrea",
-  "year": 2012,
-  "scarcity_score": 0.5073,
-  "instability_probability": 0.1937,
-  "migration_score": 0.8297,
-  "compound_risk_score": 51.0,
-  "expected_refugees": 268142.0,
+  "year": 2023,
+  "scarcity_score": 0.515,
+  "instability_probability": 0.09,
+  "migration_score": 0.8671,
+  "compound_risk_score": 48.9,
+  "expected_refugees": 452275.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,8 +14,8 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9750885169955109,
-        "value": 933.8049048102616,
+        "contribution": -0.9856219148056697,
+        "value": 821.2475512891087,
         "typical": 2488.72708535984
       }
     ],
@@ -23,22 +23,15 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.15208431422594,
-        "value": 751.3748997946678,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.4747831896095886,
-        "value": 933.8049048102616,
-        "typical": 2488.72708535984
+        "contribution": 1.1683763875236037,
+        "value": null,
+        "typical": 18882.561069959702
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.32982780363236086,
-        "value": 2.0947952194984945,
+        "contribution": -0.47177817454328763,
+        "value": 2.3520985461161854,
         "typical": -1.9419215410198487
       }
     ],
@@ -46,8 +39,8 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 5.3237593032233415,
-        "value": 251940.9999999998,
+        "contribution": 5.4766604963503775,
+        "value": 512674.00000000006,
         "typical": 752.0
       }
     ]

@@ -76,16 +76,19 @@ Fragile States Index.
 
 | Forecast as of | Countries | Onsets | Model AUC | FSI baseline AUC |
 |---|---|---|---|---|
-| 2010 | 171 | 17 | 0.643 | 0.577 |
-| 2013 | 173 | 23 | 0.695 | 0.742 |
-| 2016 | 173 | 9 | 0.751 | 0.730 |
-| 2019 | 173 | 16 | 0.695 | 0.665 |
-| **Average** | | | **0.696** | **0.679** |
+| 2010 | 171 | 17 | 0.665 | 0.577 |
+| 2013 | 173 | 23 | 0.783 | 0.742 |
+| 2016 | 173 | 9 | 0.742 | 0.730 |
+| 2019 | 173 | 16 | 0.738 | 0.665 |
+| **Average** | | | **0.732** | **0.679** |
 
-**Reading it:** modestly better than the obvious baseline in 3 of 4 years. With only 9-23
-onsets per year, differences of a few AUC points are within noise. Caught: Syria, Niger and
-Bangladesh (2013), Lebanon (2016). Missed: the Arab Spring (Tunisia, Libya at 3% in 2010),
-Myanmar 2021 (4%), Sudan 2019.
+(December 2026 data: income adjusted for local prices, basic drinking water; see "Better
+Data" below. Before that change the average was 0.696.)
+
+**Reading it:** better than the obvious baseline in all 4 years. With only 9-23 onsets per
+year, differences of a few AUC points are within noise. Caught: Eritrea, Azerbaijan, Syria
+and Ukraine in the top ten from 2013, Yemen from 2010. Missed: the Arab Spring (Libya at
+0%, Tunisia 3%, Syria 6% in 2010), Myanmar 2021 (2%), Sudan 2019 (9%).
 
 **Ablations** (average AUC, measured before the missing-values change below): without
 GRACE 0.690; without safe-water access 0.720. Both within noise of the full model (then
@@ -126,7 +129,80 @@ the count itself, and keep it only if it beats the baseline.
 
 **Earlier figure corrected:** a test-AUC of 0.74 quoted before this backtest came from a
 split that trained on 2012-2014 rows whose outcome windows reached into the test years
-(slight leakage). The backtest's average (about 0.70) is the honest number.
+(slight leakage). The backtest's average (0.70, then 0.73 after the December 2026 data
+fixes) is the honest number.
+
+## Better Data: Income Adjusted for Local Prices, Basic Drinking Water (December 2026)
+
+**What changed in the data:**
+- **Income** now comes from the World Bank series adjusted for local prices
+  (NY.GDP.PCAP.PP.KD, constant 2021 international $). The old series (NY.GDP.PCAP.KD)
+  converted at market exchange rates, so it made countries with low prices look poorer
+  than their people are. The adjusted series starts in 1990.
+- **Drinking water** now uses the WHO/UNICEF "basic" measure (SH.H2O.BASW.ZS: a protected
+  source within a 30-minute round trip) instead of "safely managed" (SH.H2O.SMDW.ZS), which
+  also needs water-quality testing many countries cannot report. Countries with a value
+  in 2015: 174 before, 257 after (World Bank figures, before regional totals are removed).
+  The column was renamed `basic_water_access_pct` so its name says what it holds.
+- **The World Bank downloader was losing countries.** It asked for "the most recent 65
+  values"; the API pages that query wrongly. Asked for an explicit year range, the water
+  series returns 259 entries instead of 155. Older series lost little (inequality: 4
+  values; farming share: 237).
+- **79 World Bank regional totals** ("World", "Sub-Saharan Africa", income groups) had
+  three-letter codes and sat in the panel as countries: 274 "countries" became 235.
+  They had no conflict, refugee or freshwater data, so they did not enter the models.
+- **The R input file** (master_panel_r.csv) was a one-off export from June 2026. The
+  panel builder now writes it every time, so R cannot test stale data.
+- **Income is no longer required to score a country.** The World Bank publishes no
+  adjusted income for Yemen, South Sudan, Eritrea, Venezuela, Cuba or North Korea. Under
+  the old rule a forecast started from the last year with an income figure, so the site
+  showed Yemen as of 2019, South Sudan as of 2016 and Eritrea as of 2012 while labelling
+  them current. All now start from 2023, with income treated as unknown.
+
+**Models**, against the "Missing Values Stay Missing" results above:
+
+| Model | Measure | Before | After | Baseline |
+|---|---|---|---|---|
+| Instability | backtest AUC, average of 4 years | 0.696 | 0.732 | 0.679 (FSI) |
+| Instability | average probability today (real onset rate 8.2%) | 8.4% | 8.7% | |
+| Scarcity | RMSE on 2015+ | 0.0624 | 0.0591 | 0.1016 |
+| Displacement | RMSE on 2015+ | 0.475 | 0.478 | 0.420 |
+
+"No data" drivers on the forecast pages: 14 before, 18 after, and none is water any more:
+9 are GRACE groundwater gaps (mostly small or island countries), 8 are income for the six
+countries without a published figure, 1 is Puerto Rico's refugee count.
+
+**Hypotheses re-run in R** (analysis/tests/testthat/):
+
+| | β before | p before | n before | β after | p after | n after |
+|---|---|---|---|---|---|---|
+| H1 income | 0.469 | <0.001 | 9,562 | 0.314 | 0.012 | 5,716 |
+| H2 fragility | -11.06 | 0.004 | 2,902 | unchanged | | |
+| H3 conflict | -0.049 | 0.082 | 10,438 | unchanged | | |
+| H4 life expectancy | 0.078 | 0.001 | 3,567 | 0.184 | <0.001 | 4,770 |
+| H4b child deaths | -0.652 | <0.001 | 3,369 | -1.796 | <0.001 | 4,538 |
+| H5 refugees | -0.929 | 0.159 | 2,288 | -0.898 | 0.135 | 3,923 |
+| H6 inequality | -0.100 | 0.113 | 1,520 | -0.053 | 0.438 | 1,797 |
+| H7 groundwater | -0.030 | 0.041 | 159 | -0.030 | 0.037 | 156 |
+
+- H2 and H3 use neither income nor water access, and came out identical: a check that
+  nothing else moved. The June file reproduces every old H1-H6 number exactly.
+- H1 is weaker but still significant. It lost the years before 1990, so it now rests on
+  about 5,700 country-years instead of 9,600.
+- H4 and H4b are larger because "basic" water is a different measure with a different
+  spread, and covers more low-income countries. Effects this size are more than water
+  alone could explain; they are associations with development as a whole.
+- H6 moves further from significance.
+- **H7: the old p = 0.041 could not be reproduced.** It was typed in when the dashboard
+  was built. With plain lm() errors the June data gives p = 0.120 (December data: 0.089).
+  H7 now uses heteroskedasticity-robust errors, which is what "clustered by country",
+  the rule every other hypothesis follows, means when each country is one row: p = 0.037.
+  Read it as promising, not settled.
+
+**Arithmetic corrected:** two findings sentences converted β wrongly. H1 said halving water
+per person goes with "roughly 47% lower GDP per person"; with β = 0.469 it was 28%
+(0.5^0.469 = 0.72), and with today's β = 0.314 it is 20%. H2 said "about 11 points higher";
+β is per natural-log unit, so halving (ln 0.5 = -0.69) gives about 8 points.
 
 ## H1, H2, H3, H5 Measure Population Growth, Not Changing Water
 
@@ -141,7 +217,7 @@ separated from every other effect of population growth. For H1 part of the effec
 mechanical, because GDP per capita also divides by population. The scarcity forecast
 is likewise, in effect, a population projection over a fixed supply.
 
-Not affected: H4, H4b and H6 (safe-water access varies over time) and H7 (GRACE
+Not affected: H4, H4b and H6 (drinking-water access varies over time) and H7 (GRACE
 storage varies over time).
 
 **Todo: re-test with water that changes.** The standard approach in the literature

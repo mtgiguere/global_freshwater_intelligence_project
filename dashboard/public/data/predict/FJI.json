@@ -2,11 +2,11 @@
   "iso3": "FJI",
   "country_name": "Fiji",
   "year": 2023,
-  "scarcity_score": 0.2425,
-  "instability_probability": 0.0096,
-  "migration_score": 0.3504,
-  "compound_risk_score": 19.9,
-  "expected_refugees": 335.0,
+  "scarcity_score": 0.2413,
+  "instability_probability": 0.0024,
+  "migration_score": 0.3507,
+  "compound_risk_score": 19.6,
+  "expected_refugees": 331.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.5686247329471916,
+        "contribution": 2.633315278477821,
         "value": 31052.1175260109,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,23 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.8715065208007582,
+        "contribution": -1.8960699642886174,
         "value": 919399.9999999999,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.40440632725163594,
+        "contribution": -0.608246275742713,
         "value": 4.027096237857738,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.28848245884233614,
-        "value": 31052.1175260109,
-        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.2755240322183818,
+        "contribution": -1.6471947973035277,
         "value": 335.99999999999994,
         "typical": 752.0
       }

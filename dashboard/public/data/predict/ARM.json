@@ -2,65 +2,65 @@
   "iso3": "ARM",
   "country_name": "Armenia",
   "year": 2023,
-  "scarcity_score": 0.4311,
-  "instability_probability": 0.0248,
-  "migration_score": 0.6189,
-  "compound_risk_score": 35.5,
-  "expected_refugees": 14183.0,
+  "scarcity_score": 0.4307,
+  "instability_probability": 0.0358,
+  "migration_score": 0.6139,
+  "compound_risk_score": 35.7,
+  "expected_refugees": 13145.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.04922701783505545,
+        "effect": "lowers",
+        "contribution": 0.023610214632062705,
         "value": 2310.0498450761092,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.022712722511787433,
-        "value": 82.3560320003641,
-        "typical": 80.6420172046077
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": 0.015973596299163548,
-        "value": 4791.004817121826,
-        "typical": 6792.13183495565
+        "contribution": 0.021695800150991998,
+        "value": 17886.178387716798,
+        "typical": 18882.561069959702
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.015705325502349297,
+        "value": 99.9128544293373,
+        "typical": 97.29436480181135
       }
     ],
     "instability": [
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.3669115723323921,
-        "value": 82.3560320003641,
-        "typical": 80.6420172046077
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.27686226620455273,
-        "value": 2310.0498450761092,
-        "typical": 2488.72708535984
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.2706773538605194,
+        "contribution": 0.5395024013810326,
         "value": -16.209926052370285,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.42329662352974995,
+        "value": 2969200.0000000005,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.3586975300649647,
+        "value": 99.9128544293373,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.2103802774474026,
+        "contribution": 1.8681702947616576,
         "value": 14867.999999999989,
         "typical": 752.0
       }

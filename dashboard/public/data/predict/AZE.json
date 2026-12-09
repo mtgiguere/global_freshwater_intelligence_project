@@ -2,11 +2,11 @@
   "iso3": "AZE",
   "country_name": "Azerbaijan",
   "year": 2023,
-  "scarcity_score": 0.5103,
-  "instability_probability": 0.2009,
-  "migration_score": 0.6882,
-  "compound_risk_score": 46.4,
-  "expected_refugees": 37303.0,
+  "scarcity_score": 0.5062,
+  "instability_probability": 0.2347,
+  "migration_score": 0.6906,
+  "compound_risk_score": 47.6,
+  "expected_refugees": 38405.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.1011114788564556,
+        "contribution": -1.0046006870349085,
         "value": 800.1572903154054,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.7216141344793141,
-        "value": 10141800.000000007,
-        "typical": 6916100.0
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5960296148632187,
+        "contribution": 1.0728206147800665,
         "value": -55.757670379638725,
         "typical": -1.9419215410198487
       },
       {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.5839795889129163,
+        "value": 10141800.000000007,
+        "typical": 6916100.0
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.5339688862426556,
+        "contribution": 0.45463836239883676,
         "value": 800.1572903154054,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 3.246065525803715,
+        "contribution": 2.9562513968907296,
         "value": 42116.000000000015,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "CYP",
   "country_name": "Cyprus",
   "year": 2023,
-  "scarcity_score": 0.5361,
-  "instability_probability": 0.0119,
-  "migration_score": 0.0241,
-  "compound_risk_score": 17.3,
-  "expected_refugees": 3.0,
+  "scarcity_score": 0.532,
+  "instability_probability": 0.004,
+  "migration_score": 0.0236,
+  "compound_risk_score": 16.9,
+  "expected_refugees": 2.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.4147824467399006,
+        "contribution": -1.301228427049864,
         "value": 585.862682800424,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,16 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.3799407835895545,
+        "contribution": -1.975183287410764,
         "value": 1331399.9999999988,
         "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.9265588219948404,
-        "value": 99.7292193859115,
-        "typical": 80.6420172046077
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.9077471163030714,
-        "value": 31370.550781250022,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.6111108518915715,
+        "contribution": -6.067361936036032,
         "value": 0.0,
         "typical": 752.0
       }

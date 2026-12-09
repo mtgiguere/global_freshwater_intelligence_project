@@ -92,8 +92,9 @@ from src.models.features import add_lag_features, add_rolling_features
 #         Larger populations mean more people competing for scarce resources and
 #         larger absolute numbers of potentially mobilisable combatants.
 #
-#   safe_water_access_pct_lag1
-#       — Percentage of the population with access to safe drinking water.
+#   basic_water_access_pct_lag1
+#       — Percentage of the population with basic drinking water: a protected
+#         source within a 30-minute round trip (WHO/UNICEF JMP).
 #         A measure of governance capacity and infrastructure quality, not just
 #         physical water availability. Low access signals state fragility.
 #
@@ -115,7 +116,7 @@ _FEATURE_COLS = [
     "log_freshwater_percap_roll3_mean",
     "log_gdp_pc_ppp_lag1",
     "log_population_lag1",
-    "safe_water_access_pct_lag1",
+    "basic_water_access_pct_lag1",
     "ucdp_conflict_binary_lag1",
     "ucdp_conflict_binary_lag2",
     "grace_lwe_anomaly_cm_lag1",
@@ -227,9 +228,9 @@ def build_instability_features(panel: pd.DataFrame) -> pd.DataFrame:
         analyst is looking forward, not backward.
 
     Missing values stay missing. Most inputs are reported for only part of history
-    (safe-water access for about a quarter of country-years, the Fragile States Index
+    (drinking-water access from 2000, the Fragile States Index
     from 2006, GRACE groundwater from 2002). Filling those gaps with 0 used to tell the
-    model "nobody has safe water" for most of history, so it learned that 0 meant
+    model "nobody has drinking water" for most of history, so it learned that 0 meant
     "an early year" rather than "a dry country", and it penalised every country whose
     data was missing. XGBoost handles gaps natively: at each split it learns from the
     training data which side missing values should go to.
@@ -257,7 +258,7 @@ def build_instability_features(panel: pd.DataFrame) -> pd.DataFrame:
             "log_freshwater_percap",
             "log_gdp_pc_ppp",
             "log_population",
-            "safe_water_access_pct",
+            "basic_water_access_pct",
             "ucdp_conflict_binary",
             "grace_lwe_anomaly_cm",
         ],

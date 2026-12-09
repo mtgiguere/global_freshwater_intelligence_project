@@ -2,10 +2,10 @@
   "iso3": "OMN",
   "country_name": "Oman",
   "year": 2023,
-  "scarcity_score": 0.5875,
-  "instability_probability": 0.0679,
-  "migration_score": 0.225,
-  "compound_risk_score": 27.9,
+  "scarcity_score": 0.5849,
+  "instability_probability": 0.0764,
+  "migration_score": 0.2255,
+  "compound_risk_score": 28.1,
   "expected_refugees": 57.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.1349738868590613,
+        "contribution": -2.03061859330759,
         "value": 295.9689452470141,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6393753001850564,
+        "contribution": 0.6961332833184861,
         "value": -3.1368417121796828,
         "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.513270471500873,
+        "contribution": 0.47622559555340555,
         "value": 295.9689452470141,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.39039226984750713,
-        "value": 18792.446056530607,
-        "typical": 6792.13183495565
+        "contribution": -0.43101776382653045,
+        "value": 39780.21227749846,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.0814351071650163,
+        "contribution": -3.4414374947547914,
         "value": 58.999999999999986,
         "typical": 752.0
       }

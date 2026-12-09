@@ -2,11 +2,11 @@
   "iso3": "MAR",
   "country_name": "Morocco",
   "year": 2023,
-  "scarcity_score": 0.5164,
-  "instability_probability": 0.1894,
-  "migration_score": 0.5985,
-  "compound_risk_score": 43.1,
-  "expected_refugees": 10682.0,
+  "scarcity_score": 0.5167,
+  "instability_probability": 0.2732,
+  "migration_score": 0.5996,
+  "compound_risk_score": 46.0,
+  "expected_refugees": 10768.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.1818275354983598,
+        "contribution": -1.0911860020958557,
         "value": 776.8745554402332,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8785219164771843,
+        "contribution": 0.7060883846756769,
         "value": 37329100.00000005,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.507440848911574,
-        "value": 77.6426450242694,
-        "typical": 80.6420172046077
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.7010967392222665,
+        "value": -6.342626767940877,
+        "typical": -1.9419215410198487
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.4543931613091263,
-        "value": 3334.9116210937527,
-        "typical": 6792.13183495565
+        "contribution": 0.27983204206917434,
+        "value": 776.8745554402332,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.963881139513105,
+        "contribution": 1.6249380719847977,
         "value": 10434.999999999995,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "BFA",
   "country_name": "Burkina Faso",
   "year": 2023,
-  "scarcity_score": 0.5405,
-  "instability_probability": 0.0733,
-  "migration_score": 0.6694,
-  "compound_risk_score": 42.2,
-  "expected_refugees": 28714.0,
+  "scarcity_score": 0.5428,
+  "instability_probability": 0.0768,
+  "migration_score": 0.6699,
+  "compound_risk_score": 42.4,
+  "expected_refugees": 28730.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.4411699274109107,
+        "contribution": -1.3616226549110797,
         "value": 555.3324846668261,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.7691844134510029,
-        "value": 740.3063199302587,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.5143651975016109,
-        "value": 1.0,
-        "typical": null
+        "contribution": 1.1703824176307536,
+        "value": 49.7662606215165,
+        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.44232883829827185,
+        "contribution": -0.5192719724038034,
         "value": 19.349562038249147,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.4820534302947635,
+        "value": 1.0,
+        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.891659818701446,
+        "contribution": 2.5975310925394295,
         "value": 29914.000000000007,
         "typical": 752.0
       }

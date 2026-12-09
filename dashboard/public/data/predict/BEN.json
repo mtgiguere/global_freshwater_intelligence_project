@@ -2,11 +2,11 @@
   "iso3": "BEN",
   "country_name": "Benin",
   "year": 2023,
-  "scarcity_score": 0.5266,
-  "instability_probability": 0.0992,
-  "migration_score": 0.4107,
-  "compound_risk_score": 33.6,
-  "expected_refugees": 778.0,
+  "scarcity_score": 0.5246,
+  "instability_probability": 0.0762,
+  "migration_score": 0.4119,
+  "compound_risk_score": 32.8,
+  "expected_refugees": 780.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.2393689932691176,
+        "contribution": -1.1369243359446408,
         "value": 748.5736583034519,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.8377308519859799,
-        "value": 1218.4966892909097,
-        "typical": 6792.13183495565
+        "contribution": 0.7345444630936254,
+        "value": 68.9589815769274,
+        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.46444211387308315,
+        "contribution": -0.708030134124565,
         "value": 20.310080683027344,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.32379816893662794,
-        "value": 748.5736583034519,
-        "typical": 2488.72708535984
+        "contribution": 0.3658406216016738,
+        "value": 13759500.000000011,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.6251224340125918,
+        "contribution": -0.9537523023691028,
         "value": 811.0,
         "typical": 752.0
       }

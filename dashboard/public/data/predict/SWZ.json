@@ -2,19 +2,33 @@
   "iso3": "SWZ",
   "country_name": "Eswatini",
   "year": 2023,
-  "scarcity_score": 0.4379,
-  "instability_probability": 0.0355,
-  "migration_score": 0.3055,
-  "compound_risk_score": 25.1,
-  "expected_refugees": 179.0,
+  "scarcity_score": 0.4383,
+  "instability_probability": 0.0152,
+  "migration_score": 0.3118,
+  "compound_risk_score": 24.6,
+  "expected_refugees": 192.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": -0.030613797816622535,
+        "value": 77.9405822265556,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.018519266462390077,
+        "value": 9927.605670081395,
+        "typical": 18882.561069959702
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.08457078821234973,
+        "contribution": -0.009306985209332194,
         "value": 2165.8570682007103,
         "typical": 2488.72708535984
       }
@@ -23,23 +37,16 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.7760574063973036,
+        "contribution": -1.4795049299520906,
         "value": 1218900.0000000005,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.6253153243550332,
-        "value": 3695.64957179548,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.9111983628198503,
+        "contribution": -2.2041720781102776,
         "value": 126.99999999999997,
         "typical": 752.0
       }

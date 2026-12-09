@@ -2,11 +2,11 @@
   "iso3": "VNM",
   "country_name": "Viet Nam",
   "year": 2023,
-  "scarcity_score": 0.399,
-  "instability_probability": 0.1469,
-  "migration_score": 0.6274,
-  "compound_risk_score": 39.1,
-  "expected_refugees": 15981.0,
+  "scarcity_score": 0.3973,
+  "instability_probability": 0.0668,
+  "migration_score": 0.6264,
+  "compound_risk_score": 36.2,
+  "expected_refugees": 15656.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.4393039436763229,
+        "contribution": 0.5162003738788189,
         "value": 3605.7146695113474,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,14 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.1599116341944318,
+        "contribution": 1.1117721670219907,
         "value": 99680700.00000013,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.7687971076273243,
-        "value": 3617.6631146501227,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5693281311637839,
+        "contribution": -0.7062113219185266,
         "value": 13.434993005745229,
         "typical": -1.9419215410198487
       }
@@ -46,7 +39,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.3424987552314995,
+        "contribution": 2.031897558942437,
         "value": 17507.0,
         "typical": 752.0
       }

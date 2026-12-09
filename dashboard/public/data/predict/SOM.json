@@ -2,11 +2,11 @@
   "iso3": "SOM",
   "country_name": "Somalia",
   "year": 2023,
-  "scarcity_score": 0.5821,
-  "instability_probability": 0.1165,
-  "migration_score": 0.9429,
-  "compound_risk_score": 54.5,
-  "expected_refugees": 1300838.0,
+  "scarcity_score": 0.5833,
+  "instability_probability": 0.0987,
+  "migration_score": 0.9433,
+  "compound_risk_score": 54.0,
+  "expected_refugees": 1310888.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.0073339120149285,
+        "contribution": -1.8997007085188307,
         "value": 337.0427320189531,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.9051008109748363,
-        "value": 460.04622668519585,
-        "typical": 6792.13183495565
+        "contribution": 0.7170732633781154,
+        "value": 70.3763317867306,
+        "typical": 97.29436480181135
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5764513901737518,
+        "contribution": -0.48014327783719635,
         "value": 1.0,
         "typical": null
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.3187798519583885,
+        "contribution": 0.37585142254189124,
         "value": 17801899.999999974,
         "typical": 6916100.0
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 6.734777552075684,
+        "contribution": 6.414738764669746,
         "value": 786794.0000000002,
         "typical": 752.0
       }

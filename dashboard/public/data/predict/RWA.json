@@ -2,11 +2,11 @@
   "iso3": "RWA",
   "country_name": "Rwanda",
   "year": 2023,
-  "scarcity_score": 0.53,
-  "instability_probability": 0.1145,
-  "migration_score": 0.8426,
-  "compound_risk_score": 49.4,
-  "expected_refugees": 321091.0,
+  "scarcity_score": 0.5277,
+  "instability_probability": 0.0776,
+  "migration_score": 0.8432,
+  "compound_risk_score": 48.1,
+  "expected_refugees": 324023.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.2830622510347438,
+        "contribution": -1.1757487724734528,
         "value": 695.9181834630789,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.9517033995012752,
-        "value": 948.4136869480244,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.4705955580316368,
+        "contribution": -0.6567865347961197,
         "value": 38.24574214882736,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.3584753207379254,
-        "value": 695.9181834630789,
-        "typical": 2488.72708535984
+        "contribution": 0.6540995315741748,
+        "value": 60.2302194003015,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.3027425931120524,
+        "value": 2983.107740073041,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 5.397236974537373,
+        "contribution": 5.063165641650557,
         "value": 249753.0000000002,
         "typical": 752.0
       }

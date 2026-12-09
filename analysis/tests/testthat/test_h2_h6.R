@@ -25,35 +25,36 @@ test_that("H3: freshwater has negative coefficient on conflict probability", {
   expect_lt(coef(m)[["log_freshwater_percap"]], 0)
 })
 
-# H4: Safe Water Access -> Life Expectancy (controlling for income)
+# H4: Basic Drinking Water Access -> Life Expectancy (controlling for income)
 # Note: renewable_freshwater_percap is quasi-static (long-run average / population)
 # and within-country variation is mainly population growth, not real water changes.
-# safe_water_access_pct is the correct H4 exposure -- it measures whether people
-# can actually REACH safe water, genuinely improves year-over-year as infrastructure
+# basic_water_access_pct is the correct H4 exposure -- it measures whether people
+# can actually REACH drinking water from a protected source within a 30-minute
+# round trip (WHO/UNICEF "basic" service), genuinely improves year-over-year as infrastructure
 # is built, and is the direct proximate cause of health improvements.
-# Hypothesis: more access to safe water = longer life. Expected sign: POSITIVE.
-test_that("H4: safe water access has positive coefficient on life expectancy", {
+# Hypothesis: more access to drinking water = longer life. Expected sign: POSITIVE.
+test_that("H4: drinking water access has positive coefficient on life expectancy", {
   m <- fit_twoway_fe(
     panel,
     outcome  = "life_expectancy",
-    exposure = "safe_water_access_pct",
+    exposure = "basic_water_access_pct",
     controls = "log_gdp_pc_ppp"
   )
   expect_s3_class(m, "fixest")
-  expect_gt(coef(m)[["safe_water_access_pct"]], 0)
+  expect_gt(coef(m)[["basic_water_access_pct"]], 0)
 })
 
-# H4b: Safe Water Access -> Under-5 Mortality
-# Hypothesis: more access to safe water = lower child mortality. Expected sign: NEGATIVE.
-test_that("H4b: safe water access has negative coefficient on under-5 mortality", {
+# H4b: Basic Drinking Water Access -> Under-5 Mortality
+# Hypothesis: more access to drinking water = lower child mortality. Expected sign: NEGATIVE.
+test_that("H4b: drinking water access has negative coefficient on under-5 mortality", {
   m <- fit_twoway_fe(
     panel,
     outcome  = "u5mr",
-    exposure = "safe_water_access_pct",
+    exposure = "basic_water_access_pct",
     controls = "log_gdp_pc_ppp"
   )
   expect_s3_class(m, "fixest")
-  expect_lt(coef(m)[["safe_water_access_pct"]], 0)
+  expect_lt(coef(m)[["basic_water_access_pct"]], 0)
 })
 
 # H5: Freshwater -> Refugee Outflow

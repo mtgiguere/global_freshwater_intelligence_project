@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-274 countries · 1946–2025 · 206 Python tests · 57 frontend tests · 92.8% coverage
+235 countries · 1946–2026 · 222 Python tests · 62 frontend tests · 92.7% coverage
 
 ---
 
@@ -32,14 +32,14 @@ Seven hypotheses tested using two-way fixed effects panel regression across up t
 
 | # | Finding | β | p |
 |---|---------|---|---|
-| H1 | Where water per person fell faster (population grew faster), **income per person fell behind**: halving water per person goes with roughly 47% lower GDP per person. Part of this is arithmetic, since both divide by population | +0.469 | <0.001 |
-| H2 | Halving water per person (through population growth) goes with a Fragile States Index about **11 points higher** (more fragile) | −11.06 | 0.004 |
+| H1 | Where water per person fell faster (population grew faster), **income per person fell behind**: halving water per person goes with roughly 20% lower income per person (adjusted for local prices, from 1990). Part of this is arithmetic, since both divide by population | +0.314 | 0.012 |
+| H2 | Halving water per person (through population growth) goes with a Fragile States Index about **8 points higher** (more fragile) | −11.06 | 0.004 |
 | H3 | Less water per person, slightly more armed conflict — **not statistically significant** | −0.049 | 0.082 |
-| H4 | Each percentage point of safe water access goes with **0.078 more years of life expectancy**: from 50% to 100% access, nearly 4 years | +0.078 | <0.001 |
-| H4b | Each percentage point of safe water access goes with **0.65 fewer child deaths per 1,000 live births** | −0.652 | <0.001 |
-| H5 | Less water per person, more refugees leaving — **not statistically significant**; UNHCR data is limited | −0.929 | 0.159 |
-| H6 | More safe water access, slightly lower inequality (Gini) — **not statistically significant**; Gini data is sparse | −0.100 | 0.113 |
-| H7 | Countries losing stored water faster (GRACE satellites) end up **economically worse off** than their starting GDP would predict. Small sample; promising, not settled | −0.030 | 0.041 |
+| H4 | Each percentage point of people with drinking water from a protected source within a 30-minute round trip goes with **0.18 more years of life expectancy**. An association: water access arrives alongside better health care and incomes | +0.184 | <0.001 |
+| H4b | Each percentage point of drinking water access goes with **1.8 fewer child deaths per 1,000 live births** (again an association, not water alone) | −1.796 | <0.001 |
+| H5 | Less water per person, more refugees leaving — **not statistically significant**; UNHCR data is limited | −0.898 | 0.135 |
+| H6 | More drinking water access, slightly lower inequality (Gini) — **not statistically significant**; Gini data is sparse | −0.053 | 0.438 |
+| H7 | Countries losing stored water faster (GRACE satellites) end up **economically worse off** than their starting income would predict. Small sample; promising, not settled | −0.030 | 0.037 |
 
 Full methodology and data caveats are on the dashboard's "What we found" page.
 
@@ -85,7 +85,7 @@ picture of a country's future.
 ## Project Status
 
 ```
-Phase 1  ✓  Data Engineering    — Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
+Phase 1  ✓  Data Engineering    — Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
 Phase 2  ✓  EDA                 — notebooks/01_eda.ipynb
 Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/)
 Phase 4  ✓  ML Modelling        — XGBoost (instability and scarcity) + RandomForest + Compound Risk Score
@@ -220,7 +220,7 @@ gfip/
 
 ## Data Sources
 
-All data is standardised to ISO 3166-1 alpha-3 country codes and constant 2015 USD.
+All data is standardised to ISO 3166-1 alpha-3 country codes; money is in constant 2021 international dollars, adjusted for local prices.
 The Master Panel joins all sources on `[iso3, year]` using an outer join (so no country
 is dropped for missing a single source).
 
@@ -228,7 +228,7 @@ is dropped for missing a single source).
 |--------|-------------|---------|
 | AQUASTAT | FAO | Freshwater resources, withdrawal by sector |
 | GRACE/GRACE-FO | NASA | Terrestrial water storage anomalies (groundwater proxy) |
-| World Bank Open Data | World Bank | GDP, HDI, Gini, safe water access |
+| World Bank Open Data | World Bank | Income per person (adjusted for local prices), Gini, farming share of GDP, drinking water access |
 | Fragile States Index | Fund for Peace | State fragility (12 indicators) |
 | UCDP | Uppsala University | Armed conflict (≥25 battle deaths/year) |
 | ACLED | ACLED | Conflict events and fatalities |

@@ -2,10 +2,10 @@
   "iso3": "PRT",
   "country_name": "Portugal",
   "year": 2023,
-  "scarcity_score": 0.3966,
-  "instability_probability": 0.0178,
-  "migration_score": 0.2238,
-  "compound_risk_score": 20.4,
+  "scarcity_score": 0.3946,
+  "instability_probability": 0.0335,
+  "migration_score": 0.2243,
+  "compound_risk_score": 20.9,
   "expected_refugees": 56.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,32 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.44665841499629094,
+        "contribution": 0.5222929954637948,
         "value": 3641.8239327634983,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -1.7072072482052318,
-        "value": 22042.868028364686,
-        "typical": 6792.13183495565
+        "contribution": -0.7665941685758298,
+        "value": 99.260406703221,
+        "typical": 97.29436480181135
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.4443210863671265,
-        "value": 95.1046831961616,
-        "typical": 80.6420172046077
+        "contribution": 0.45292404043313583,
+        "value": 10434299.999999996,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.3109166344351252,
+        "value": -4.843956982321927,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.0651688959170134,
+        "contribution": -3.4150747230648992,
         "value": 55.00000000000002,
         "typical": 752.0
       }

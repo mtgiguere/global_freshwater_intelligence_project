@@ -57,9 +57,25 @@ test_that("H7: depletion predicts lower GDP conditional on baseline income", {
 
   # Conditional growth: log_gdp_later ~ depletion_rate + log_gdp_base
   # Negative depletion coefficient = faster depletion -> lower subsequent GDP
-  m    <- lm(log_gdp_later ~ grace_depletion_rate_cm_yr + log_gdp_base, data = df)
-  beta <- coef(m)[["grace_depletion_rate_cm_yr"]]
-  cat(sprintf("  H7 (depletion -> conditional GDP) beta = %.4f  n=%d\n", beta, nrow(df)))
+  #
+  # Standard errors: every GFIP hypothesis clusters its standard errors by
+  # country, so that a country whose outcome swings more than others does not
+  # make the result look more certain than it is. Here each country is one row,
+  # so clustering by country is the same as heteroskedasticity-robust errors
+  # (vcov = "hetero"). An earlier version used plain lm() errors, which assume
+  # every country's outcome is equally noisy; with them p = 0.089 instead of
+  # 0.037 (December 2026 panel). See docs/METHODOLOGY_NOTES.md.
+  m <- feols(
+    log_gdp_later ~ grace_depletion_rate_cm_yr + log_gdp_base,
+    data = df, vcov = "hetero"
+  )
+  ct <- coeftable(m)
+  beta <- ct["grace_depletion_rate_cm_yr", "Estimate"]
+  p <- ct["grace_depletion_rate_cm_yr", "Pr(>|t|)"]
+  cat(sprintf(
+    "  H7 (depletion -> conditional GDP) beta = %.4f  p = %.3f  n=%d\n",
+    beta, p, nobs(m)
+  ))
   expect_lt(beta, 0)
 })
 

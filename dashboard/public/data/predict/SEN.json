@@ -2,11 +2,11 @@
   "iso3": "SEN",
   "country_name": "Senegal",
   "year": 2023,
-  "scarcity_score": 0.4736,
-  "instability_probability": 0.0838,
-  "migration_score": 0.614,
-  "compound_risk_score": 38.6,
-  "expected_refugees": 13253.0,
+  "scarcity_score": 0.4725,
+  "instability_probability": 0.0515,
+  "migration_score": 0.6139,
+  "compound_risk_score": 37.5,
+  "expected_refugees": 13138.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5174109086497174,
+        "contribution": -0.43316953618115805,
         "value": 1461.6650302250202,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.7636213919456349,
-        "value": 1433.1991875241001,
-        "typical": 6792.13183495565
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.7401289422580157,
+        "value": 11.318771536113676,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5665723083156626,
+        "contribution": 0.5670064617908792,
         "value": 17651099.999999996,
         "typical": 6916100.0
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.5470075808244291,
-        "value": 11.318771536113676,
-        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.101028357911855,
+        "contribution": 1.7677422706596553,
         "value": 13108.000000000005,
         "typical": 752.0
       }

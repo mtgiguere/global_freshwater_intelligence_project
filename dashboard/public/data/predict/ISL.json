@@ -2,10 +2,10 @@
   "iso3": "ISL",
   "country_name": "Iceland",
   "year": 2023,
-  "scarcity_score": 0.0575,
-  "instability_probability": 0.0158,
-  "migration_score": 0.0152,
-  "compound_risk_score": 2.8,
+  "scarcity_score": 0.0564,
+  "instability_probability": 0.0508,
+  "migration_score": 0.0143,
+  "compound_risk_score": 4.0,
   "expected_refugees": 2.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 5.110540402373517,
+        "contribution": 5.1543257550156705,
         "value": 445022.6830679341,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.9272647808195325,
+        "contribution": -1.182508622155583,
         "value": 382000.0000000002,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.45576410409688833,
-        "value": 99.9999992337629,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.4344386841564846,
+        "contribution": 0.7644106895534788,
         "value": 445022.6830679341,
         "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.4389372432907112,
+        "value": -111.64872013362454,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.638914290918037,
+        "contribution": -6.05242021480808,
         "value": 0.0,
         "typical": 752.0
       }

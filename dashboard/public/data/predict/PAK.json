@@ -2,11 +2,11 @@
   "iso3": "PAK",
   "country_name": "Pakistan",
   "year": 2023,
-  "scarcity_score": 0.6063,
-  "instability_probability": 0.2107,
-  "migration_score": 0.7702,
-  "compound_risk_score": 52.5,
-  "expected_refugees": 117091.0,
+  "scarcity_score": 0.6099,
+  "instability_probability": 0.1751,
+  "migration_score": 0.7699,
+  "compound_risk_score": 51.4,
+  "expected_refugees": 116345.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.4087089615774855,
+        "contribution": -2.338065213223672,
         "value": 225.68670277787996,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.763039248851128,
-        "value": 1.0,
-        "typical": null
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7337663420219905,
+        "contribution": 0.978753767137241,
         "value": 243700700.00000042,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5885299610916991,
-        "value": 225.68670277787996,
-        "typical": 2488.72708535984
+        "contribution": 0.7501634810210089,
+        "value": -9.804050446758168,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.7469940976507496,
+        "value": 1.0,
+        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.33643119353801,
+        "contribution": 4.019883817583323,
         "value": 112357.00000000006,
         "typical": 752.0
       }

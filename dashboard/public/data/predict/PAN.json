@@ -2,11 +2,11 @@
   "iso3": "PAN",
   "country_name": "Panama",
   "year": 2023,
-  "scarcity_score": 0.2419,
-  "instability_probability": 0.0162,
-  "migration_score": 0.3118,
-  "compound_risk_score": 18.7,
-  "expected_refugees": 195.0,
+  "scarcity_score": 0.2401,
+  "instability_probability": 0.0119,
+  "migration_score": 0.3244,
+  "compound_risk_score": 19.0,
+  "expected_refugees": 229.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.567668987246852,
+        "contribution": 2.637381102453946,
         "value": 31040.00138157551,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.5283776330540423,
-        "value": 15956.065393205909,
-        "typical": 6792.13183495565
+        "contribution": -0.7799238248902839,
+        "value": 33915.16933063093,
+        "typical": 18882.561069959702
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.27049231842160226,
-        "value": 31040.00138157551,
-        "typical": 2488.72708535984
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.45113816179102284,
+        "value": 94.85343136421,
+        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.22242423820571275,
+        "contribution": -0.4272328133051633,
         "value": 2.230452622258995,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.8933728186786174,
+        "contribution": -2.1042097016610204,
         "value": 140.00000000000003,
         "typical": 752.0
       }

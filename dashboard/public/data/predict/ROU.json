@@ -2,56 +2,56 @@
   "iso3": "ROU",
   "country_name": "Romania",
   "year": 2023,
-  "scarcity_score": 0.431,
-  "instability_probability": 0.057,
-  "migration_score": 0.5274,
-  "compound_risk_score": 33.4,
-  "expected_refugees": 3959.0,
+  "scarcity_score": 0.4317,
+  "instability_probability": 0.0589,
+  "migration_score": 0.5195,
+  "compound_risk_score": 33.2,
+  "expected_refugees": 3515.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.04292357732525488,
+        "effect": "lowers",
+        "contribution": 0.024655637537653097,
         "value": 2224.8468672234694,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": 0.022048925888857412,
-        "value": 12076.303381189591,
-        "typical": 6792.13183495565
+        "contribution": 0.01672659053339885,
+        "value": 39256.826085497676,
+        "typical": 18882.561069959702
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": 0.02041451766694081,
-        "value": 82.0723279751299,
-        "typical": 80.6420172046077
+        "contribution": 0.01571863943921926,
+        "value": 100.0,
+        "typical": 97.29436480181135
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8202537330755149,
+        "contribution": 0.5937995917879744,
         "value": 19048500.000000022,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.29443890999296857,
-        "value": 82.0723279751299,
-        "typical": 80.6420172046077
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.5173070664741681,
+        "value": -17.647852379188407,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.29141393202386096,
+        "contribution": -0.3467535542411497,
         "value": 2224.8468672234694,
         "typical": 2488.72708535984
       }
@@ -60,7 +60,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.0738235349953174,
+        "contribution": 0.77018798135221,
         "value": 3959.000000000001,
         "typical": 752.0
       }

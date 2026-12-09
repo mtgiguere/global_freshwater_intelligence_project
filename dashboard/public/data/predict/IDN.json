@@ -2,11 +2,11 @@
   "iso3": "IDN",
   "country_name": "Indonesia",
   "year": 2023,
-  "scarcity_score": 0.3464,
-  "instability_probability": 0.0507,
-  "migration_score": 0.6021,
-  "compound_risk_score": 33.2,
-  "expected_refugees": 11225.0,
+  "scarcity_score": 0.3451,
+  "instability_probability": 0.0361,
+  "migration_score": 0.6018,
+  "compound_risk_score": 32.7,
+  "expected_refugees": 11108.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.1519287233740854,
+        "contribution": 1.2391450259098928,
         "value": 7239.881541091942,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9054947835934581,
+        "contribution": 1.115227072414127,
         "value": 278830500.00000006,
         "typical": 6916100.0
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5750318126648198,
+        "contribution": -0.7345800695144863,
         "value": 1.0,
         "typical": null
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.47932291872362837,
-        "value": 4024.912252883913,
-        "typical": 6792.13183495565
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.5460549125014222,
+        "value": 12.459595934245675,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.9534639877267181,
+        "contribution": 1.621411903630942,
         "value": 11761.000000000007,
         "typical": 752.0
       }

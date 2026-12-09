@@ -2,11 +2,11 @@
   "iso3": "PHL",
   "country_name": "Philippines",
   "year": 2023,
-  "scarcity_score": 0.3885,
-  "instability_probability": 0.0834,
-  "migration_score": 0.443,
-  "compound_risk_score": 30.1,
-  "expected_refugees": 1219.0,
+  "scarcity_score": 0.3864,
+  "instability_probability": 0.1055,
+  "migration_score": 0.4388,
+  "compound_risk_score": 30.6,
+  "expected_refugees": 1137.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.5941388984838887,
+        "contribution": 0.6653254660774109,
         "value": 4203.069209246841,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.8322064223955385,
-        "value": 3577.701365732443,
-        "typical": 6792.13183495565
+        "contribution": 0.8129337494284846,
+        "value": 95.070405889347,
+        "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7095306387497112,
+        "contribution": 0.7664661628269823,
         "value": 113964300.00000009,
         "typical": 6916100.0
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5225302073173225,
+        "contribution": -0.50730711719385,
         "value": 1.0,
         "typical": null
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.1562189563550055,
+        "contribution": -0.539779701186344,
         "value": 586.0000000000002,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "AFG",
   "country_name": "Afghanistan",
   "year": 2023,
-  "scarcity_score": 0.487,
-  "instability_probability": 0.0761,
-  "migration_score": 0.9892,
-  "compound_risk_score": 51.9,
-  "expected_refugees": 2479825.0,
+  "scarcity_score": 0.4885,
+  "instability_probability": 0.0747,
+  "migration_score": 0.9856,
+  "compound_risk_score": 51.8,
+  "expected_refugees": 2369600.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.7120279249084525,
+        "contribution": -0.6282336746708461,
         "value": 1161.9355722373696,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.9231774632190354,
-        "value": 377.66562708070506,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.7073315581365023,
+        "contribution": -0.6195627578598214,
         "value": 1.0,
         "typical": null
       },
       {
-        "variable": "population",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.4600969090301078,
-        "value": 40578799.999999985,
-        "typical": 6916100.0
+        "contribution": 0.5109518152385135,
+        "value": -12.576953771580621,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.3929998519201763,
+        "value": 76.9392075646596,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 7.374064551033079,
+        "contribution": 7.08922557849437,
         "value": 5661716.999999996,
         "typical": 752.0
       }

@@ -2,65 +2,65 @@
   "iso3": "SVK",
   "country_name": "Slovakia",
   "year": 2023,
-  "scarcity_score": 0.4313,
-  "instability_probability": 0.0467,
-  "migration_score": 0.3704,
-  "compound_risk_score": 27.5,
-  "expected_refugees": 443.0,
+  "scarcity_score": 0.4311,
+  "instability_probability": 0.0254,
+  "migration_score": 0.374,
+  "compound_risk_score": 26.9,
+  "expected_refugees": 459.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.03545371497739325,
+        "effect": "lowers",
+        "contribution": 0.03457303768198472,
         "value": 2319.6935353455,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": 0.01702933684110576,
-        "value": 18964.829840062386,
-        "typical": 6792.13183495565
+        "contribution": 0.015288330256080371,
+        "value": 38648.98557469189,
+        "typical": 18882.561069959702
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": 0.011902313512146066,
-        "value": 99.4559365242172,
-        "typical": 80.6420172046077
+        "contribution": 0.014767808364049416,
+        "value": 99.7871105591553,
+        "typical": 97.29436480181135
       }
     ],
     "instability": [
       {
-        "variable": "safe_water_access_pct",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6660282056746655,
-        "value": 99.4559365242172,
-        "typical": 80.6420172046077
+        "contribution": 0.6308062407976831,
+        "value": -13.933269518873905,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.4703735437549767,
-        "value": 18964.829840062386,
-        "typical": 6792.13183495565
+        "contribution": -0.394831669612322,
+        "value": 38648.98557469189,
+        "typical": 18882.561069959702
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.4060079499447602,
-        "value": -13.933269518873905,
-        "typical": -1.9419215410198487
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.3838946097902954,
+        "value": 99.7871105591553,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.9353496370930224,
+        "contribution": -1.3181367677822708,
         "value": 569.0000000000002,
         "typical": 752.0
       }

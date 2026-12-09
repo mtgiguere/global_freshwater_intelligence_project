@@ -128,13 +128,13 @@ describe('MLFutures', () => {
       ...MOCK_PREDICTION,
       drivers: {
         migration: [
-          { variable: 'safe_water_access_pct', effect: 'raises', contribution: 0.1, value: null, typical: 80.6 },
+          { variable: 'basic_water_access_pct', effect: 'raises', contribution: 0.1, value: null, typical: 80.6 },
         ],
       },
     })
     render(<MLFutures iso3="AFG" />)
     await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
-    expect(screen.getByRole('listitem')).toHaveTextContent(/safe drinking water: no data/i)
+    expect(screen.getByRole('listitem')).toHaveTextContent(/30-minute round trip: no data/i)
   })
 
   it('describes refugees as a running total living abroad, not people leaving each year', async () => {
@@ -170,6 +170,40 @@ describe('MLFutures', () => {
       expect(
         screen.getByText(/BELOW TYPICAL — The model expects about 340 people from this country to be living abroad as refugees \(typical country: about 750\)/)
       ).toBeInTheDocument()
+    )
+  })
+  it('says income is adjusted for local prices', async () => {
+    // Income comes from the World Bank series adjusted for what money buys locally
+    // ("purchasing power parity"). Saying so in plain words lets a reader compare
+    // Namibia with Norway without converting anything in their head.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        instability: [
+          { variable: 'gdp_pc_ppp', effect: 'raises', contribution: 0.2, value: 9953, typical: 18883 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="NAM" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(/income per person, adjusted for local prices: \$9,953/i)
+  })
+  it('describes drinking water as a protected source within a 30-minute round trip', async () => {
+    // The measure is the WHO/UNICEF "basic" service: water from a protected source
+    // (piped, borehole, protected well...) that takes 30 minutes or less to collect.
+    // "Safe drinking water" overstated it: basic water is not tested for contamination.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        scarcity: [
+          { variable: 'basic_water_access_pct', effect: 'raises', contribution: 0.1, value: 86, typical: 97 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="NAM" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(
+      /share of people with drinking water from a protected source within a 30-minute round trip: 86%/i
     )
   })
 })

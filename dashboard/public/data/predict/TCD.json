@@ -2,11 +2,11 @@
   "iso3": "TCD",
   "country_name": "Chad",
   "year": 2023,
-  "scarcity_score": 0.5158,
-  "instability_probability": 0.2215,
-  "migration_score": 0.6139,
-  "compound_risk_score": 44.7,
-  "expected_refugees": 13243.0,
+  "scarcity_score": 0.5153,
+  "instability_probability": 0.0883,
+  "migration_score": 0.6138,
+  "compound_risk_score": 40.0,
+  "expected_refugees": 13124.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.0774236070052847,
+        "contribution": -0.9717009686121673,
         "value": 812.7739454583167,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.8424591072951444,
-        "value": 862.6021281725199,
-        "typical": 6792.13183495565
+        "contribution": 1.1702158281340962,
+        "value": 51.9951528405103,
+        "typical": 97.29436480181135
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.7726657228893601,
-        "value": 6.24704876629721,
-        "typical": 80.6420172046077
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.5029212867977912,
+        "value": 9.574147951730186,
+        "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.3608226768480381,
-        "value": 812.7739454583167,
-        "typical": 2488.72708535984
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.43104323520223264,
+        "value": 1.0,
+        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.0034863085299732,
+        "contribution": 1.7495252439193427,
         "value": 12811.000000000004,
         "typical": 752.0
       }

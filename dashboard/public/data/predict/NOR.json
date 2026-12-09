@@ -2,10 +2,10 @@
   "iso3": "NOR",
   "country_name": "Norway",
   "year": 2023,
-  "scarcity_score": 0.1872,
-  "instability_probability": 0.0882,
-  "migration_score": 0.0484,
-  "compound_risk_score": 10.4,
+  "scarcity_score": 0.1867,
+  "instability_probability": 0.044,
+  "migration_score": 0.0459,
+  "compound_risk_score": 8.7,
   "expected_refugees": 4.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.349382097687849,
+        "contribution": 3.3750458935565075,
         "value": 70000.20340373236,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.5225886541049113,
-        "value": 99.1184367586336,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.40954785810143224,
+        "contribution": 0.5994289483301691,
         "value": -79.55192482550484,
         "typical": -1.9419215410198487
       },
       {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.3945134397104266,
+        "value": 5457099.999999999,
+        "typical": 6916100.0
+      },
+      {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.13788250906218308,
-        "value": 79620.16354550795,
-        "typical": 6792.13183495565
+        "contribution": -0.2804809074429795,
+        "value": 95109.82016057291,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.402899639646057,
+        "contribution": -5.79481780866161,
         "value": 5.0,
         "typical": 752.0
       }

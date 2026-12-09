@@ -15,19 +15,15 @@ actually translates into better or worse welfare for people.
 
 Key indicators loaded by this module
 --------------------------------------
-- gdp_pc_ppp (NY.GDP.PCAP.KD — GDP per capita, constant 2015 USD):
-    GDP per person, held in real 2015 US dollars so that inflation does not look
-    like growth. Despite the column name, this indicator is NOT adjusted for
-    purchasing power parity (PPP). It converts each country's output at market
-    exchange rates, so it understates living standards where prices are low
-    (a dollar buys more in Ethiopia than in Switzerland). The PPP series would be
-    NY.GDP.PCAP.PP.KD. The name is a historical mistake; renaming it touches the
-    panel, the R analysis and the trained models, so it is a planned follow-up.
-    Likely effect on the hypothesis tests is small but unconfirmed: H1 uses
-    country fixed effects (each country compared with itself over time) and H7
-    controls for each country's starting GDP, so both lean on change over time,
-    where the two measures track each other closely. Re-running both with the
-    PPP series would settle it.
+- gdp_pc_ppp (NY.GDP.PCAP.PP.KD — GDP per capita, PPP, constant 2021 international $):
+    GDP per person, adjusted for what money buys locally ("purchasing power
+    parity", PPP) and held in constant 2021 prices so that inflation does not
+    look like growth. The adjustment matters for cross-country comparison: at
+    market exchange rates a dollar buys far more in Ethiopia than in Switzerland,
+    so unadjusted figures make poor countries look poorer than their people are.
+    Until December 2026 this column held the unadjusted series (NY.GDP.PCAP.KD)
+    despite its name. The PPP series starts in 1990, so country-years before 1990
+    have no income value; see docs/METHODOLOGY_NOTES.md for how H1 and H7 changed.
     This is the economic outcome variable in H1 and H7.
 
 - gini (SI.POV.GINI — Gini index):
@@ -48,11 +44,17 @@ Key indicators loaded by this module
     because irrigated farming is one of the few viable livelihoods — this is the
     outcome variable in H5 (water scarcity → agrarian economic lock-in).
 
-- safe_water_access_pct (SH.H2O.SMDW.ZS — people using safely managed drinking water):
-    The percentage of the population with access to an improved water source that is
-    accessible on premises, available when needed, and free from contamination. This is
-    the primary outcome variable for H4 (freshwater availability → water access →
-    child mortality and life expectancy outcomes).
+- basic_water_access_pct (SH.H2O.BASW.ZS — people using at least basic drinking water):
+    The percentage of the population whose drinking water comes from a protected
+    ("improved") source — piped water, a borehole, a protected well or spring,
+    rainwater, packaged or delivered water — with a round trip to collect it of
+    30 minutes or less. Defined by the WHO/UNICEF Joint Monitoring Programme.
+    A stricter measure, "safely managed" (SH.H2O.SMDW.ZS), also requires the water
+    to be on the premises, available when needed and tested free of contamination.
+    GFIP used it until December 2026, but it needs water-quality testing that many
+    countries cannot report: about 80 fewer countries a year have a value, so the
+    models learned "no data" as a risk signal. "Basic" is reported almost everywhere.
+    This is the exposure variable for H4, H4b and H6.
 
 Data format
 -----------
@@ -66,7 +68,7 @@ Country identifiers: The World Bank already uses ISO 3166-1 alpha-3 codes in the
 AQUASTAT and FSI ingest modules.
 
 Source: https://data.worldbank.org/
-Download: src/ingest/download/download_worldbank.py
+Download: src/ingest/download/worldbank.py
 """
 
 import pandas as pd
@@ -77,12 +79,102 @@ import pandas as pd
 # so they must exactly match what the World Bank API returns.
 # Canonical names are documented in CLAUDE.md under "Phase 1 — Master Panel columns".
 INDICATOR_NAMES: dict[str, str] = {
-    "NY.GDP.PCAP.KD": "gdp_pc_ppp",
+    "NY.GDP.PCAP.PP.KD": "gdp_pc_ppp",
     "SI.POV.GINI": "gini",
     "HDI": "hdi",
     "NV.AGR.TOTL.ZS": "agri_value_added_pct_gdp",
-    "SH.H2O.SMDW.ZS": "safe_water_access_pct",
+    "SH.H2O.BASW.ZS": "basic_water_access_pct",
 }
+
+# Codes the World Bank uses for totals over groups of countries, not countries:
+# regions ("SSF" Sub-Saharan Africa), income groups ("LMC" lower middle income),
+# lending groups ("IDA") and the world itself ("WLD"). They look like ISO3 codes,
+# so without this list they would enter the panel as 79 extra "countries".
+# Source: the World Bank country list, entries whose region is "Aggregates"
+# (https://api.worldbank.org/v2/country?format=json&per_page=500), December 2026.
+WB_REGIONAL_TOTALS: frozenset[str] = frozenset(
+    {
+        "AFE",
+        "AFR",
+        "AFW",
+        "ARB",
+        "BEA",
+        "BEC",
+        "BHI",
+        "BLA",
+        "BMN",
+        "BSS",
+        "CAA",
+        "CEA",
+        "CEB",
+        "CEU",
+        "CLA",
+        "CME",
+        "CSA",
+        "CSS",
+        "DEA",
+        "DEC",
+        "DLA",
+        "DMN",
+        "DNS",
+        "DSA",
+        "DSF",
+        "DSS",
+        "EAP",
+        "EAR",
+        "EAS",
+        "ECA",
+        "ECS",
+        "EMU",
+        "EUU",
+        "FCV",
+        "FXS",
+        "HIC",
+        "HPC",
+        "IBB",
+        "IBD",
+        "IBT",
+        "IDA",
+        "IDB",
+        "IDX",
+        "INX",
+        "LAC",
+        "LCN",
+        "LDC",
+        "LIC",
+        "LMC",
+        "LMY",
+        "LTE",
+        "MDE",
+        "MEA",
+        "MIC",
+        "MNA",
+        "NAC",
+        "NAF",
+        "NRS",
+        "NXS",
+        "OED",
+        "OSS",
+        "PRE",
+        "PSS",
+        "PST",
+        "RRS",
+        "SAS",
+        "SSA",
+        "SSF",
+        "SST",
+        "SXZ",
+        "TEA",
+        "TEC",
+        "TLA",
+        "TMN",
+        "TSA",
+        "TSS",
+        "UMC",
+        "WLD",
+        "XZN",
+    }
+)
 
 # These two columns must be present for the module to function. Unlike AQUASTAT,
 # World Bank exports already use ISO3 codes ("Country Code"), so we only need
@@ -122,7 +214,7 @@ def load_worldbank(path) -> pd.DataFrame:
         A tidy pandas DataFrame with:
         - One row per (iso3, year) combination.
         - Columns: iso3 (str), year (int), and any subset of
-          [gdp_pc_ppp, gini, hdi, agri_value_added_pct_gdp, safe_water_access_pct]
+          [gdp_pc_ppp, gini, hdi, agri_value_added_pct_gdp, basic_water_access_pct]
           for which data is present in the source file.
         - No duplicate (iso3, year) rows (pivot_table uses aggfunc="first").
         - Note: many country-year cells will be NaN — this is expected. The World Bank
@@ -156,6 +248,9 @@ def load_worldbank(path) -> pd.DataFrame:
 
     # World Bank already uses ISO3 codes — just rename the column to match our convention.
     df = df.rename(columns={"Country Code": "iso3"})
+
+    # Drop totals for regions and income groups: they are not countries.
+    df = df[~df["iso3"].isin(WB_REGIONAL_TOTALS)]
 
     # "Country Name" is a human-readable label included by the World Bank for convenience.
     # We drop it here because: (1) our pipeline uses iso3 as the join key throughout,

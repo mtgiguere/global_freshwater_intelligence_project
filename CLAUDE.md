@@ -15,10 +15,10 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 206 Python tests · 57 frontend tests · 92.8% coverage.**
+**All five phases complete and deployed. 222 Python tests · 62 frontend tests · 92.7% coverage.**
 
 ```
-Phase 1  ✓  Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
+Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
 Phase 2  ✓  EDA: notebooks/01_eda.ipynb
 Phase 3  ✓  H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/) — results hardcoded in API
             H1/H2/H3/H5 measure population growth on fixed water (see docs/METHODOLOGY_NOTES.md)
@@ -30,7 +30,7 @@ Phase 5  ✓  React dashboard (4 panels, Deck.gl flat map, Recharts, search)
 **Live:** https://mtgiguere.github.io/global_freshwater_intelligence_project/
 
 **Models trained:** `data/models/` contains real `.joblib` files.
-182 countries have real predictions (`is_trained=True`); forecasts start from each
+183 countries have real predictions (`is_trained=True`); forecasts start from each
 country's last observed year (mostly 2023), and the map shows the same Compound Risk Score.
 
 **Static data:** `dashboard/public/data/` contains pre-generated JSON (committed).
@@ -49,7 +49,7 @@ PowerShell before running any `src.*` script.
 | Module | Key output columns |
 |--------|--------------------|
 | `aquastat` | `renewable_freshwater_percap`, `total_withdrawal_km3`, `agri_withdrawal_pct` |
-| `worldbank` | `gdp_pc_ppp` (misnamed: constant 2015 USD, not PPP), `hdi`, `gini`, `agri_value_added_pct_gdp`, `safe_water_access_pct` |
+| `worldbank` | `gdp_pc_ppp` (adjusted for local prices, constant 2021 $, from 1990), `hdi`, `gini`, `agri_value_added_pct_gdp`, `basic_water_access_pct` |
 | `grace` | `grace_lwe_anomaly_cm` |
 | `fsi` | `fsi_score`, `fsi_p1_legitimacy`, 10 sub-indicators |
 | `ucdp` | `ucdp_conflict_binary`, `ucdp_conflict_count` |
@@ -311,7 +311,7 @@ gfip/
 ## Data Conventions
 
 - Country identifiers: ISO 3166-1 alpha-3 (`iso3`) throughout. No exceptions.
-- Monetary values: constant 2015 USD.
+- Monetary values: constant 2021 international $ (adjusted for local prices, PPP).
 - Primary panel key: `[iso3, year]`.
 - Column names: `snake_case`. Be explicit — `renewable_freshwater_percap` not `rfwpc`.
 - Raw data files stored immutably in `data/raw/` with SHA-256 hash verification on ingest.

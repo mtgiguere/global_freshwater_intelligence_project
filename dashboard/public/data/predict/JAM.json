@@ -2,11 +2,11 @@
   "iso3": "JAM",
   "country_name": "Jamaica",
   "year": 2023,
-  "scarcity_score": 0.3954,
-  "instability_probability": 0.0261,
-  "migration_score": 0.4575,
-  "compound_risk_score": 28.8,
-  "expected_refugees": 1493.0,
+  "scarcity_score": 0.393,
+  "instability_probability": 0.0402,
+  "migration_score": 0.4584,
+  "compound_risk_score": 29.2,
+  "expected_refugees": 1497.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,55 +14,34 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.48432837194292,
+        "contribution": 0.5734124417573913,
         "value": 3812.0644814070724,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.31478359533357436,
-        "value": 5965.461274648735,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.2907282633509021,
+        "contribution": -0.41508776507223955,
         "value": 2839100.000000001,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.16120578647532965,
-        "value": null,
-        "typical": 80.6420172046077
+        "contribution": 0.1854648343822919,
+        "value": 11096.637708532095,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
-        "effect": "raises",
-        "contribution": 0.045679784640669824,
+        "effect": "lowers",
+        "contribution": -0.298581267260015,
         "value": 1858.0000000000002,
         "typical": 752.0
-      },
-      {
-        "variable": "fsi_score",
-        "effect": "raises",
-        "contribution": 0.04508706033229828,
-        "value": 62.1,
-        "typical": 68.19999999999999
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.022603462643455714,
-        "value": null,
-        "typical": 80.6420172046077
       }
     ]
   }

@@ -2,11 +2,11 @@
   "iso3": "CAF",
   "country_name": "Central African Republic",
   "year": 2023,
-  "scarcity_score": 0.2556,
-  "instability_probability": 0.4473,
-  "migration_score": 0.9237,
-  "compound_risk_score": 55.7,
-  "expected_refugees": 995455.0,
+  "scarcity_score": 0.2537,
+  "instability_probability": 0.146,
+  "migration_score": 0.9216,
+  "compound_risk_score": 45.0,
+  "expected_refugees": 967713.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,32 +14,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.4628170041641897,
+        "contribution": 2.542787600302836,
         "value": 27657.693477825516,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 1.424121441074749,
-        "value": 6.12644478356119,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.3068490938498871,
-        "value": 398.9153979564201,
-        "typical": 6792.13183495565
+        "contribution": 1.2669521385963889,
+        "value": 1136.8017110704504,
+        "typical": 18882.561069959702
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.3976938164216699,
+        "value": 36.2950440146654,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 6.413787667788565,
+        "contribution": 6.159420714452863,
         "value": 748343.9999999998,
         "typical": 752.0
       }

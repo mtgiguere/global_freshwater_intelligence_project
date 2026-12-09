@@ -209,9 +209,13 @@ def temporal_train_test_split(
     return train, test
 
 
-# The inputs every model depends on. A country-year counts as "observed" only when all
-# three were actually reported.
-CORE_INPUTS = ["renewable_freshwater_percap", "gdp_pc_ppp", "population"]
+# The inputs a forecast cannot do without: water per person needs both. A country-year
+# counts as "observed" only when both were actually reported, and a country with no
+# such year is not scored. Income is not on this list: the models treat an unreported
+# input as unknown (see the build_*_features docstrings), and the World Bank publishes
+# no price-adjusted income for some of the highest-risk countries (Yemen, South Sudan,
+# Eritrea, Venezuela, Cuba). Requiring it would drop them from the map entirely.
+CORE_INPUTS = ["renewable_freshwater_percap", "population"]
 
 
 def trim_to_forecast_year(country_rows: pd.DataFrame) -> pd.DataFrame:

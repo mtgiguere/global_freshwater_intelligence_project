@@ -2,11 +2,11 @@
   "iso3": "UKR",
   "country_name": "Ukraine",
   "year": 2023,
-  "scarcity_score": 0.4733,
-  "instability_probability": 0.1427,
-  "migration_score": 0.9773,
-  "compound_risk_score": 53.4,
-  "expected_refugees": 2101178.0,
+  "scarcity_score": 0.4706,
+  "instability_probability": 0.1224,
+  "migration_score": 0.975,
+  "compound_risk_score": 52.5,
+  "expected_refugees": 2042909.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5785047601054066,
+        "contribution": -0.5014104320361367,
         "value": 1342.3058807663106,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.7512008934086771,
-        "value": 1874.66296386719,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.7009048367667128,
-        "value": 41048800.00000005,
-        "typical": 6916100.0
+        "contribution": 0.751429208876798,
+        "value": -18.98080256519722,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.6641205773688852,
+        "contribution": -0.6670713095396058,
         "value": 1.0,
         "typical": null
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.46273515381559266,
+        "value": 41048800.00000005,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 7.342092700190842,
+        "contribution": 7.043277147300541,
         "value": 5684177.0,
         "typical": 752.0
       }

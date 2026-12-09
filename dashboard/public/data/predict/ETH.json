@@ -2,11 +2,11 @@
   "iso3": "ETH",
   "country_name": "Ethiopia",
   "year": 2023,
-  "scarcity_score": 0.5048,
-  "instability_probability": 0.1356,
-  "migration_score": 0.7782,
-  "compound_risk_score": 47.1,
-  "expected_refugees": 130816.0,
+  "scarcity_score": 0.5043,
+  "instability_probability": 0.0892,
+  "migration_score": 0.7783,
+  "compound_risk_score": 45.5,
+  "expected_refugees": 130688.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9340379597901028,
+        "contribution": -0.8405177715106402,
         "value": 973.0086832969747,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.8227213007814135,
-        "value": 811.1777293262007,
-        "typical": 6792.13183495565
+        "contribution": 1.0860419270087731,
+        "value": 52.6449341831795,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.508951892691839,
+        "value": 11.478877378725262,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5670689075742849,
+        "contribution": 0.5085939730377868,
         "value": 125384299.99999979,
         "typical": 6916100.0
-      },
-      {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.4765631067060167,
-        "value": 1.0,
-        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.477455550711602,
+        "contribution": 4.14942034965381,
         "value": 149603.00000000006,
         "typical": 752.0
       }

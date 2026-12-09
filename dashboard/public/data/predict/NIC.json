@@ -2,11 +2,11 @@
   "iso3": "NIC",
   "country_name": "Nicaragua",
   "year": 2023,
-  "scarcity_score": 0.2697,
-  "instability_probability": 0.0887,
-  "migration_score": 0.6238,
-  "compound_risk_score": 33.0,
-  "expected_refugees": 15189.0,
+  "scarcity_score": 0.2661,
+  "instability_probability": 0.0848,
+  "migration_score": 0.6236,
+  "compound_risk_score": 32.8,
+  "expected_refugees": 15048.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.23103559198471,
+        "contribution": 2.3144429680844403,
         "value": 23208.7401907749,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.39666444548158325,
+        "value": -2.2961723967038647,
+        "typical": -1.9419215410198487
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.4629924551548902,
+        "contribution": -0.3713792591035599,
         "value": 23208.7401907749,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.4446162070450373,
-        "value": 2175.738991444051,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.3984612519518123,
-        "value": -2.2961723967038647,
-        "typical": -1.9419215410198487
+        "contribution": 0.3158988385472912,
+        "value": 7277.820416525839,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.280687102638185,
+        "contribution": 1.9438495010323822,
         "value": 16086.999999999993,
         "typical": 752.0
       }

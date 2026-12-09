@@ -1,12 +1,12 @@
 {
   "iso3": "YEM",
   "country_name": "Yemen",
-  "year": 2019,
-  "scarcity_score": 0.7191,
-  "instability_probability": 0.4434,
-  "migration_score": 0.6792,
-  "compound_risk_score": 60.9,
-  "expected_refugees": 32907.0,
+  "year": 2023,
+  "scarcity_score": 0.7306,
+  "instability_probability": 0.1677,
+  "migration_score": 0.6808,
+  "compound_risk_score": 51.6,
+  "expected_refugees": 33502.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,40 +14,40 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.896281606824559,
-        "value": 61.61035021024683,
+        "contribution": -3.952128014156333,
+        "value": 54.94092071983281,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 1.2552666108083212,
-        "value": 61.61035021024683,
-        "typical": 2488.72708535984
+        "contribution": 0.8464692581666168,
+        "value": 71.6243517846075,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.671524462911766,
+        "value": 1.0,
+        "typical": null
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.0432790511898928,
-        "value": 1079.3293836625503,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.6973874966287985,
-        "value": 34085200.00000002,
-        "typical": 6916100.0
+        "contribution": 0.5412521400628612,
+        "value": null,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.9079753035865723,
-        "value": 31145.0,
+        "contribution": 2.7909380448795855,
+        "value": 40146.99999999999,
         "typical": 752.0
       }
     ]

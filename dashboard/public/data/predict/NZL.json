@@ -2,11 +2,11 @@
   "iso3": "NZL",
   "country_name": "New Zealand",
   "year": 2023,
-  "scarcity_score": 0.1931,
-  "instability_probability": 0.0079,
-  "migration_score": 0.2229,
-  "compound_risk_score": 13.9,
-  "expected_refugees": 56.0,
+  "scarcity_score": 0.1929,
+  "instability_probability": 0.0191,
+  "migration_score": 0.2219,
+  "compound_risk_score": 14.2,
+  "expected_refugees": 54.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.2247488590938156,
+        "contribution": 3.2865293641418063,
         "value": 64348.54477832215,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.6509290178283118,
-        "value": 42965.27497547352,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.531788288042153,
-        "value": 100.0,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.30103735946904636,
+        "contribution": -0.4560924940614495,
         "value": 5081699.999999996,
         "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.4145711753179785,
+        "value": 49842.9845334162,
+        "typical": 18882.561069959702
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.20171278959605843,
+        "value": 100.0,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.9956215729750695,
+        "contribution": -3.401145447641611,
         "value": 47.99999999999999,
         "typical": 752.0
       }

@@ -35,7 +35,7 @@ def _make_stable_panel() -> pd.DataFrame:
             "log_freshwater_percap": [7.5] * 10,
             "log_gdp_pc_ppp": [8.0] * 10,
             "log_population": [17.0] * 10,
-            "safe_water_access_pct": [80.0] * 10,
+            "basic_water_access_pct": [80.0] * 10,
             "grace_lwe_anomaly_cm": [0.0] * 10,
         }
     )
@@ -53,7 +53,7 @@ def _make_unstable_panel() -> pd.DataFrame:
             "log_freshwater_percap": [7.5] * 10,
             "log_gdp_pc_ppp": [8.0] * 10,
             "log_population": [17.0] * 10,
-            "safe_water_access_pct": [80.0] * 10,
+            "basic_water_access_pct": [80.0] * 10,
             "grace_lwe_anomaly_cm": [0.0] * 10,
         }
     )
@@ -154,9 +154,9 @@ def test_build_instability_features_leave_unreported_inputs_missing_not_zero():
     meant "an early year", not "a dry country". A gap stays a gap: XGBoost learns where
     to send missing values from the data itself."""
     panel = _make_stable_panel()
-    panel["safe_water_access_pct"] = np.nan
+    panel["basic_water_access_pct"] = np.nan
     X = build_instability_features(panel)
-    assert X["safe_water_access_pct_lag1"].isna().all()
+    assert X["basic_water_access_pct_lag1"].isna().all()
 
 
 def test_build_instability_features_count_a_blank_conflict_year_as_no_conflict():

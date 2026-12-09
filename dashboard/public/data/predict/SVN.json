@@ -2,10 +2,10 @@
   "iso3": "SVN",
   "country_name": "Slovenia",
   "year": 2023,
-  "scarcity_score": 0.3276,
-  "instability_probability": 0.0117,
-  "migration_score": 0.0584,
-  "compound_risk_score": 12.3,
+  "scarcity_score": 0.3264,
+  "instability_probability": 0.0116,
+  "migration_score": 0.0575,
+  "compound_risk_score": 12.2,
   "expected_refugees": 5.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.3707028346712287,
+        "contribution": 1.4487414218047343,
         "value": 8839.644027961125,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -1.1647506903631437,
-        "value": 25275.715967756998,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.7444012915311032,
-        "value": 99.1805295844644,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.7170592475272133,
+        "contribution": -0.724485711720481,
         "value": 2112099.9999999986,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.6068738658586517,
+        "value": -16.150488696665313,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.5629489355208352,
+        "value": 99.5795783400627,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.259230135076214,
+        "contribution": -5.673510591213126,
         "value": 6.999999999999998,
         "typical": 752.0
       }

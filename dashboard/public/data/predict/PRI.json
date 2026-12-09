@@ -2,51 +2,65 @@
   "iso3": "PRI",
   "country_name": "Puerto Rico",
   "year": 2023,
-  "scarcity_score": 0.435,
-  "instability_probability": 0.0132,
-  "migration_score": 0.3945,
-  "compound_risk_score": 27.3,
-  "expected_refugees": 620.0,
+  "scarcity_score": 0.4345,
+  "instability_probability": 0.0096,
+  "migration_score": 0.391,
+  "compound_risk_score": 27.1,
+  "expected_refugees": 583.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.07571180930657648,
-        "value": 2204.8751341945995,
-        "typical": 2488.72708535984
-      }
-    ],
-    "instability": [
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.015398127202206523,
+        "value": 100.0,
+        "typical": 97.29436480181135
+      },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -1.4419129057026294,
-        "value": 29643.74089078292,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.8403811307351862,
-        "value": 99.3044735579141,
-        "typical": 80.6420172046077
+        "contribution": 0.009179905245255214,
+        "value": 42310.81397257193,
+        "typical": 18882.561069959702
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.4110404880484566,
+        "contribution": 0.007602489146956941,
         "value": 3220100.000000001,
         "typical": 6916100.0
+      }
+    ],
+    "instability": [
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.612298784807208,
+        "value": 3220100.000000001,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.5374608318612445,
+        "value": 42310.81397257193,
+        "typical": 18882.561069959702
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.2675036587996874,
+        "value": 2.107518961829054,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.7029218169674277,
+        "contribution": -1.1141599557176232,
         "value": null,
         "typical": 752.0
       }

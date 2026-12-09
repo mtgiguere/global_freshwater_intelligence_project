@@ -2,11 +2,11 @@
   "iso3": "VEN",
   "country_name": "Venezuela, Bolivarian Republic of",
   "year": 2023,
-  "scarcity_score": 0.2535,
-  "instability_probability": 0.1049,
-  "migration_score": 0.805,
-  "compound_risk_score": 39.5,
-  "expected_refugees": 190024.0,
+  "scarcity_score": 0.2504,
+  "instability_probability": 0.1529,
+  "migration_score": 0.804,
+  "compound_risk_score": 41.0,
+  "expected_refugees": 187339.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.4714959202778575,
+        "contribution": 2.5590294434585665,
         "value": 28532.928612349384,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.7382516620311071,
+        "value": null,
+        "typical": 18882.561069959702
+      },
+      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7911548183247215,
+        "contribution": 0.7324286980222677,
         "value": 28212999.999999955,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.672129737152136,
-        "value": 1379.9777882298597,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5311846046973369,
+        "contribution": -0.5174478408368305,
         "value": 11.461180296690646,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.860536478031427,
+        "contribution": 4.517073119375855,
         "value": 230392.9999999999,
         "typical": 752.0
       }

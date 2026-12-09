@@ -1,60 +1,67 @@
 {
   "iso3": "SSD",
   "country_name": "South Sudan",
-  "year": 2016,
-  "scarcity_score": 0.437,
-  "instability_probability": 0.1144,
-  "migration_score": 0.929,
-  "compound_risk_score": 49.6,
-  "expected_refugees": 1071939.0,
+  "year": 2023,
+  "scarcity_score": 0.4342,
+  "instability_probability": 0.2296,
+  "migration_score": 0.9895,
+  "compound_risk_score": 55.7,
+  "expected_refugees": 2499983.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": -0.045653899314675075,
-        "value": 1080.1471862476503,
-        "typical": 6792.13183495565
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 0.09980035261953163,
+        "value": 2359.0946774559607,
+        "typical": 2488.72708535984
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": -0.01635484682468814,
+        "contribution": -0.04073147841707396,
+        "value": 39.5092288005932,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.039737171749547995,
         "value": null,
-        "typical": 80.6420172046077
+        "typical": 18882.561069959702
       }
     ],
     "instability": [
       {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.8416308749688324,
+        "value": 39.5092288005932,
+        "typical": 97.29436480181135
+      },
+      {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.1074759362108306,
-        "value": 1080.1471862476503,
-        "typical": 6792.13183495565
+        "contribution": 0.5106163489897153,
+        "value": null,
+        "typical": 18882.561069959702
       },
       {
         "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.39191615268995517,
-        "value": 1.0,
-        "typical": null
-      },
-      {
-        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.31088064560142814,
-        "value": 2340.7478923590893,
-        "typical": 2488.72708535984
+        "contribution": 0.3973295768792741,
+        "value": 0.0,
+        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 6.6269906220957635,
-        "value": 778721.9999999999,
+        "contribution": 7.098127274438739,
+        "value": 2295081.9999999995,
         "typical": 752.0
       }
     ]

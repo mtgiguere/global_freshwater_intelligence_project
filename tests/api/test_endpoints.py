@@ -218,7 +218,7 @@ def test_predict_country_is_trained_true_when_models_loaded():
             "renewable_freshwater_percap": [1500.0] * 5,
             "gdp_pc_ppp": [500.0] * 5,
             "population": [38_000_000.0] * 5,
-            "safe_water_access_pct": [55.0] * 5,
+            "basic_water_access_pct": [55.0] * 5,
             "ucdp_conflict_binary": [1] * 5,
             "grace_lwe_anomaly_cm": [-2.0] * 5,
             "fsi_score": [108.0] * 5,
@@ -284,7 +284,7 @@ def _panel_with_empty_recent_years() -> pd.DataFrame:
             "renewable_freshwater_percap": [3200.0] * 5,
             "gdp_pc_ppp": [20_000.0] * 5,
             "population": [126_000_000.0] * 5,
-            "safe_water_access_pct": [43.0] * 5,
+            "basic_water_access_pct": [43.0] * 5,
             "ucdp_conflict_binary": [np.nan] * 5,
             "grace_lwe_anomaly_cm": [-9.0] * 5,
             "fsi_score": [70.0] * 5,
@@ -323,8 +323,8 @@ def test_predict_country_year_is_the_year_the_forecast_is_made_from():
 
 
 def test_predict_country_with_no_observed_core_data_still_responds():
-    """Some territories are in the panel but have never had freshwater, income and
-    population all reported in the same year. Clicking one must not crash the API."""
+    """Some territories are in the panel but have never had freshwater and population
+    reported in the same year. Clicking one must not crash the API."""
     panel = pd.DataFrame(
         {
             "iso3": ["MEX"] * 3,
@@ -332,7 +332,7 @@ def test_predict_country_with_no_observed_core_data_still_responds():
             "renewable_freshwater_percap": [np.nan] * 3,
             "gdp_pc_ppp": [20_000.0] * 3,
             "population": [126_000_000.0] * 3,
-            "safe_water_access_pct": [43.0] * 3,
+            "basic_water_access_pct": [43.0] * 3,
             "ucdp_conflict_binary": [np.nan] * 3,
             "grace_lwe_anomaly_cm": [-9.0] * 3,
             "fsi_score": [70.0] * 3,
@@ -364,7 +364,7 @@ def test_global_risk_map_shows_the_same_score_as_the_country_forecast():
 
 
 def test_global_risk_map_leaves_out_countries_with_no_observed_core_data():
-    """A country that has never had freshwater, income and population reported must
+    """A country that has never had freshwater and population reported must
     show as grey ("no data") on the map, not as a score made up from blank rows."""
     blank = pd.DataFrame({"iso3": ["ATA"] * 3, "year": [2024, 2025, 2026]})
     panel = pd.concat([_panel_with_empty_recent_years(), blank], ignore_index=True)
@@ -374,6 +374,22 @@ def test_global_risk_map_leaves_out_countries_with_no_observed_core_data():
     ):
         on_map = client.get("/api/v1/global/risk").json()
     assert [c["iso3"] for c in on_map] == ["MEX"]
+
+
+def test_global_risk_map_scores_a_country_whose_income_is_not_published():
+    """The World Bank publishes no price-adjusted income for Yemen, South Sudan,
+    Eritrea, Venezuela or Cuba. The models treat an unreported input as unknown and
+    still forecast from the rest, so these countries must stay on the map rather than
+    turn grey: leaving out some of the highest-risk countries would mislead more than
+    a forecast made without one input."""
+    yemen = _panel_with_empty_recent_years().assign(iso3="YEM", gdp_pc_ppp=np.nan)
+    panel = pd.concat([_panel_with_empty_recent_years(), yemen], ignore_index=True)
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        on_map = client.get("/api/v1/global/risk").json()
+    assert sorted(c["iso3"] for c in on_map) == ["MEX", "YEM"]
 
 
 def test_global_risk_map_leaves_out_regional_aggregates():
@@ -440,11 +456,11 @@ def test_predict_country_driver_shows_no_value_for_an_unreported_input():
     """Sudan has no safe-water data, so the model received a gap. Its driver must
     show no value ("no data"), not "0% safe water access"."""
     panel = _panel_with_empty_recent_years()
-    panel["safe_water_access_pct"] = np.nan
+    panel["basic_water_access_pct"] = np.nan
 
     def fake_explain(model, row, background=None):
         contributions = pd.Series(0.0, index=row.columns)
-        contributions["safe_water_access_pct_lag1"] = 0.9
+        contributions["basic_water_access_pct_lag1"] = 0.9
         return contributions
 
     with (
@@ -455,13 +471,13 @@ def test_predict_country_driver_shows_no_value_for_an_unreported_input():
         data = client.get("/api/v1/predict/MEX").json()
 
     top = data["drivers"]["instability"][0]
-    assert top["variable"] == "safe_water_access_pct"
+    assert top["variable"] == "basic_water_access_pct"
     assert top["value"] is None
 
 
 def test_hypothesis_is_confirmed_only_when_statistically_significant():
     """'Confirmed' means p < 0.05. A right-direction result that misses the threshold
-    (H3 at p=0.08, H6 at p=0.11) is suggestive, not confirmed."""
+    (H3 at p=0.08, H5 at p=0.14) is suggestive, not confirmed."""
     results = client.get("/api/v1/hypotheses").json()
     assert {h["id"]: h["confirmed"] for h in results} == {
         h["id"]: h["p_value"] < 0.05 for h in results

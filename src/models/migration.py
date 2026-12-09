@@ -109,8 +109,9 @@ from src.models.features import add_lag_features, add_rolling_features
 #         formal UCDP-coded conflict may still generate significant refugee
 #         flows from persecution, detention, and structural oppression.
 #
-#   safe_water_access_pct_lag1
-#       — Percentage of population with safe water access.
+#   basic_water_access_pct_lag1
+#       — Percentage of population with basic drinking water (a protected
+#         source within a 30-minute round trip).
 #         A proxy for service delivery capacity. When this falls below ~60%,
 #         it signals a governance breakdown that typically precedes displacement
 #         even before open conflict begins.
@@ -131,7 +132,7 @@ _FEATURE_COLS = [
     "ucdp_conflict_binary_lag1",
     "ucdp_conflict_binary_lag2",
     "fsi_score_lag1",
-    "safe_water_access_pct_lag1",
+    "basic_water_access_pct_lag1",
     "log_refugee_outflow_lag1",  # own past outflow is a strong predictor
 ]
 
@@ -188,8 +189,8 @@ def build_migration_features(panel: pd.DataFrame) -> pd.DataFrame:
     to the raw series and then logging would give different (incorrect) results.
 
     Missing values stay missing: an unreported input is unknown, not zero. Filling
-    safe-water gaps with 0 told the model "nobody has safe water" for most of history
-    (the indicator starts in 2000 and covers about a quarter of country-years). The
+    drinking-water gaps with 0 told the model "nobody has drinking water" for most of
+    history (the indicator starts in 2000). The
     Random Forest handles gaps natively. The exception is armed conflict: UCDP lists
     only conflict years, so a blank conflict year means peace and is set to 0.
 
@@ -216,7 +217,7 @@ def build_migration_features(panel: pd.DataFrame) -> pd.DataFrame:
             "log_population",
             "ucdp_conflict_binary",
             "fsi_score",
-            "safe_water_access_pct",
+            "basic_water_access_pct",
             "log_refugee_outflow",
         ],
         lags=[1, 2],

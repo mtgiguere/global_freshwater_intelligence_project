@@ -2,11 +2,11 @@
   "iso3": "KGZ",
   "country_name": "Kyrgyzstan",
   "year": 2023,
-  "scarcity_score": 0.3525,
-  "instability_probability": 0.0891,
-  "migration_score": 0.5107,
-  "compound_risk_score": 31.6,
-  "expected_refugees": 3140.0,
+  "scarcity_score": 0.352,
+  "instability_probability": 0.1728,
+  "migration_score": 0.5136,
+  "compound_risk_score": 34.6,
+  "expected_refugees": 3236.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.0811950023296413,
+        "contribution": 1.1442013278961167,
         "value": 7014.832507075052,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.802594320984499,
-        "value": 1212.1781272176797,
-        "typical": 6792.13183495565
+        "contribution": 0.8526475141837727,
+        "value": 93.777081084542,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.5043103307107231,
+        "value": 7014.832507075052,
+        "typical": 2488.72708535984
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.44387462490500185,
+        "contribution": 0.4416023612182471,
         "value": 6975200.0,
         "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.293183952863692,
-        "value": 76.8977856738224,
-        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.7248880965448916,
+        "contribution": 0.47260870058089494,
         "value": 3296.9999999999977,
         "typical": 752.0
       }

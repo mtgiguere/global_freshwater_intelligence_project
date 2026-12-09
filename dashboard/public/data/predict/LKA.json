@@ -2,11 +2,11 @@
   "iso3": "LKA",
   "country_name": "Sri Lanka",
   "year": 2023,
-  "scarcity_score": 0.4302,
-  "instability_probability": 0.1243,
-  "migration_score": 0.7754,
-  "compound_risk_score": 44.4,
-  "expected_refugees": 125784.0,
+  "scarcity_score": 0.4284,
+  "instability_probability": 0.0857,
+  "migration_score": 0.775,
+  "compound_risk_score": 43.0,
+  "expected_refugees": 124802.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.019145809907586225,
+        "contribution": 0.09844729748961982,
         "value": 2380.41567106983,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.015789182267844808,
-        "value": 4033.14561476298,
-        "typical": 6792.13183495565
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8000526866363361,
+        "contribution": 0.7270256841747323,
         "value": 22180999.999999993,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.3174289872162626,
-        "value": 4033.14561476298,
-        "typical": 6792.13183495565
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.295151255496603,
+        "value": 1.6228392106256273,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.478212959244847,
+        "contribution": 4.141990821156651,
         "value": 148144.0000000001,
         "typical": 752.0
       }

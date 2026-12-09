@@ -29,7 +29,7 @@ export interface ChartRow {
    */
   renewable_freshwater_percap: number | null
   /**
-   * World Bank: GDP per capita in constant 2015 USD (PPP-adjusted).
+   * World Bank: GDP per capita adjusted for local prices (PPP), constant 2021 $.
    * Null indicates no World Bank record for this country-year.
    */
   gdp_pc_ppp: number | null

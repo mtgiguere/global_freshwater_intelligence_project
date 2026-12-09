@@ -2,11 +2,11 @@
   "iso3": "PNG",
   "country_name": "Papua New Guinea",
   "year": 2023,
-  "scarcity_score": 0.1814,
-  "instability_probability": 0.1382,
-  "migration_score": 0.4052,
-  "compound_risk_score": 24.5,
-  "expected_refugees": 720.0,
+  "scarcity_score": 0.1823,
+  "instability_probability": 0.2632,
+  "migration_score": 0.4066,
+  "compound_risk_score": 28.9,
+  "expected_refugees": 724.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.4297249150209064,
+        "contribution": 3.5062434148360078,
         "value": 78505.02133209792,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.5195647686353186,
-        "value": 2467.23488790877,
-        "typical": 6792.13183495565
+        "contribution": 1.0037300128181232,
+        "value": 51.3531330085785,
+        "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.3654773226735415,
+        "contribution": 0.5887738967261975,
         "value": 10203200.000000013,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.1311575983755756,
-        "value": null,
-        "typical": 80.6420172046077
+        "contribution": 0.35196495437703557,
+        "value": 78505.02133209792,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.6819049815740437,
+        "contribution": -1.0304994359705597,
         "value": 610.0000000000002,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "LCA",
   "country_name": "Saint Lucia",
   "year": 2023,
-  "scarcity_score": 0.463,
-  "instability_probability": 0.0015,
-  "migration_score": 0.2754,
-  "compound_risk_score": 23.6,
-  "expected_refugees": 117.0,
+  "scarcity_score": 0.4592,
+  "instability_probability": 0.0016,
+  "migration_score": 0.2753,
+  "compound_risk_score": 23.5,
+  "expected_refugees": 115.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.38837044404979676,
+        "contribution": -0.3173227816780127,
         "value": 1678.0306632136508,
         "typical": 2488.72708535984
       }
@@ -23,16 +23,23 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.6300004117219213,
+        "contribution": -2.5821826033556134,
         "value": 178799.99999999988,
         "typical": 6916100.0
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.6555148542608368,
+        "value": 97.8739462216036,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.3154238190781324,
+        "contribution": -2.6768886532541365,
         "value": 94.0,
         "typical": 752.0
       }

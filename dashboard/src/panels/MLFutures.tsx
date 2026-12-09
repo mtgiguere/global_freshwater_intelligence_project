@@ -73,7 +73,9 @@ const VARIABLES: Record<string, { label: string; format: (v: number) => string }
     format: v => `${Math.round(v).toLocaleString("en-US")} m³ a year`,
   },
   gdp_pc_ppp: {
-    label: "Income per person",
+    // World Bank GDP per person adjusted for what money buys locally (purchasing
+    // power parity), in constant 2021 prices, so countries compare like for like.
+    label: "Income per person, adjusted for local prices",
     format: v => `$${Math.round(v).toLocaleString("en-US")}`,
   },
   population: {
@@ -83,8 +85,9 @@ const VARIABLES: Record<string, { label: string; format: (v: number) => string }
     label: "Country size (population)",
     format: v => (v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : Math.round(v).toLocaleString("en-US")),
   },
-  safe_water_access_pct: {
-    label: "Share of people with safe drinking water",
+  basic_water_access_pct: {
+    // WHO/UNICEF "basic" drinking water service. Not "safe": the water is not tested.
+    label: "Share of people with drinking water from a protected source within a 30-minute round trip",
     format: v => `${Math.round(v)}%`,
   },
   grace_lwe_anomaly_cm: {
@@ -148,15 +151,16 @@ const MODELS: Array<{
       too late — aquifers are depleted silently, rivers are over-allocated for
       decades before they run dry. This model was built to give an early-warning
       signal: given recent trends in freshwater per person, population, income,
-      safe-water access and groundwater (from GRACE satellites), how much renewable
+      access to drinking water and groundwater (from GRACE satellites), how much renewable
       freshwater will this country have per person in five years?`,
     how: `Trained on every country-year in the GFIP Master Panel with observed freshwater
       data (about 180 countries; AQUASTAT freshwater data currently ends in 2022) using
       Gradient Boosting — a technique that builds hundreds of small decision trees, each
       correcting the errors of the last. Inputs: freshwater per person in each of the
       previous three years and its 5-year average (what is the trend?), population and
-      income per person, the share of people with safe drinking water, and GRACE
-      groundwater anomalies (is the underground reserve declining?). The score places
+      income per person, the share of people with drinking water from a protected
+      source nearby, and GRACE groundwater anomalies (is the underground reserve
+      declining?). The score places
       the predicted freshwater per person on a scale from the best-supplied (0) to the
       worst-supplied (100) country-years in the data, on a logarithmic scale. It compares
       countries; it is not a probability.`,
@@ -186,7 +190,7 @@ const MODELS: Array<{
       The model is trained to predict an onset: a jump of more than 5 points in the
       Fragile States Index, OR the start of a new armed conflict (UCDP definition), within
       3 years. Inputs: freshwater per person (previous two years and 3-year average),
-      income per person, population, safe-water access, whether the country was in armed
+      income per person, population, access to drinking water, whether the country was in armed
       conflict in each of the previous two years, and GRACE groundwater anomalies. The
       output is a calibrated probability: across all countries it averages out to how
       often onset really happened. Note that it measures a NEW crisis, so a country already
@@ -194,10 +198,10 @@ const MODELS: Array<{
       work? We replayed history: standing in 2010, 2013, 2016 and 2019 with only the data
       available then, the model forecast every country and was checked against what
       happened next. Given one country that went on to see an onset and one that did not,
-      it ranked the first higher about 70% of the time on average (AUC 0.64–0.75) —
-      modestly better than simply ranking countries by their Fragile States Index (0.68).
-      It caught some crises (Syria from 2013) and missed others, including the Arab Spring
-      and Myanmar's 2021 coup. Treat it as one signal among several, not a prediction.`,
+      it ranked the first higher about 73% of the time on average (AUC 0.67–0.78) —
+      better than simply ranking countries by their Fragile States Index (0.68).
+      It caught some crises (Syria and Ukraine from 2013) and missed others, including the
+      Arab Spring and Myanmar's 2021 coup. Treat it as one signal among several, not a prediction.`,
     interpret: (s) => {
       // This is a real probability, so it is read against how often the event
       // actually happens (TYPICAL_ONSET_RATE), not against fixed cut-offs.
@@ -229,7 +233,7 @@ const MODELS: Array<{
       abroad as refugees (UNHCR's running total, not people leaving in one year).
       Inputs: last year's count (the strongest signal — displacement tends to persist),
       freshwater per person and its 3-year average, income per person, population,
-      safe-water access, armed conflict in the previous two years (UCDP), and last year's
+      access to drinking water, armed conflict in the previous two years (UCDP), and last year's
       Fragile States Index score. The bar places the prediction on a log scale from the
       fewest (0) to the most (100) refugees in the data. It compares countries; it is not
       a probability.`,

@@ -2,11 +2,11 @@
   "iso3": "SLE",
   "country_name": "Sierra Leone",
   "year": 2023,
-  "scarcity_score": 0.2817,
-  "instability_probability": 0.1645,
-  "migration_score": 0.5733,
-  "compound_risk_score": 34.3,
-  "expected_refugees": 7516.0,
+  "scarcity_score": 0.2802,
+  "instability_probability": 0.1322,
+  "migration_score": 0.572,
+  "compound_risk_score": 33.1,
+  "expected_refugees": 7325.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.093957321106809,
+        "contribution": 2.1694052771028876,
         "value": 19331.1261214621,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 1.150110473515233,
-        "value": 1077.0888453850696,
-        "typical": 6792.13183495565
+        "contribution": 0.6021573967667063,
+        "value": 65.7476533121916,
+        "typical": 97.29436480181135
       },
       {
-        "variable": "population",
+        "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.3807377279171487,
-        "value": 8276799.999999993,
-        "typical": 6916100.0
+        "contribution": 0.40272749270516217,
+        "value": 2934.733263403899,
+        "typical": 18882.561069959702
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.3160040000884328,
+        "contribution": -0.3980460004444467,
         "value": 19331.1261214621,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.6744517008960247,
+        "contribution": 1.3236187451519072,
         "value": 6939.000000000003,
         "typical": 752.0
       }

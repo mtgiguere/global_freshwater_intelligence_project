@@ -2,11 +2,11 @@
   "iso3": "UZB",
   "country_name": "Uzbekistan",
   "year": 2023,
-  "scarcity_score": 0.5531,
-  "instability_probability": 0.3191,
-  "migration_score": 0.544,
-  "compound_risk_score": 46.8,
-  "expected_refugees": 4992.0,
+  "scarcity_score": 0.5496,
+  "instability_probability": 0.5462,
+  "migration_score": 0.5475,
+  "compound_risk_score": 54.8,
+  "expected_refugees": 5198.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.6823098419113922,
+        "contribution": -1.5781891198414086,
         "value": 467.6728310849591,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.8830405280829291,
-        "value": 3576.7155271605398,
-        "typical": 6792.13183495565
+        "contribution": 1.1524817602873372,
+        "value": -8.622839472698791,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8489935512057855,
+        "contribution": 0.8721155668707797,
         "value": 34938999.99999997,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.44679803149425423,
+        "contribution": 0.867600077057723,
         "value": 467.6728310849591,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.306240682825446,
+        "contribution": 1.0029823965765536,
         "value": 4347.000000000002,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "GAB",
   "country_name": "Gabon",
   "year": 2023,
-  "scarcity_score": 0.1923,
-  "instability_probability": 0.0289,
-  "migration_score": 0.4096,
+  "scarcity_score": 0.191,
+  "instability_probability": 0.0282,
+  "migration_score": 0.4109,
   "compound_risk_score": 21.1,
-  "expected_refugees": 766.0,
+  "expected_refugees": 770.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.2690675239073332,
+        "contribution": 3.3402956351017927,
         "value": 67468.97147255566,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.37708116880618037,
-        "value": 9.152076886073653,
+        "contribution": -0.4800971551853581,
+        "value": 9.152076886073651,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.18047971064341253,
-        "value": null,
-        "typical": 80.6420172046077
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.3763872718956554,
+        "value": 2430700.0000000014,
+        "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.1793989624257665,
-        "value": 6527.482079004038,
-        "typical": 6792.13183495565
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.23212318579957358,
+        "value": 67468.97147255566,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.6036609054543078,
+        "contribution": -0.946645867312327,
         "value": 772.0000000000003,
         "typical": 752.0
       }

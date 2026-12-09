@@ -2,11 +2,11 @@
   "iso3": "ALB",
   "country_name": "Albania",
   "year": 2023,
-  "scarcity_score": 0.3162,
-  "instability_probability": 0.0259,
-  "migration_score": 0.6468,
-  "compound_risk_score": 33.0,
-  "expected_refugees": 20939.0,
+  "scarcity_score": 0.3157,
+  "instability_probability": 0.0459,
+  "migration_score": 0.6475,
+  "compound_risk_score": 33.7,
+  "expected_refugees": 21012.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.5182853567316306,
+        "contribution": 1.588127325831956,
         "value": 10972.265050766096,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.5537786246984615,
+        "value": 2451600.000000001,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.5170361782552209,
+        "value": 95.0945651327655,
+        "typical": 97.29436480181135
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.314238250706112,
+        "contribution": 0.45801230289478556,
         "value": -12.410809010339042,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.2497244862214575,
-        "value": 70.7360691418644,
-        "typical": 80.6420172046077
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.21950598935480228,
-        "value": 10972.265050766096,
-        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.6081239437311887,
+        "contribution": 2.3128843088261783,
         "value": 20865.000000000015,
         "typical": 752.0
       }

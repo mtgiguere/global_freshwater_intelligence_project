@@ -1,0 +1,62 @@
+{
+  "iso3": "PRK",
+  "country_name": "Korea, Democratic People's Republic of",
+  "year": 2023,
+  "scarcity_score": 0.4265,
+  "instability_probability": 0.2963,
+  "migration_score": 0.3491,
+  "compound_risk_score": 35.4,
+  "expected_refugees": 324.0,
+  "typical_refugees": 752.0,
+  "is_trained": true,
+  "drivers": {
+    "scarcity": [
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": 0.17285809824319587,
+        "value": 2544.73753026386,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.05532180626036279,
+        "value": null,
+        "typical": 18882.561069959702
+      }
+    ],
+    "instability": [
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.865800557138864,
+        "value": 93.8875010138071,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.751636929542583,
+        "value": null,
+        "typical": 18882.561069959702
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.4740919439221034,
+        "value": 26328800.00000001,
+        "typical": 6916100.0
+      }
+    ],
+    "migration": [
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -1.8188323837332427,
+        "value": 266.99999999999994,
+        "typical": 752.0
+      }
+    ]
+  }
+}

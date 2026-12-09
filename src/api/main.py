@@ -126,16 +126,23 @@ _MODELS_DIR = Path(__file__).parents[2] / "data" / "models"
 #
 # Values are hardcoded here because Phase 5 does not yet have a database.
 # A future version will query a database populated by a scheduled R pipeline run.
-# The R analysis scripts that produced these numbers live in analysis/test_h*.R.
+# The R analysis that produces these numbers lives in analysis/tests/testthat/test_h*.R
+# (H1-H6 are also in analysis/R/results_table.R).
+#
+# Last re-run December 2026, after income switched to the series adjusted for local
+# prices (available from 1990, so H1 lost its pre-1990 years), drinking water
+# switched to the "basic" measure nearly every country reports, and H7 adopted the
+# country-robust standard errors every other hypothesis uses. Before-and-after
+# numbers: docs/METHODOLOGY_NOTES.md.
 _HYPOTHESIS_RESULTS = [
     HypothesisResult(
         id="H1",
         label="Less water per person (population growth) → GDP per capita",
         exposure="log_freshwater_percap",
         outcome="log_gdp_pc_ppp",
-        beta=0.4689,
-        p_value=0.0000035,
-        n_obs=9562,
+        beta=0.3143,
+        p_value=0.0118,
+        n_obs=5716,
         confirmed=True,
     ),
     HypothesisResult(
@@ -161,22 +168,22 @@ _HYPOTHESIS_RESULTS = [
     ),
     HypothesisResult(
         id="H4",
-        label="Safe water access → Life expectancy",
-        exposure="safe_water_access_pct",
+        label="Drinking water access → Life expectancy",
+        exposure="basic_water_access_pct",
         outcome="life_expectancy",
-        beta=0.078,
-        p_value=0.00093,
-        n_obs=3567,
+        beta=0.184,
+        p_value=4.7e-10,
+        n_obs=4770,
         confirmed=True,
     ),
     HypothesisResult(
         id="H4b",
-        label="Safe water access → Under-5 mortality",
-        exposure="safe_water_access_pct",
+        label="Drinking water access → Under-5 mortality",
+        exposure="basic_water_access_pct",
         outcome="u5mr",
-        beta=-0.652,
-        p_value=0.00036,
-        n_obs=3369,
+        beta=-1.796,
+        p_value=2.4e-19,
+        n_obs=4538,
         confirmed=True,
     ),
     HypothesisResult(
@@ -184,22 +191,22 @@ _HYPOTHESIS_RESULTS = [
         label="Less water per person (population growth) → Refugee outflow",
         exposure="log_freshwater_percap",
         outcome="log_refugee_outflow",
-        beta=-0.929,
-        p_value=0.159,
-        n_obs=2288,
+        beta=-0.898,
+        p_value=0.135,
+        n_obs=3923,
         confirmed=False,
         note="Directional; data-limited (UNHCR 2000-2023)",
     ),
     HypothesisResult(
         id="H6",
-        label="Safe water access → Inequality (Gini)",
-        exposure="safe_water_access_pct",
+        label="Drinking water access → Inequality (Gini)",
+        exposure="basic_water_access_pct",
         outcome="gini",
-        beta=-0.100,
-        p_value=0.113,
-        n_obs=1520,
+        beta=-0.053,
+        p_value=0.438,
+        n_obs=1797,
         confirmed=False,
-        note="Right direction but not significant (p=0.11)",
+        note="Right direction but not significant (p=0.44)",
     ),
     HypothesisResult(
         id="H7",
@@ -207,8 +214,8 @@ _HYPOTHESIS_RESULTS = [
         exposure="grace_depletion_rate_cm_yr",
         outcome="log_gdp_pc_ppp",
         beta=-0.030,
-        p_value=0.041,
-        n_obs=159,
+        p_value=0.037,
+        n_obs=156,
         confirmed=True,
         note="Conditional growth regression; fragility channel deferred",
     ),
@@ -218,7 +225,7 @@ _HYPOTHESIS_RESULTS = [
 def _load_panel() -> pd.DataFrame | None:
     """Load the Master Panel parquet file if it exists; otherwise return None.
 
-    The Master Panel (data/processed/master_panel.parquet) is the 17,070-row
+    The Master Panel (data/processed/master_panel.parquet) is the 14,931-row
     dataset produced by the Phase 1 pipeline. It is gitignored because it is
     too large for version control and because it contains data from sources
     whose redistribution terms require users to download from origin.

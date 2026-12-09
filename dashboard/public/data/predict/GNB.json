@@ -2,11 +2,11 @@
   "iso3": "GNB",
   "country_name": "Guinea-Bissau",
   "year": 2023,
-  "scarcity_score": 0.3494,
-  "instability_probability": 0.0402,
-  "migration_score": 0.4889,
-  "compound_risk_score": 29.0,
-  "expected_refugees": 2317.0,
+  "scarcity_score": 0.3518,
+  "instability_probability": 0.0505,
+  "migration_score": 0.4903,
+  "compound_risk_score": 29.5,
+  "expected_refugees": 2336.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.167633589648076,
+        "contribution": 1.23610573792801,
         "value": 7599.0404311695565,
         "typical": 2488.72708535984
       }
@@ -23,39 +23,46 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.9497216988063883,
-        "value": 752.9011232631649,
-        "typical": 6792.13183495565
+        "contribution": 0.6527203262093826,
+        "value": 2600.8024744830004,
+        "typical": 18882.561069959702
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "population",
         "effect": "lowers",
-        "contribution": -0.4339886238216423,
-        "value": 7599.0404311695565,
-        "typical": 2488.72708535984
+        "contribution": -0.46792240436363497,
+        "value": 2105500.0,
+        "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.4145195150608197,
-        "value": 16.05533887348118,
-        "typical": -1.9419215410198487
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.4590964340860955,
+        "value": 61.6363537721631,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.390176007123664,
+        "contribution": 0.09277205288410187,
         "value": 2037.0000000000005,
         "typical": 752.0
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.11941673996974714,
-        "value": 23.7944999344998,
-        "typical": 80.6420172046077
+        "contribution": 0.0638495549216168,
+        "value": 61.6363537721631,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "fsi_score",
+        "effect": "raises",
+        "contribution": 0.03386320531368256,
+        "value": 91.3,
+        "typical": 68.19999999999999
       }
     ]
   }
