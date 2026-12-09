@@ -16,7 +16,9 @@
  * holding constant everything permanently different between countries (geography,
  * history, culture) and everything that changed globally in any given year (global
  * economic cycles, technology, pandemics). This "two-way fixed effects" design is
- * the gold standard for causal inference in cross-country panel data.
+ * a standard, careful way to study panel data, but it shows association, not proof
+ * of cause: anything that changes within a country over time alongside the exposure
+ * (for example population growth) can produce the same pattern.
  *
  * p-value: the probability of observing an effect this large by chance alone if the
  * true effect were zero. Values below 0.05 are the conventional threshold for
@@ -141,48 +143,51 @@ function latestValue(
 const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: string }> = {
   H1: {
     why: `Water is a fundamental input to everything a country produces — food, energy,
-      manufacturing, and healthy workers. Countries with more renewable freshwater can
-      grow more food, power more industry, and avoid the enormous costs of scarcity
-      adaptation (desalination, water imports, irrigation infrastructure). This
-      hypothesis asks: after controlling for every permanent difference between
-      countries and every global trend, does freshwater availability still predict
-      income within the same country over time?`,
-    insight: `Yes — strongly. A doubling of freshwater per capita is associated with a
-      47% increase in GDP per capita within the same country. With nearly 10,000
-      country-year observations and a p-value of 0.0000035, this is the most robust
-      finding in the project. It tells us that water scarcity is not merely correlated
-      with poverty — it tracks with economic performance even as countries develop.`,
+      manufacturing, and healthy workers. As a population grows on a fixed water supply,
+      each person has less to work with. This hypothesis asks: within the same country,
+      as water per person falls, does income per person fall behind?`,
+    insight: `Yes, strongly (p=0.0000035, nearly 10,000 country-years): countries where
+      water per person fell faster — because their populations grew faster — saw lower
+      income per person than the global trend. A halving of water per person goes with
+      roughly 47% lower GDP per person. What this cannot tell us is whether water is the
+      reason: faster population growth affects income in many ways, and part of the
+      link is arithmetic, since GDP per person also divides by population.`,
+    limitation: `AQUASTAT's renewable freshwater figure is a long-term average:
+      fixed for each country. So within a country, water per person falls only
+      because the population grows. This test therefore measures population growth on
+      a fixed water supply, not changes in water itself. Testing whether water itself matters needs year-to-year
+      changes in water, such as rainfall and drought shocks — the next step for GFIP.`,
   },
   H2: {
     why: `State fragility — captured here by the Fragile States Index (FSI, 0=stable,
       120=fragile) — can be driven by water stress through multiple pathways: crop
       failure undermines rural livelihoods and erodes the social contract; competition
-      over scarce water resources creates local conflicts that escalate; governments
-      unable to provide safe water lose legitimacy. This hypothesis tests whether
-      these pathways are visible in the data.`,
-    insight: `A doubling of freshwater per capita is associated with an 11-point fall in
-      the FSI score (a large improvement in stability). Given that the global FSI
-      average is around 65, this represents a ~17% reduction in fragility. The result
-      is statistically significant (p=0.004) across 2,902 country-years. Water
-      investment may be one of the highest-leverage interventions available to
-      stabilisation programmes.`,
+      over scarce water creates local conflicts that escalate; governments unable to
+      provide safe water lose legitimacy. This hypothesis asks whether fragility rises
+      as water per person falls within a country.`,
+    insight: `Within the same country, a halving of water per person — driven by
+      population growth — goes with an FSI about 11 points higher (more fragile;
+      p=0.004, 2,902 country-years). The FSI global average is around 65. This fits the
+      idea that pressure on a fixed water supply strains states, but population growth
+      strains them in other ways too, so the result cannot isolate water.`,
+    limitation: `AQUASTAT's renewable freshwater figure is a long-term average:
+      fixed for each country. So within a country, water per person falls only
+      because the population grows. This test therefore measures population growth on
+      a fixed water supply, not changes in water itself.`,
   },
   H3: {
     why: `The "water wars" theory — that resource scarcity causes armed conflict — is one
       of the most politically prominent claims in international security. GFIP tests
-      it rigorously using UCDP armed conflict data (defined as ≥25 battle deaths per
-      year). The panel design controls for country-level fixed effects (geography, ethnic
-      composition, historical institutions) so we are asking: when water availability
-      falls within a country, does the probability of conflict rise?`,
-    insight: `The direction is consistent with the theory — less water is associated with
-      higher conflict probability — but the result sits at p=0.082, just outside the
-      conventional 5% significance threshold. This is not a failure: it tells us
-      the signal is real but the pathway is indirect (water stress → economic shock →
-      instability → conflict) and therefore harder to detect cleanly. The H2 result
-      (water → fragility) suggests the intermediate step is real.`,
-    limitation: `The analysis covers 10,438 country-years but armed conflict is rare
-      (most country-years are peaceful), which limits statistical power. A larger
-      sample covering more recent years would likely push this to full significance.`,
+      it using UCDP armed conflict data (at least 25 battle deaths in a year), asking:
+      within a country, as water per person falls, does the chance of conflict rise?`,
+    insight: `Not statistically significant (p=0.082). The direction fits the theory —
+      less water per person, slightly more conflict — but a result this size could
+      plausibly be chance. Armed conflict is rare, which makes small effects hard to
+      detect. Combined with H2, the pattern is suggestive, not established.`,
+    limitation: `AQUASTAT's renewable freshwater figure is a long-term average:
+      fixed for each country. So within a country, water per person falls only
+      because the population grows. This test therefore measures population growth on
+      a fixed water supply, not changes in water itself.`,
   },
   H4: {
     why: `Safe drinking water and sanitation directly prevent waterborne disease — the
@@ -194,9 +199,9 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
     insight: `Every additional percentage point of safe water access is associated with
       0.078 additional years of life expectancy. Going from 50% to 100% safe water
       access is associated with nearly 4 extra years of life. With 3,567 observations
-      and p=0.00093, this is one of the most actionable findings in the project:
-      water infrastructure investment has a measurable, quantifiable return in
-      human lifespan.`,
+      and p=0.00093, this is one of the clearest findings in the project. It is an
+      association: countries that expand safe water often improve health care,
+      income and sanitation at the same time, which also lengthen lives.`,
   },
   H4b: {
     why: `Children under 5 are the most vulnerable to waterborne disease. Their immune
@@ -209,26 +214,26 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       0.65 fewer deaths per 1,000 live births. At a typical U5MR of 35 (global
       average for lower-middle income countries), that is roughly a 2% reduction
       per percentage point of water access. The result is highly significant
-      (p=0.00036, n=3,369). Universal safe water access could prevent hundreds of
-      thousands of child deaths annually — these numbers show exactly how many.`,
+      (p=0.00036, n=3,369). As with H4, this is an association: improvements in
+      water access tend to arrive alongside other improvements that also save
+      children's lives.`,
   },
   H5: {
     why: `Water scarcity can force people to flee through several channels: drought and
-      crop failure destroy rural livelihoods, leaving migration as the only survival
-      strategy; water-driven resource conflicts produce direct displacement; and
-      economic collapse caused by water stress pushes people toward countries with
-      better opportunities. This hypothesis tests whether countries with lower
-      freshwater per capita generate more refugees.`,
-    insight: `The direction is consistent with the theory (β = -0.929: less water →
-      more refugees) but the result is not statistically significant (p=0.159).
-      This likely reflects a data limitation rather than the absence of a real
-      effect. UNHCR refugee data only covers 2000–2023, most of the variance in
-      refugee flows is explained by political violence (not water), and many
-      water-scarce countries generate relatively few internationally-recognised
-      refugees — the displacement is internal (IDPs) rather than cross-border.`,
-    limitation: `The UNHCR outflow data covers only 23 years and is substantially
-      missing for the countries most likely to be affected. This result should be
-      re-tested as UNHCR data coverage improves.`,
+      crop failure destroy rural livelihoods; water-driven resource conflicts produce
+      direct displacement; and economic collapse pushes people toward countries with
+      better opportunities. This hypothesis asks whether, within a country, more
+      refugees leave as water per person falls.`,
+    insight: `Not statistically significant (p=0.159). The direction fits the theory
+      (β = -0.929: less water per person, more refugees), but the result could
+      plausibly be chance. Most variation in refugee flows follows political violence,
+      and many water-scarce countries see displacement inside their borders rather
+      than across them, which this data does not count.`,
+    limitation: `AQUASTAT's renewable freshwater figure is a long-term average:
+      fixed for each country. So within a country, water per person falls only
+      because the population grows. This test therefore measures population growth on
+      a fixed water supply, not changes in water itself. UNHCR outflow data also covers only 2000–2023 and is
+      often missing for the countries most likely to be affected.`,
   },
   H6: {
     why: `Access to safe water is a basic service. When governments extend that service
@@ -239,14 +244,12 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       equalising public goods too. This hypothesis asks whether the Gini coefficient
       (0=perfect equality, 100=complete inequality) falls as water access rises.`,
     insight: `Each percentage-point increase in safe water access is associated with a
-      0.10-point fall in the Gini coefficient — directionally consistent with the
-      theory. The result sits at p=0.113, just outside the 5% threshold. With only
-      1,520 observations (Gini data is notoriously sparse for low-income countries),
-      the finding is suggestive but not yet conclusive. Policy implication: water
-      infrastructure may be an underappreciated tool for reducing economic inequality.`,
-    limitation: `Gini data has significant coverage gaps, particularly for countries
-      with the most to gain from water investment. More data would likely
-      strengthen this result.`,
+      0.10-point fall in the Gini coefficient. The direction fits the theory, but the
+      result is not statistically significant (p=0.113): it could plausibly be
+      chance. With only 1,520 observations (Gini data is sparse for low-income
+      countries), there is not enough evidence either way.`,
+    limitation: `Gini data has significant coverage gaps, particularly for the
+      countries with the most to gain from water investment.`,
   },
   H7: {
     why: `Unlike annual rainfall, groundwater depletion is a slow, largely invisible
@@ -256,13 +259,14 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       country started in 2005, do countries that depleted their aquifers faster end
       up with a lower GDP in 2020 than we would have predicted? The expected sign
       is negative: faster depletion → worse economic trajectory.`,
-    insight: `Confirmed (β = -0.030, p = 0.041). Countries depleting their groundwater
+    insight: `Statistically significant (β = -0.030, p = 0.041). Countries depleting their groundwater
       faster end up economically worse off than their starting point would predict.
       The small coefficient reflects the log-log scale — in absolute terms, the
       effect is economically meaningful for countries highly dependent on aquifer
       irrigation (e.g. northern India, the Saharan states, the US High Plains).
-      This is the hardest hypothesis to test: only 159 observations are available
-      (GRACE data begins 2002) yet the signal is already statistically significant.`,
+      Unlike H1–H3 and H5, this uses water storage that really does change from
+      year to year. With only 159 countries (GRACE data begins in 2002) and p close
+      to 0.05, it should be treated as promising rather than settled.`,
     limitation: `GRACE cannot distinguish groundwater loss from soil moisture or
       ice-sheet changes at the country level. The depletion rate estimate captures
       total terrestrial water storage change, not groundwater exclusively.`,
@@ -393,7 +397,7 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
         <span style={{ fontSize: 28 }}>🌍</span>
         <div>
           <div style={{ fontWeight: 700, fontSize: 15 }}>
-            Worldwide findings — 274 countries · up to 10,000 country-year observations
+            Worldwide findings · up to 10,000 country-year observations
           </div>
           <div style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>
             These results describe global patterns, not individual countries.
@@ -405,10 +409,12 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
       <p style={{ color: "#555", marginTop: 0 }}>
         These results come from two-way fixed effects panel regression — a statistical
         method that controls for everything permanently different between countries
-        (geography, history, culture) and asks only: <em>within the same country,
-        when water availability changed, did human outcomes change?</em>
-        This is the gold standard for establishing causal relationships in
-        cross-country panel data.
+        (geography, history, culture) and asks: <em>within the same country, when the
+        exposure changed, did human outcomes change?</em> It shows association, not
+        proof of cause. One important caveat: the water-per-person findings (H1, H2,
+        H3, H5) reflect <strong>population growth</strong> on a fixed water supply,
+        because the water figure itself is a long-term average that does not change
+        from year to year.
       </p>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -419,8 +425,8 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
               border: "1px solid #ddd",
               borderRadius: 8,
               padding: 16,
-              // Green border = confirmed (p < 0.05, correct sign).
-              // Amber border = directionally consistent but not yet significant.
+              // Green border = statistically significant (p < 0.05).
+              // Amber border = right direction, but could plausibly be chance.
               borderLeft: `4px solid ${h.confirmed ? "#2e7d32" : "#e65100"}`,
             }}>
               {/* Header row */}
@@ -433,7 +439,7 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
                   color: h.confirmed ? "#2e7d32" : "#e65100",
                   borderRadius: 4, padding: "2px 10px", fontSize: 12,
                 }}>
-                  {h.confirmed ? "Confirmed" : "Directional"}
+                  {h.confirmed ? "Statistically significant" : "Not significant"}
                 </span>
               </div>
 

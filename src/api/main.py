@@ -115,13 +115,22 @@ _MODELS_DIR = Path(__file__).parents[2] / "data" / "models"
 #   - Negative beta: higher freshwater is associated with a lower value of the
 #     outcome (e.g. lower FSI fragility score, which is good — lower = more stable).
 #
+# IMPORTANT — what H1, H2, H3 and H5 actually measure. AQUASTAT's renewable
+# freshwater is a long-term average: fixed for each country. With country fixed
+# effects, the only variation left in log(freshwater per person) is
+# -log(population). So these four test POPULATION GROWTH on a fixed water supply,
+# not changes in water itself (within-country correlation of the two: -1.000).
+# For H1 part of the effect is mechanical: GDP per capita also divides by
+# population. A proper test of changing water (rainfall/drought shocks, e.g. SPEI)
+# is on the todo list; see docs/METHODOLOGY_NOTES.md.
+#
 # Values are hardcoded here because Phase 5 does not yet have a database.
 # A future version will query a database populated by a scheduled R pipeline run.
 # The R analysis scripts that produced these numbers live in analysis/test_h*.R.
 _HYPOTHESIS_RESULTS = [
     HypothesisResult(
         id="H1",
-        label="Freshwater → GDP per capita",
+        label="Less water per person (population growth) → GDP per capita",
         exposure="log_freshwater_percap",
         outcome="log_gdp_pc_ppp",
         beta=0.4689,
@@ -131,7 +140,7 @@ _HYPOTHESIS_RESULTS = [
     ),
     HypothesisResult(
         id="H2",
-        label="Freshwater → State fragility",
+        label="Less water per person (population growth) → State fragility",
         exposure="log_freshwater_percap",
         outcome="fsi_score",
         beta=-11.059,
@@ -141,14 +150,14 @@ _HYPOTHESIS_RESULTS = [
     ),
     HypothesisResult(
         id="H3",
-        label="Freshwater → Conflict probability",
+        label="Less water per person (population growth) → Conflict probability",
         exposure="log_freshwater_percap",
         outcome="ucdp_conflict_binary",
         beta=-0.049,
         p_value=0.082,
         n_obs=10438,
-        confirmed=True,
-        note="Directionally confirmed; p=0.08",
+        confirmed=False,
+        note="Right direction but not significant (p=0.08)",
     ),
     HypothesisResult(
         id="H4",
@@ -172,7 +181,7 @@ _HYPOTHESIS_RESULTS = [
     ),
     HypothesisResult(
         id="H5",
-        label="Freshwater → Refugee outflow",
+        label="Less water per person (population growth) → Refugee outflow",
         exposure="log_freshwater_percap",
         outcome="log_refugee_outflow",
         beta=-0.929,
@@ -189,8 +198,8 @@ _HYPOTHESIS_RESULTS = [
         beta=-0.100,
         p_value=0.113,
         n_obs=1520,
-        confirmed=True,
-        note="Directionally confirmed; p=0.11",
+        confirmed=False,
+        note="Right direction but not significant (p=0.11)",
     ),
     HypothesisResult(
         id="H7",

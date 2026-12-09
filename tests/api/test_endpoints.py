@@ -457,3 +457,23 @@ def test_predict_country_driver_shows_no_value_for_an_unreported_input():
     top = data["drivers"]["instability"][0]
     assert top["variable"] == "safe_water_access_pct"
     assert top["value"] is None
+
+
+def test_hypothesis_is_confirmed_only_when_statistically_significant():
+    """'Confirmed' means p < 0.05. A right-direction result that misses the threshold
+    (H3 at p=0.08, H6 at p=0.11) is suggestive, not confirmed."""
+    results = client.get("/api/v1/hypotheses").json()
+    assert {h["id"]: h["confirmed"] for h in results} == {
+        h["id"]: h["p_value"] < 0.05 for h in results
+    }
+
+
+def test_freshwater_per_person_hypotheses_say_population_drives_the_change():
+    """AQUASTAT's renewable water is a fixed long-term average for each country, so
+    within a country, water per person changes only because population changes.
+    Labels must not suggest these tests measure changing water supply."""
+    results = client.get("/api/v1/hypotheses").json()
+    per_person = [h for h in results if h["exposure"] == "log_freshwater_percap"]
+    assert len(per_person) == 4
+    for h in per_person:
+        assert "population" in h["label"].lower(), h["id"]

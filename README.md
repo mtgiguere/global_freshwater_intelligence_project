@@ -26,20 +26,22 @@ No login required. No installation. Just open the link.
 
 ## Key Findings
 
-Seven hypotheses tested using two-way fixed effects panel regression across up to 10,000 country-year observations:
+Seven hypotheses tested using two-way fixed effects panel regression across up to 10,000 country-year observations. These are associations, not proof of cause.
+
+**Read H1, H2, H3 and H5 with care.** Their water measure, renewable freshwater per person, uses a long-term average water supply that is fixed for each country. Within a country it changes only because population changes, so these four measure **population growth on a fixed water supply**, not changes in water itself. Testing water directly, with rainfall and drought shocks, is the next step.
 
 | # | Finding | β | p |
 |---|---------|---|---|
-| H1 | A doubling of freshwater per capita is associated with a **47% increase in GDP per capita** within the same country | +0.469 | <0.001 |
-| H2 | A doubling of freshwater per capita is associated with an **11-point fall in the Fragile States Index** (a 17% reduction in fragility) | −11.06 | 0.004 |
-| H3 | Less water is associated with higher conflict probability — directionally confirmed, approaching significance | −0.049 | 0.082 |
-| H4 | Every percentage-point increase in safe water access adds **0.078 years of life expectancy** — going from 50% to 100% access adds nearly 4 years | +0.078 | <0.001 |
-| H4b | Every percentage-point improvement in safe water access prevents **0.65 child deaths per 1,000 live births** | −0.652 | <0.001 |
-| H5 | Less water is associated with higher refugee outflow — directional, limited by UNHCR data coverage | −0.929 | 0.159 |
-| H6 | Safe water access reduces economic inequality (Gini) — directional, limited by sparse Gini data | −0.100 | 0.113 |
-| H7 | Countries depleting their aquifers faster end up **economically worse off** than their starting GDP would predict | −0.030 | 0.041 |
+| H1 | Where water per person fell faster (population grew faster), **income per person fell behind**: halving water per person goes with roughly 47% lower GDP per person. Part of this is arithmetic, since both divide by population | +0.469 | <0.001 |
+| H2 | Halving water per person (through population growth) goes with a Fragile States Index about **11 points higher** (more fragile) | −11.06 | 0.004 |
+| H3 | Less water per person, slightly more armed conflict — **not statistically significant** | −0.049 | 0.082 |
+| H4 | Each percentage point of safe water access goes with **0.078 more years of life expectancy**: from 50% to 100% access, nearly 4 years | +0.078 | <0.001 |
+| H4b | Each percentage point of safe water access goes with **0.65 fewer child deaths per 1,000 live births** | −0.652 | <0.001 |
+| H5 | Less water per person, more refugees leaving — **not statistically significant**; UNHCR data is limited | −0.929 | 0.159 |
+| H6 | More safe water access, slightly lower inequality (Gini) — **not statistically significant**; Gini data is sparse | −0.100 | 0.113 |
+| H7 | Countries losing stored water faster (GRACE satellites) end up **economically worse off** than their starting GDP would predict. Small sample; promising, not settled | −0.030 | 0.041 |
 
-Full methodology and data caveats are visible on the Outcomes Explorer panel in the dashboard.
+Full methodology and data caveats are on the dashboard's "What we found" page.
 
 ---
 
@@ -59,7 +61,7 @@ Full methodology and data caveats are visible on the Outcomes Explorer panel in 
 ```
 Phase 1  ✓  Data Engineering    — Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
 Phase 2  ✓  EDA                 — notebooks/01_eda.ipynb
-Phase 3  ✓  Hypothesis Testing  — H1–H7 all confirmed (R, analysis/)
+Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/)
 Phase 4  ✓  ML Modelling        — XGBoost + GBR + RandomForest + Compound Risk Score
 Phase 5  ✓  Dashboard           — React 18 + Deck.gl + Recharts, deployed to GitHub Pages
 ```

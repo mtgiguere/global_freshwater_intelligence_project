@@ -20,7 +20,8 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 ```
 Phase 1  ✓  Master Panel: 17,070 rows × 35 cols, 274 countries, 1946–2025
 Phase 2  ✓  EDA: notebooks/01_eda.ipynb
-Phase 3  ✓  H1–H7 all confirmed (R, analysis/) — results hardcoded in API
+Phase 3  ✓  H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/) — results hardcoded in API
+            H1/H2/H3/H5 measure population growth on fixed water (see docs/METHODOLOGY_NOTES.md)
 Phase 4  ✓  3 ML models (XGBoost, GBR, RF) + Compound Risk Score + FastAPI
 Phase 5  ✓  React dashboard (4 panels, Deck.gl flat map, Recharts, search)
             Deployed to GitHub Pages — fully static, no backend required
