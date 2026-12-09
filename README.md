@@ -43,6 +43,29 @@ Full methodology and data caveats are visible on the Outcomes Explorer panel in 
 
 ---
 
+## Scope — One Angle on a Bigger Question
+
+GFIP looks at **one** pressure on a nation's stability: **freshwater**. It is not the
+only one, and we know it.
+
+Any resource a country depends on can become a pressure point if it runs short or loses
+its value, whether nature supplies it or people make it:
+
+- **Wealth that pays for water.** Qatar, Kuwait and the UAE have almost no natural
+  freshwater, yet they are water-secure today. They desalinate seawater, paid for by oil
+  and gas. If those revenues shrink as the world moves to renewables, that security, and
+  the cheap water and energy their citizens are used to, could come under strain.
+  Water is still the issue, but the risk comes from outside water.
+- **Other critical bottlenecks.** Taiwan and advanced microchips, a handful of countries
+  and critical minerals, global grain exporters and food: a country rich in something
+  the world needs is stable partly *because* of it, and exposed if that changes.
+
+Following every one of these would be a different and much larger project. GFIP stays
+deliberately with water. Treat its forecasts as one lens among several, not a complete
+picture of a country's future.
+
+---
+
 ## Dashboard Panels
 
 | Panel | What it shows |
