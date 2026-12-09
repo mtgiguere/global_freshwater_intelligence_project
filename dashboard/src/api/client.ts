@@ -166,23 +166,23 @@ export interface CountryPrediction {
    */
   instability_probability: number;
   /**
-   * Migration pressure score (0–1). Output of the Random Forest regression model
-   * that predicts log(refugee outflow + 1), normalised to [0, 1].
+   * Displacement score (0–1): UNHCR's latest count of refugees from the country, on a
+   * log scale (0 = none, 1 = the largest count on record). Not a model: none beat
+   * "same as last year" in testing. null when UNHCR has no count for the country.
    */
-  migration_score: number;
+  migration_score: number | null;
   /** Compound Risk Score (0–100), combining all three components. */
   compound_risk_score: number;
-  /**
-   * The displacement model's prediction in people: refugees from this country living
-   * abroad (UNHCR running total). Present only for real trained models.
-   */
-  expected_refugees?: number | null;
-  /** The typical country's refugees living abroad, to read expected_refugees against. */
+  /** UNHCR's latest count of people from this country living abroad as refugees. */
+  refugees_abroad?: number | null;
+  /** The year refugees_abroad was counted (end of that year). */
+  refugees_year?: number | null;
+  /** The typical country's refugees living abroad, to read refugees_abroad against. */
   typical_refugees?: number | null;
   /** False when the API is returning synthetic CI fallback data rather than real model output. */
   is_trained: boolean;
   /**
-   * "Why this score?" — per model ('scarcity', 'instability', 'migration'), the inputs
+   * "Why this score?" — per model ('scarcity', 'instability'), the inputs
    * that moved this country's prediction most (SHAP values; see src/models/explain.py).
    * Present only for real trained models.
    */

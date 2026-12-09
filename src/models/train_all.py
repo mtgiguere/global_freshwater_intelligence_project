@@ -1,19 +1,20 @@
-"""Train all three Phase 4 ML models on the Master Panel and save to data/models/.
+"""Train the two Phase 4 ML models on the Master Panel and save to data/models/.
 
 Full workflow:
-    1. Load ``data/processed/master_panel.parquet`` — the unified 17,000-row panel
-       of 274 countries from 1946 to present, produced by the Phase 1 pipeline.
+    1. Load ``data/processed/master_panel.parquet`` — the unified 15,000-row panel
+       of 235 countries from 1946 to present, produced by the Phase 1 pipeline.
     2. Add log transforms (log_freshwater_percap, log_gdp_pc_ppp, log_population)
-       to prepare the features that all three models share.
+       to prepare the features the models share.
     3. Drop rows where the primary exposure variable (log_freshwater_percap) is
-       missing — these rows cannot inform any of the three models.
-    4. Train three models on a temporal split (pre-2015 train / 2015+ test):
+       missing — these rows cannot inform either model.
+    4. Train two models on a temporal split (pre-2015 train / 2015+ test):
          a. Water Scarcity Forecaster (XGBRegressor)
             — predicts log freshwater per capita 5 years ahead
          b. Instability Risk Predictor (XGBoost binary classifier)
             — predicts P(FSI jump OR conflict onset within 3 years)
-         c. Migration Pressure Estimator (RandomForest regression)
-            — predicts log(refugee outflow + 1)
+       Displacement is not a model: it is UNHCR's latest refugee count. No model
+       beat "same as last year" in testing (docs/METHODOLOGY_NOTES.md). Training
+       saves only the largest count on record, which sets its 0-1 scale.
     5. Evaluate the scarcity model against the persistence baseline to confirm it
        has learned something useful (RMSE check — see ``train_scarcity``).
     6. Save model files and normalization stats to ``data/models/``.
@@ -36,8 +37,8 @@ Prerequisites:
 Outputs written to data/models/:
     - instability_model.joblib    — XGBoost binary classifier (pickled via joblib)
     - scarcity_model.joblib       — XGBoost regressor (pickled via joblib)
-    - migration_model.joblib      — RandomForest regressor (pickled via joblib)
-    - normalization_stats.json    — min/max ranges for scarcity and migration outputs,
+    - normalization_stats.json    — the scarcity output's min/max range and the largest
+                                    refugee count on record (the displacement scale),
                                     used by the API to map raw model predictions to [0, 1]
                                     for the Compound Risk Score calculation.
 
@@ -92,11 +93,6 @@ from src.models.instability import (  # noqa: E402
     build_instability_target,
     train_instability_model,
 )
-from src.models.migration import (  # noqa: E402
-    build_migration_features,
-    build_migration_target,
-    train_migration_model,
-)
 from src.models.scarcity import (  # noqa: E402
     build_scarcity_features,
     build_scarcity_target,
@@ -134,7 +130,7 @@ def _prepare_panel(panel: pd.DataFrame) -> pd.DataFrame:
 
     Why drop on freshwater only?
         ``log_freshwater_percap`` is the primary exposure variable in all three
-        models — scarcity predicts it directly, instability and migration use it
+        models — scarcity predicts it directly, instability uses it
         as a key feature. A row with no freshwater data provides essentially no
         signal on the dimension we care most about and would introduce noise.
         Other columns (GDP, conflict, FSI) may still be missing after this step.
@@ -327,73 +323,13 @@ def train_instability(panel: pd.DataFrame) -> dict:
     return {"model": model}
 
 
-def train_migration(panel: pd.DataFrame) -> dict:
-    """Train the migration pressure estimator (RandomForest) and return model + stats.
+def _displacement_scale(panel: pd.DataFrame) -> dict[str, float]:
+    """The largest refugee count on record: 1.0 on the displacement score's log scale.
 
-    Workflow:
-        1. Drop rows where ``refugee_outflow`` is NaN: it is the target, and a missing
-           report is not the same as zero refugees. (See the ``migration.py`` module
-           docstring for the full rationale.)
-        2. Build the log(refugee_outflow + 1) target and the feature matrix.
-        3. Keep rows where the target is available. Inputs may have gaps.
-        4. Train on the pre-2015 split using ``train_migration_model``.
-        5. Compute and return the normalisation range from all valid predictions.
-
-    Why no filter on the inputs?
-        Rows used to need every input reported. Safe-water access, the Fragile States
-        Index and last year's refugee count each cover only part of history, so that
-        rule threw away most of the training data, and with it most of the years
-        before 2006. The Random Forest learns from gaps natively, so only the target
-        has to be present.
-
-    Normalization range:
-        As with scarcity, the training-time min/max of all valid predictions is
-        saved to normalization_stats.json. The API loads these to ensure
-        consistent [0, 1] scaling across all prediction requests.
-
-    Args:
-        panel: Prepared Master Panel (log transforms added, NaN freshwater dropped).
-
-    Returns:
-        A dict with two keys:
-            ``model`` — the fitted RandomForestRegressor
-            ``norm``  — dict with ``min`` and ``max`` of training-time predictions,
-                        for consistent normalisation in the API
+    The displacement score is log(refugees + 1) / log(largest + 1), so a country with no
+    refugees abroad scores 0 and the largest crisis in the data scores 1.
     """
-    print("\n[3/3] Migration Pressure Estimator …")
-
-    # Migration requires refugee_outflow — drop rows where it is missing entirely.
-    # This is a deliberate design choice: missing UNHCR data is NOT the same as
-    # zero refugee outflow (see migration.py module docstring for full explanation).
-    panel_mig = panel.dropna(subset=["refugee_outflow"]).copy()
-    n_dropped = len(panel) - len(panel_mig)
-    if n_dropped > 0:
-        print(f"  Dropped {n_dropped} rows missing refugee_outflow")
-
-    target = build_migration_target(panel_mig)
-    features = build_migration_features(panel_mig)
-
-    # Align to common index before filtering — lag features drop early rows.
-    common = features.index.intersection(target.index)
-    features, target = features.loc[common], target.loc[common]
-    valid = target.notna()
-    # X and y follow universal ML naming conventions (PEP8 exemption)
-    X, y = features[valid], target[valid]
-    print(f"  Training rows: {len(X)}")
-
-    train_panel, _ = temporal_train_test_split(panel_mig[valid], test_from_year=2015)
-    train_idx = train_panel.index.intersection(X.index)
-    X_train, y_train = X.loc[train_idx], y.loc[train_idx]
-    print(f"  Train: {len(X_train)} rows")
-
-    model = train_migration_model(X_train, y_train)
-
-    # Compute normalisation range from all valid predictions (same reasoning as scarcity).
-    all_preds = model.predict(X)
-    return {
-        "model": model,
-        "norm": {"min": float(all_preds.min()), "max": float(all_preds.max())},
-    }
+    return {"largest": float(panel["refugee_outflow"].max())}
 
 
 def _typical_values(panel: pd.DataFrame) -> dict[str, float]:
@@ -424,11 +360,10 @@ def _explain_backgrounds(panel: pd.DataFrame) -> dict[str, pd.DataFrame]:
     reads as "compared with the typical country today" and agrees with the typical
     values shown next to it. Regional aggregates are excluded.
     """
-    rows = {"scarcity": [], "instability": [], "migration": []}
+    rows = {"scarcity": [], "instability": []}
     builders = {
         "scarcity": build_scarcity_features,
         "instability": build_instability_features,
-        "migration": build_migration_features,
     }
     for iso3, country_rows in panel.groupby("iso3"):
         if pycountry.countries.get(alpha_3=iso3) is None:
@@ -444,7 +379,7 @@ def _explain_backgrounds(panel: pd.DataFrame) -> dict[str, pd.DataFrame]:
 def save_models(
     scarcity: dict,
     instability: dict,
-    migration: dict,
+    displacement: dict[str, float],
     typical: dict[str, float],
     backgrounds: dict[str, pd.DataFrame],
 ) -> None:
@@ -459,15 +394,12 @@ def save_models(
             — Pickled XGBRegressor. Loaded by the API to predict
               log freshwater per capita 5 years ahead.
 
-        migration_model.joblib
-            — Pickled RandomForestRegressor. Loaded by the API to predict
-              log(refugee_outflow + 1).
-
         normalization_stats.json
             — JSON file with the structure:
                 {
-                  "scarcity":  {"min": <float>, "max": <float>},
-                  "migration": {"min": <float>, "max": <float>}
+                  "scarcity":     {"min": <float>, "max": <float>},
+                  "displacement": {"largest": <float>},
+                  "typical":      {<variable>: <float>, ...}
                 }
               These min/max values are the range of predictions from the
               TRAINING data. The API uses them to map raw model predictions
@@ -497,18 +429,16 @@ def save_models(
             ``model`` and ``norm``.
         instability: dict returned by ``train_instability``, containing key
             ``model``.
-        migration: dict returned by ``train_migration``, containing keys
-            ``model`` and ``norm``.
+        displacement: the displacement scale from ``_displacement_scale``.
     """
     _MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
     joblib.dump(scarcity["model"], _MODELS_DIR / "scarcity_model.joblib")
     joblib.dump(instability["model"], _MODELS_DIR / "instability_model.joblib")
-    joblib.dump(migration["model"], _MODELS_DIR / "migration_model.joblib")
 
     norm_stats = {
         "scarcity": scarcity["norm"],
-        "migration": migration["norm"],
+        "displacement": displacement,
         "typical": typical,
     }
     (_MODELS_DIR / "normalization_stats.json").write_text(json.dumps(norm_stats, indent=2))
@@ -517,7 +447,6 @@ def save_models(
     print(f"\nAll models saved to {_MODELS_DIR}/")
     print("  instability_model.joblib")
     print("  scarcity_model.joblib")
-    print("  migration_model.joblib")
     print("  normalization_stats.json")
     print("  explain_background.joblib")
     print("\nThe prediction endpoint will now return is_trained=True.")
@@ -528,12 +457,11 @@ if __name__ == "__main__":
     panel = _load_panel()
     print(f"Panel shape: {panel.shape}  |  Countries: {panel['iso3'].nunique()}")
     typical = _typical_values(panel)
+    displacement = _displacement_scale(panel)
     backgrounds = _explain_backgrounds(panel)
 
     panel = _prepare_panel(panel)
 
     scarcity = train_scarcity(panel)
     instability = train_instability(panel)
-    migration = train_migration(panel)
-
-    save_models(scarcity, instability, migration, typical, backgrounds)
+    save_models(scarcity, instability, displacement, typical, backgrounds)

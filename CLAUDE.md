@@ -15,14 +15,14 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 222 Python tests · 62 frontend tests · 92.7% coverage.**
+**All five phases complete and deployed. 217 Python tests · 63 frontend tests · 92.6% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
 Phase 2  ✓  EDA: notebooks/01_eda.ipynb
 Phase 3  ✓  H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/) — results hardcoded in API
             H1/H2/H3/H5 measure population growth on fixed water (see docs/METHODOLOGY_NOTES.md)
-Phase 4  ✓  3 ML models (XGBoost ×2, RF) + Compound Risk Score + FastAPI
+Phase 4  ✓  2 ML models (XGBoost ×2) + UNHCR refugee count + Compound Risk Score + FastAPI
 Phase 5  ✓  React dashboard (4 panels, Deck.gl flat map, Recharts, search)
             Deployed to GitHub Pages — fully static, no backend required
 ```
@@ -66,9 +66,8 @@ PowerShell before running any `src.*` script.
 | `features.py` | `add_lag_features`, `add_rolling_features`, `add_log_transforms`, `temporal_train_test_split` |
 | `instability.py` | XGBoost binary classifier — P(FSI jump OR conflict onset within 3yr) |
 | `scarcity.py` | XGBoost regression — log(freshwater/cap 5yr ahead) |
-| `migration.py` | RandomForest regression — log(refugee outflow + 1) |
-| `compound_risk.py` | `compute_compound_risk_score` — weights: scarcity 30%, instability 35%, migration 35% |
-| `train_all.py` | CLI: trains all three models, evaluates vs baselines, saves to `data/models/` |
+| `compound_risk.py` | `compute_compound_risk_score` — weights: scarcity 30%, instability 35%, displacement 35% (key `migration`: UNHCR's latest count, not a model); a missing part is left out and the rest re-weighted |
+| `train_all.py` | CLI: trains both models, evaluates vs baselines, saves to `data/models/` with the displacement scale |
 
 ### Phase 5 — API endpoints (`src/api/`)
 

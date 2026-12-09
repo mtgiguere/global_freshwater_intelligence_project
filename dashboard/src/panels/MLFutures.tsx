@@ -1,12 +1,12 @@
 /**
  * Panel 5 — ML Futures
  *
- * Forward-looking ML predictions panel. Shows the Phase 4 model outputs for the
- * currently selected country across three dimensions plus the combined Compound Risk
+ * Forward-looking panel. Shows the two Phase 4 model outputs and UNHCR's latest
+ * refugee count for the currently selected country, plus the combined Compound Risk
  * Score:
  *
  *   1. Water Scarcity Score (0–1)
- *      Gradient Boosting Regression — predicts log(freshwater per capita) 5 years
+ *      XGBoost Regression — predicts log(freshwater per capita) 5 years
  *      ahead. A score near 1.0 means the model expects severe future water scarcity
  *      given current trends in usage, population, and GRACE groundwater anomalies.
  *
@@ -15,15 +15,16 @@
  *      armed conflict begins within 3 years). A score of 0.8 means the model assigns
  *      80% probability to significant political deterioration in the near term.
  *
- *   3. Migration Pressure Score (0–1)
- *      Random Forest Regression — predicts log(refugee outflow + 1), normalised to
- *      [0, 1]. A score near 1.0 indicates the model expects large-scale forced
- *      displacement from this country in the coming years.
+ *   3. Displacement Score (0–1)
+ *      UNHCR's latest count of refugees from the country, on a log scale (0 = none,
+ *      1 = the largest count on record). Not a model: none beat "same as last year"
+ *      in testing (docs/METHODOLOGY_NOTES.md). null when UNHCR has no count.
  *
  *   4. Compound Risk Score (0–100)
- *      Weighted combination: Scarcity × 30% + Instability × 35% + Migration × 35%.
- *      Instability and migration carry slightly more weight because they represent
- *      the fastest-moving, most policy-actionable risks.
+ *      Weighted combination: Scarcity × 30% + Instability × 35% + Displacement × 35%.
+ *      Instability and displacement carry slightly more weight because they represent
+ *      the fastest-moving, most policy-actionable risks. A missing part is left out
+ *      and the other weights scaled up.
  *
  * IMPORTANT — is_trained flag:
  * The FastAPI backend has a synthetic CI fallback that generates plausible-looking
@@ -31,7 +32,7 @@
  * fallback mode and the numbers are illustrative only. A prominent warning banner is
  * shown to communicate this clearly to users. To generate real forecasts, run:
  *   `uv run python src/models/train_all.py`
- * This trains all three models on the Master Panel and saves them to data/models/.
+ * This trains the two models on the Master Panel and saves them to data/models/.
  *
  * TDD note (per TDD contract §"Where strict RED/GREEN TDD is not fully applicable"):
  * UI rendering is excluded from strict RED/GREEN cycles. The useEffect data-fetch
@@ -139,6 +140,8 @@ const MODELS: Array<{
   how: string;
   /** The plain-language verdict. Gets the whole forecast for figures beyond the score. */
   interpret: (score: number, prediction: CountryPrediction) => string;
+  /** What the card says when this score is missing. */
+  noData: string;
 }> = [
   {
     key: "scarcity_score",
@@ -164,6 +167,7 @@ const MODELS: Array<{
       the predicted freshwater per person on a scale from the best-supplied (0) to the
       worst-supplied (100) country-years in the data, on a logarithmic scale. It compares
       countries; it is not a probability.`,
+    noData: "No data — this country has too little freshwater and population data to forecast.",
     interpret: (s) => {
       const score = `scarcity score ${Math.round(s * 100)} of 100`;
       if (s >= 0.7) return `SEVERE — ${score}. In five years this country is expected to have very little renewable freshwater per person, among the lowest in the world.`;
@@ -202,6 +206,7 @@ const MODELS: Array<{
       better than simply ranking countries by their Fragile States Index (0.68).
       It caught some crises (Syria and Ukraine from 2013) and missed others, including the
       Arab Spring and Myanmar's 2021 coup. Treat it as one signal among several, not a prediction.`,
+    noData: "No data — this country has too little data to forecast.",
     interpret: (s) => {
       // This is a real probability, so it is read against how often the event
       // actually happens (TYPICAL_ONSET_RATE), not against fixed cut-offs.
@@ -216,9 +221,9 @@ const MODELS: Array<{
   {
     key: "migration_score",
     driversKey: "migration",
-    label: "Displacement Pressure Forecast",
-    method: "Random Forest Regression",
-    predicts: "log(refugees from the country living abroad + 1)",
+    label: "Displacement: Refugees Living Abroad",
+    method: "UNHCR count (no model)",
+    predicts: "UNHCR's latest year-end count of refugees from the country",
     color: "#e65100",
     why: `Forced displacement is one of the most severe humanitarian consequences of
       combined water stress, economic failure, and political violence. According to
@@ -227,26 +232,25 @@ const MODELS: Array<{
       helps international agencies pre-position resources, and helps destination
       countries plan for arrivals. It is the last link in the chain GFIP investigates:
       water → instability → displacement.`,
-    how: `Built using Random Forest — an ensemble of decision trees that copes well with
-      refugee data, which is extremely skewed (most countries produce few refugees; a few
-      produce millions). It predicts how many people from the country will be living
-      abroad as refugees (UNHCR's running total, not people leaving in one year).
-      Inputs: last year's count (the strongest signal — displacement tends to persist),
-      freshwater per person and its 3-year average, income per person, population,
-      access to drinking water, armed conflict in the previous two years (UCDP), and last year's
-      Fragile States Index score. The bar places the prediction on a log scale from the
-      fewest (0) to the most (100) refugees in the data. It compares countries; it is not
-      a probability.`,
+    how: `This is UNHCR's own count, not a forecast: everyone from this country holding
+      refugee status abroad at the end of the year (a running total, not people leaving
+      that year). We tested models that used freshwater, income, population, drinking
+      water, armed conflict and state fragility to forecast this count one, three and
+      five years ahead. None beat the simplest guess, "the same as last year": refugee
+      numbers are driven by wars and persecution that this kind of yearly data cannot
+      foresee. So the most honest figure is the latest count. The bar places it on a log
+      scale from none (0) to the largest count on record (100).`,
+    noData: "No data — UNHCR has no count of refugees from this country.",
     interpret: (s, p) => {
       // The score is a position on a log scale, so "34 of 100" can be a few hundred
       // people. Say the number of people and compare it with the typical country, as
       // the instability card does with its probability. Refugee counts are extremely
       // skewed (most countries: hundreds; a few: millions), hence the wide bands.
-      if (p.expected_refugees == null || !p.typical_refugees) {
+      if (p.refugees_abroad == null || p.refugees_year == null || !p.typical_refugees) {
         return `Displacement score ${Math.round(s * 100)} of 100.`;
       }
-      const people = `The model expects about ${aboutPeople(p.expected_refugees)} people from this country to be living abroad as refugees (typical country: about ${aboutPeople(p.typical_refugees)}).`;
-      const ratio = p.expected_refugees / p.typical_refugees;
+      const people = `UNHCR counted about ${aboutPeople(p.refugees_abroad)} people from this country living abroad as refugees at the end of ${p.refugees_year} (typical country: about ${aboutPeople(p.typical_refugees)}).`;
+      const ratio = p.refugees_abroad / p.typical_refugees;
       if (ratio >= 10) return `WELL ABOVE TYPICAL — ${people}`;
       if (ratio >= 2) return `ABOVE TYPICAL — ${people}`;
       if (ratio >= 0.5) return `CLOSE TO TYPICAL — ${people}`;
@@ -266,9 +270,16 @@ const MODELS: Array<{
  * @param props.value - Score in the range [0, 1]. 0 = bar is empty; 1 = bar is full.
  * @param props.color - CSS colour string for the filled portion, e.g. "#1565c0".
  */
-function ScoreBar({ value, color }: { value: number; color: string }) {
+function ScoreBar({ value, color, label }: { value: number; color: string; label: string }) {
   return (
-    <div style={{ background: "var(--water-soft)", borderRadius: 999, height: 8, margin: "10px 0 14px" }}>
+    <div
+      role="meter"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(value * 100)}
+      style={{ background: "var(--water-soft)", borderRadius: 999, height: 8, margin: "10px 0 14px" }}
+    >
       <div
         style={{
           width: `${Math.round(value * 100)}%`,
@@ -340,10 +351,11 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
       <p className="eyebrow">Risk forecast</p>
       <h2 style={{ fontSize: 40, marginBottom: 12 }}>{prediction?.country_name ?? iso3}</h2>
       <p className="lede">
-        Three models each answer one question about this country's near-term future. These
-        are <em>risk signals</em>, not predictions that something will happen: the models
-        learned which patterns came before past crises, and check whether those patterns are
-        present in the latest data.
+        Two models each answer one question about this country's near-term future, and a
+        third card shows how many of its people already live abroad as refugees. The
+        forecasts are <em>risk signals</em>, not predictions that something will happen: the
+        models learned which patterns came before past crises, and check whether those
+        patterns are present in the latest data.
       </p>
 
       {loading && <p>Loading predictions…</p>}
@@ -395,7 +407,7 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
             <div style={{ flex: 1, minWidth: 260, fontSize: 14, color: "var(--text)" }}>
               <strong>Compound Risk Score (0–100)</strong> · based on data through {prediction.year - 1}.
               <div className="caption" style={{ marginTop: 6 }}>
-                Combines the three forecasts below. The data sources publish one to three years
+                Combines the three parts below. The data sources publish one to three years
                 late, so the score reflects the latest year available. Bands are for comparing
                 countries, not validated alarm thresholds.
               </div>
@@ -405,14 +417,16 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
           <div style={{ display: "flex", flexDirection: "column", gap: 20, marginBottom: 28 }}>
             {MODELS.map(m => {
               const raw = prediction[m.key];
-              const score = typeof raw === "number" ? raw : 0;
+              // A missing score is "no data", never zero: an empty bar would read as
+              // "no risk", so the card shows no bar and says so instead.
+              const score = typeof raw === "number" ? raw : null;
               return (
                 <section key={m.key} className="card" style={{ padding: "22px 26px" }}>
                   <h3 style={{ marginBottom: 2 }}>{m.label}</h3>
-                  <ScoreBar value={score} color="var(--water)" />
+                  {score !== null && <ScoreBar value={score} color="var(--water)" label={m.label} />}
                   {/* Plain-language verdict — the so-what, shown immediately after the bar */}
                   <p style={{ margin: "0 0 16px", fontSize: 16, color: "var(--ink)", lineHeight: 1.6 }}>
-                    {m.interpret(score, prediction)}
+                    {score !== null ? m.interpret(score, prediction) : m.noData}
                   </p>
                   {/* "Why this score?" — the inputs that moved this country's prediction
                       most, measured against the typical country today (SHAP values). */}
@@ -434,7 +448,7 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
                   {/* Method and technical detail — for researchers, tucked away */}
                   <details style={{ fontSize: 14 }}>
                     <summary style={{ cursor: "pointer", color: "var(--water)", fontWeight: 600 }}>
-                      How does this model work?
+                      How was this made?
                     </summary>
                     <div style={{ marginTop: 10, paddingLeft: 14, borderLeft: "3px solid var(--line)" }}>
                       <p className="caption" style={{ margin: "0 0 8px" }}>
@@ -463,7 +477,8 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
               carry slightly more weight because they move fastest and matter most for
               near-term response. Because instability is a true probability (most countries are
               well under 0.2), in practice it moves the compound score less than its weight
-              suggests.
+              suggests. If a part has no data, it is left out and the other weights are scaled
+              up to add to 100%.
             </p>
           </div>
         </>

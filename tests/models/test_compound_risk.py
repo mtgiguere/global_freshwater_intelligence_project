@@ -106,3 +106,12 @@ def test_compound_risk_score_higher_components_give_higher_score():
     low = compute_compound_risk_score(np.array([0.1]), np.array([0.1]), np.array([0.1]))
     high = compute_compound_risk_score(np.array([0.9]), np.array([0.9]), np.array([0.9]))
     assert high[0] > low[0]
+
+
+def test_compound_risk_score_reweights_the_parts_that_exist_when_one_is_missing():
+    """A country with no refugee count must not be scored as if it had none. Its score must
+    come from the two parts that exist, with their weights scaled up to add to 100%,
+    not from treating "no data" as "no refugees"."""
+    score = compute_compound_risk_score(np.array([0.4]), np.array([0.2]), np.array([np.nan]))
+    expected = (0.30 * 0.4 + 0.35 * 0.2) / (0.30 + 0.35) * 100
+    assert score[0] == pytest.approx(expected)

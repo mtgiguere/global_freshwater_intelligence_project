@@ -14,6 +14,7 @@ from unittest.mock import MagicMock, patch
 
 import numpy as np
 import pandas as pd
+import pytest
 from fastapi.testclient import TestClient
 
 from src.api.main import app
@@ -234,15 +235,10 @@ def test_predict_country_is_trained_true_when_models_loaded():
     fake_scarcity = MagicMock()
     fake_scarcity.predict.return_value = np.array([6.5])
 
-    # Migration model: RF — returns predicted log(refugee_outflow+1)
-    fake_migration = MagicMock()
-    fake_migration.predict.return_value = np.array([14.7])
-
     fake_models = {
         "instability": fake_instability,
         "scarcity": fake_scarcity,
-        "migration": fake_migration,
-        "norm": {"scarcity": {"min": 0.0, "max": 10.0}, "migration": {"min": 0.0, "max": 20.0}},
+        "norm": {"scarcity": {"min": 0.0, "max": 10.0}, "displacement": {"largest": 6_500_000.0}},
     }
 
     with (
@@ -261,13 +257,10 @@ def _fake_models() -> dict:
     fake_instability.predict_proba.return_value = np.array([[0.9, 0.1]])
     fake_scarcity = MagicMock()
     fake_scarcity.predict.return_value = np.array([6.5])
-    fake_migration = MagicMock()
-    fake_migration.predict.return_value = np.array([10.0])
     return {
         "instability": fake_instability,
         "scarcity": fake_scarcity,
-        "migration": fake_migration,
-        "norm": {"scarcity": {"min": 0.0, "max": 10.0}, "migration": {"min": 0.0, "max": 20.0}},
+        "norm": {"scarcity": {"min": 0.0, "max": 10.0}, "displacement": {"largest": 6_500_000.0}},
     }
 
 
@@ -434,7 +427,7 @@ def test_predict_country_explains_against_todays_countries_when_available():
     driver reads as "compared with the typical country today". The API must pass it on."""
     models = _fake_models()
     reference = pd.DataFrame({"anything": [1.0]})
-    models["background"] = {"scarcity": reference, "instability": reference, "migration": reference}
+    models["background"] = {"scarcity": reference, "instability": reference}
     seen = []
 
     def recording_explain(model, row, background=None):
@@ -448,7 +441,7 @@ def test_predict_country_explains_against_todays_countries_when_available():
     ):
         client.get("/api/v1/predict/MEX")
 
-    assert len(seen) == 3
+    assert len(seen) == 2  # scarcity and instability; displacement is a count
     assert all(bg is reference for bg in seen)
 
 
@@ -495,18 +488,54 @@ def test_freshwater_per_person_hypotheses_say_population_drives_the_change():
         assert "population" in h["label"].lower(), h["id"]
 
 
-def test_predict_country_states_expected_refugees_in_people():
-    """The displacement score is a position on a log scale (0 = fewest refugees in the
-    data, 100 = most), so "34 of 100" can mean a few hundred people. Readers should not
-    have to undo a log scale in their heads: the forecast also gives the model's
-    prediction in people. The model predicts log(refugees + 1), so people = e^x - 1."""
+def test_predict_country_states_unhcrs_latest_refugee_count_and_its_year():
+    """No model beat "same as last year" at forecasting refugees (docs/METHODOLOGY_NOTES.md),
+    so the displacement card shows UNHCR's own latest count. Refugee counts are published
+    sooner than freshwater data, so the latest count can be newer than the year the other
+    forecasts start from; it is reported with its own year."""
+    panel = _panel_with_empty_recent_years()
+    panel.loc[panel["year"] == 2024, "refugee_outflow"] = 12_345.0
     with (
-        patch("src.api.main._load_panel", return_value=_panel_with_empty_recent_years()),
+        patch("src.api.main._load_panel", return_value=panel),
         patch("src.api.main._load_models", return_value=_fake_models()),
     ):
         data = client.get("/api/v1/predict/MEX").json()
 
-    assert data["expected_refugees"] == round(np.expm1(10.0))  # whole people
+    assert (data["refugees_abroad"], data["refugees_year"]) == (12_345.0, 2024)
+
+
+def test_predict_country_places_the_latest_refugee_count_on_a_0_to_1_log_scale():
+    """The displacement score is the latest count on a log scale: 0 refugees is 0, the
+    largest count on record is 1. A log scale, because counts run from a few dozen to
+    millions, and doubling from 1,000 to 2,000 matters as much as from 1 to 2 million."""
+    panel = _panel_with_empty_recent_years()
+    panel.loc[panel["year"] == 2024, "refugee_outflow"] = 12_345.0
+    models = _fake_models()
+    models["norm"]["displacement"] = {"largest": 6_500_000.0}
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=models),
+    ):
+        data = client.get("/api/v1/predict/MEX").json()
+
+    assert data["migration_score"] == round(np.log1p(12_345.0) / np.log1p(6_500_000.0), 4)
+
+
+def test_predict_country_without_a_refugee_count_scores_from_the_other_two_parts():
+    """A country UNHCR has never counted (none on the map today, but sources change)
+    must not read as "no refugees". Its displacement score is unknown, not zero, and
+    its combined score comes from water scarcity and instability alone, their weights
+    scaled up to add to 100%."""
+    panel = _panel_with_empty_recent_years().assign(refugee_outflow=np.nan)
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        data = client.get("/api/v1/predict/MEX").json()
+
+    both = (0.30 * data["scarcity_score"] + 0.35 * data["instability_probability"]) / 0.65
+    assert data["migration_score"] is None
+    assert data["compound_risk_score"] == pytest.approx(both * 100, abs=0.05)
 
 
 def test_predict_country_gives_the_typical_countrys_refugees_for_comparison():

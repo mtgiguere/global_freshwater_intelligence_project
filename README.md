@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-235 countries · 1946–2026 · 222 Python tests · 62 frontend tests · 92.7% coverage
+235 countries · 1946–2026 · 217 Python tests · 63 frontend tests · 92.6% coverage
 
 ---
 
@@ -15,10 +15,10 @@
 
 Open the dashboard and you can:
 
-- **See the world's water risk at a glance** — an interactive map where every country is coloured by its Compound Risk Score (CRS), a 0–100 index combining water scarcity, political instability risk, and displacement pressure.
+- **See the world's water risk at a glance** — an interactive map where every country is coloured by its Compound Risk Score (CRS), a 0–100 index combining water scarcity, political instability risk, and how many people already live abroad as refugees.
 - **Click any country** to see its score, then jump directly to its historical data or ML-generated forecast.
 - **Explore the science** — seven rigorously tested hypotheses (H1–H7) showing exactly how much water availability drives GDP, life expectancy, conflict, and migration. Plain-language findings plus the regression statistics for researchers.
-- **See forward-looking forecasts** — three independent ML models predicting each country's near-term water scarcity, political instability, and displacement pressure.
+- **See forward-looking forecasts** — two ML models forecasting each country's water scarcity and political instability, next to UNHCR's latest refugee count. We tested models for displacement too; none beat "the same as last year", so the site shows the count itself.
 
 No login required. No installation. Just open the link.
 
@@ -78,7 +78,7 @@ picture of a country's future.
 | **Global Water Atlas** | Interactive world map. Countries coloured by Compound Risk Score. Click any country to see its score and navigate to its data. |
 | **Global Outcomes Explorer** | The H1–H7 hypothesis results — global findings plus a "Country Spotlight" showing where the selected country sits on each relationship. |
 | **Country Deep Dive** | Historical time-series charts for the selected country: freshwater per capita, GDP, life expectancy, FSI fragility score. |
-| **Risk Forecast (ML Futures)** | Three independent ML model outputs — Water Scarcity Forecast, Political Instability Forecast, Displacement Pressure Forecast — plus the combined Compound Risk Score. |
+| **Risk Forecast (ML Futures)** | Water Scarcity Forecast and Political Instability Forecast (ML models), UNHCR's latest count of refugees abroad, and the combined Compound Risk Score. |
 
 ---
 
@@ -88,7 +88,7 @@ picture of a country's future.
 Phase 1  ✓  Data Engineering    — Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
 Phase 2  ✓  EDA                 — notebooks/01_eda.ipynb
 Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/)
-Phase 4  ✓  ML Modelling        — XGBoost (instability and scarcity) + RandomForest + Compound Risk Score
+Phase 4  ✓  ML Modelling        — XGBoost (instability and scarcity) + UNHCR refugee count + Compound Risk Score
 Phase 5  ✓  Dashboard           — React 19 + Deck.gl + Recharts, deployed to GitHub Pages
 ```
 

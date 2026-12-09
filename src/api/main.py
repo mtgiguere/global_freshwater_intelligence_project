@@ -19,9 +19,10 @@ It serves three categories of data:
    yet have a database layer; a future version will load these from a database
    populated by the R pipeline.
 
-3. Phase 4 ML predictions — forward projections for each country from the three
-   machine learning models (XGBoost instability, XGBoost scarcity,
-   RandomForest migration) and the Compound Risk Score that combines them. If
+3. Phase 4 ML predictions — forward projections for each country from the two
+   machine learning models (XGBoost instability, XGBoost scarcity), UNHCR's latest
+   refugee count (displacement: no model beat "same as last year") and the Compound
+   Risk Score that combines them. If
    the trained model files are not present (run `uv run python src/models/train_all.py`
    to produce them), the endpoint returns synthetic data with `is_trained=False`
    so the dashboard can display an appropriate warning to the user.
@@ -44,7 +45,7 @@ GET /api/v1/hypotheses
     Used by the OutcomesExplorer and HypothesisDetail panels.
 
 GET /api/v1/predict/{iso3}
-    ML model predictions for one country (scarcity, instability, migration,
+    Predictions for one country (scarcity, instability, displacement,
     and the composite Compound Risk Score). Used by the MLFutures panel.
 
 Run locally:
@@ -248,31 +249,29 @@ def _load_panel() -> pd.DataFrame | None:
 
 
 def _load_models() -> dict | None:
-    """Load all three trained Phase 4 model files if they exist; otherwise return None.
+    """Load the trained Phase 4 model files if they exist; otherwise return None.
 
-    This function returns None whenever any of the four required files are absent.
+    This function returns None whenever any of the three required files are absent.
     That is the expected state on a fresh clone or in CI — the models are not
     trained yet. The caller (predict_country) handles the None case by returning
     synthetic placeholder data with is_trained=False.
 
-    Once `uv run python src/models/train_all.py` has been run, four files are
+    Once `uv run python src/models/train_all.py` has been run, these files are
     written to data/models/:
       - instability_model.joblib  — XGBoost binary classifier
       - scarcity_model.joblib     — XGBoost regressor
-      - migration_model.joblib    — RandomForest regressor
-      - normalization_stats.json  — min/max values from the training set, needed
-                                    to convert raw model outputs to [0,1] for the
-                                    Compound Risk Score formula
+      - normalization_stats.json  — the scarcity output's training range and the
+                                    largest refugee count on record, needed to put
+                                    each part on [0,1] for the Compound Risk Score
 
     Returns:
-        A dict with keys 'instability', 'scarcity', 'migration', and 'norm'
+        A dict with keys 'instability', 'scarcity' and 'norm'
         (the loaded scikit-learn / XGBoost model objects plus the normalisation
         stats dict), or None if any required file is missing.
     """
     required = [
         "instability_model.joblib",
         "scarcity_model.joblib",
-        "migration_model.joblib",
         "normalization_stats.json",
     ]
     if not all((_MODELS_DIR / f).exists() for f in required):
@@ -282,7 +281,6 @@ def _load_models() -> dict | None:
     models = {
         "instability": joblib.load(_MODELS_DIR / "instability_model.joblib"),
         "scarcity": joblib.load(_MODELS_DIR / "scarcity_model.joblib"),
-        "migration": joblib.load(_MODELS_DIR / "migration_model.joblib"),
         "norm": json.loads((_MODELS_DIR / "normalization_stats.json").read_text()),
     }
     # Optional: the "typical country today" reference group for explanations
@@ -503,8 +501,8 @@ def predict_country(iso3: str) -> CountryPrediction:
     """Return ML model predictions for one country.
 
     When the trained model files exist (run train_all.py first), uses the
-    Phase 4 models — XGBoost instability, XGBoost scarcity,
-    RandomForest migration — on the most recent panel row for this country
+    Phase 4 models — XGBoost instability and XGBoost scarcity — plus UNHCR's
+    latest refugee count, on the most recent panel row for this country
     and returns is_trained=True.
 
     In CI and environments without the parquet/model files, returns synthetic
@@ -538,7 +536,7 @@ def predict_country(iso3: str) -> CountryPrediction:
             )
         return prediction
 
-    # Real model path — panel and all three model files are present.
+    # Real model path — panel and model files are present.
     country_rows = panel[panel["iso3"] == iso3].sort_values("year")
     if country_rows.empty:
         raise HTTPException(status_code=404, detail=f"Country {iso3} not found")
@@ -547,9 +545,9 @@ def predict_country(iso3: str) -> CountryPrediction:
 
 
 def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryPrediction:
-    """Run the three Phase 4 ML models on the most recent data row for a country.
+    """Run the two Phase 4 ML models and read UNHCR's latest count for a country.
 
-    This function is only called when both the Master Panel and all three trained
+    This function is only called when both the Master Panel and the trained
     model files are present. It handles feature construction, prediction, score
     normalisation, and assembly of the Compound Risk Score.
 
@@ -566,11 +564,16 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
         A CountryPrediction with is_trained=True and scores derived from the
         real ML models rather than synthetic fallback data.
     """
-    from src.models.compound_risk import WEIGHTS
+    from src.models.compound_risk import compute_compound_risk_score
     from src.models.features import add_log_transforms
     from src.models.instability import build_instability_features
-    from src.models.migration import build_migration_features
     from src.models.scarcity import build_scarcity_features
+
+    # UNHCR's latest refugee count, taken before trimming: refugee counts are published
+    # sooner than freshwater data, so the latest count can be newer than the forecast year.
+    reported = country_rows.dropna(subset=["refugee_outflow"])
+    refugees_abroad = float(reported["refugee_outflow"].iloc[-1]) if not reported.empty else None
+    refugees_year = int(reported["year"].iloc[-1]) if not reported.empty else None
 
     # Step 0 — forecast from the year after the last observed data, not from the
     # blank current-year rows (see trim_to_forecast_year for why this matters).
@@ -588,7 +591,6 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
     # preceding years to be present in the DataFrame before they can be computed.
     X_instab = build_instability_features(panel_with_logs)
     X_scarc = build_scarcity_features(panel_with_logs)
-    X_migr = build_migration_features(panel_with_logs)
 
     # Step 3 — predict on the last row only (the most recent year of data).
     # .iloc[[-1]] keeps the result as a single-row DataFrame rather than a Series,
@@ -599,7 +601,7 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
     # The scarcity model predicts log(renewable_freshwater_percap 5 years ahead).
     # A higher predicted value means MORE water — lower scarcity. We invert the
     # normalised scale (1 - ...) so that the scarcity score follows the same
-    # direction as instability and migration: higher score = worse outcome = more risk.
+    # direction as instability and displacement: higher score = worse outcome = more risk.
     scarc_raw = float(models["scarcity"].predict(X_scarc.iloc[[-1]])[0])
     s_min = models["norm"]["scarcity"]["min"]
     s_max = models["norm"]["scarcity"]["max"]
@@ -607,26 +609,28 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
     # The 1e-9 guard prevents division by zero if min == max (degenerate training set).
     scarc_norm = 1.0 - float(np.clip((scarc_raw - s_min) / max(s_max - s_min, 1e-9), 0, 1))
 
-    # Step 5 — normalise the migration score to [0, 1].
-    # The migration model predicts log(refugee_outflow + 1). Higher predicted outflow
-    # = more displacement risk, so no inversion needed — the scale already runs
-    # in the "higher = worse" direction.
-    migr_raw = float(models["migration"].predict(X_migr.iloc[[-1]])[0])
-    m_min = models["norm"]["migration"]["min"]
-    m_max = models["norm"]["migration"]["max"]
-    migr_norm = float(np.clip((migr_raw - m_min) / max(m_max - m_min, 1e-9), 0, 1))
+    # Step 5 — the displacement score: UNHCR's latest count, not a model. No model
+    # (one, three or five years ahead, with water, income, conflict and fragility as
+    # inputs) beat "same as last year" in testing; see docs/METHODOLOGY_NOTES.md. The
+    # count goes on a log scale, 0 refugees = 0 and the largest count on record = 1,
+    # because counts run from dozens to millions. No count means no score (None).
+    if refugees_abroad is None:
+        migr_norm = None
+    else:
+        largest = models["norm"]["displacement"]["largest"]
+        migr_norm = float(np.clip(np.log1p(refugees_abroad) / np.log1p(largest), 0, 1))
 
-    # Step 6 — compute the Compound Risk Score using the weights from compound_risk.py:
-    # scarcity 30%, instability 35%, migration 35%. Multiply by 100 to get a 0-100 scale.
-    # These weights were chosen to reflect that political instability and forced migration
-    # are the most directly observable and policy-relevant consequences of water stress.
+    # Step 6 — the Compound Risk Score: scarcity 30%, instability 35%, displacement
+    # 35% (compound_risk.py), on a 0-100 scale. A missing part is left out and the
+    # other weights scaled up, so "no data" never counts as "no risk".
     crs = round(
-        (
-            WEIGHTS["scarcity"] * scarc_norm
-            + WEIGHTS["instability"] * instab_prob
-            + WEIGHTS["migration"] * migr_norm
-        )
-        * 100.0,
+        float(
+            compute_compound_risk_score(
+                np.array([scarc_norm]),
+                np.array([instab_prob]),
+                np.array([np.nan if migr_norm is None else migr_norm]),
+            )[0]
+        ),
         1,
     )
     latest_year = int(country_rows["year"].max())
@@ -637,13 +641,13 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
         year=latest_year,
         scarcity_score=round(scarc_norm, 4),
         instability_probability=round(instab_prob, 4),
-        migration_score=round(migr_norm, 4),
+        migration_score=None if migr_norm is None else round(migr_norm, 4),
         compound_risk_score=min(crs, 100.0),
-        # The model predicts log(refugees + 1); e^x - 1 turns it back into people.
-        expected_refugees=float(round(np.expm1(migr_raw))),
+        refugees_abroad=refugees_abroad,
+        refugees_year=refugees_year,
         typical_refugees=models["norm"].get("typical", {}).get("refugee_outflow"),
         is_trained=True,
-        drivers=_explain_scores(models, X_scarc, X_instab, X_migr, _unreported(country_rows)),
+        drivers=_explain_scores(models, X_scarc, X_instab, _unreported(country_rows)),
     )
 
 
@@ -665,14 +669,14 @@ def _explain_scores(
     models: dict,
     X_scarc: pd.DataFrame,
     X_instab: pd.DataFrame,
-    X_migr: pd.DataFrame,
     missing: set[str],
 ) -> dict[str, list[dict]]:
-    """The top drivers behind each of the three scores ("Why this score?").
+    """The top drivers behind the two model scores ("Why this score?").
 
     Each model is explained on the same row it predicted from. ``risk_sign`` records
     which way each model's raw output points: the scarcity model predicts freshwater per
-    person, where more means LESS risk (-1); for the other two, more means more risk (1).
+    person, where more means LESS risk (-1); for instability more means more risk (1).
+    Displacement has no drivers: it is UNHCR's count, not a model.
     Typical values come from training (normalization_stats.json, key "typical").
     When training saved a reference group, drivers are measured against it.
     """
@@ -684,7 +688,6 @@ def _explain_scores(
     for name, X, risk_sign in [
         ("scarcity", X_scarc, -1),
         ("instability", X_instab, 1),
-        ("migration", X_migr, 1),
     ]:
         row = X.iloc[[-1]]
         contributions = explain_prediction(models[name], row, background=background.get(name))
