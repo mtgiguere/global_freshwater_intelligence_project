@@ -63,18 +63,23 @@ export function buildRiskIndex(risks: CountryRisk[]): Map<string, number> {
  * @returns RGBA tuple [r, g, b, a] with values 0–255.
  */
 /**
- * The four risk bands, lowest first. One warm hue, light → dark, so magnitude is
- * carried by lightness (readable with colour-vision deficiency) and the warm hue
- * never competes with the blue of the ocean. Validated with the dataviz palette
- * checker as an ordinal ramp against the map's ocean colour (#e8f0f6): monotone
- * lightness, visible steps, light end clears 2:1 contrast.
+ * The four risk bands, lowest first, as a traffic light: green, amber, orange,
+ * dark red. Readers understand green-to-red without thinking about it.
+ *
+ * Adjusted for the 1 in 12 men with red-green colour blindness. In the original
+ * traffic light, green and orange were nearly identical to them (colour-blind
+ * difference dE 2.3; 8 is the target). Here the green leans blue-green and the
+ * red is darker, so every pair stays distinguishable (worst pair dE 9.5, checked
+ * with the dataviz palette validator) and severity also shows as darkness from
+ * amber upward. Labels in the legend and country card carry the band names, so
+ * colour is never the only cue.
  * Used by both the map fill and its legend, so the two cannot drift apart.
  */
 export const RISK_BANDS = [
-  { label: 'Low', range: 'under 30', min: 0, hex: '#c2a08a' },
-  { label: 'Elevated', range: '30–50', min: 30, hex: '#cf7448' },
-  { label: 'High', range: '50–70', min: 50, hex: '#ad3826' },
-  { label: 'Critical', range: '70 and above', min: 70, hex: '#741a1f' },
+  { label: 'Low', range: 'under 30', min: 0, hex: '#3fae7a' },
+  { label: 'Elevated', range: '30–50', min: 30, hex: '#f0c330' },
+  { label: 'High', range: '50–70', min: 50, hex: '#e2742a' },
+  { label: 'Critical', range: '70 and above', min: 70, hex: '#8f1a1f' },
 ] as const
 
 /** Countries without a score: neutral grey (no hue), so it never reads as a band. */

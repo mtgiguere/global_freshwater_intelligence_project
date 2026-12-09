@@ -7,24 +7,31 @@ import { riskColor } from '../riskColors'
 // as Deck.gl layer fill colours.
 //
 // Thresholds (from GlobalWaterAtlas legend, matching Phase 3 CRS bins):
-//   ≥ 70  → Critical  (darkest)
-//   ≥ 50  → High
-//   ≥ 30  → Elevated
-//   < 30  → Low       (lightest)
-// One warm hue, light → dark, validated with the dataviz palette checker.
+//   ≥ 70  → Critical  (dark red)
+//   ≥ 50  → High      (orange)
+//   ≥ 30  → Elevated  (amber)
+//   < 30  → Low       (blue-green)
+// Traffic light, adjusted for colour-blind readers (see riskColors.ts).
 //   undefined → No data (grey, lower alpha so base map shows through)
 // ------------------------------------------------------------
 
 describe('riskColor', () => {
-  it('gets steadily darker as risk rises, so the map reads light (low) to dark (critical)', () => {
-    // One hue, light to dark: magnitude is encoded by lightness, which readers with
-    // colour-vision deficiency can still see. (The old green-to-red traffic light
-    // relied on the red/green pair that colour-blind readers confuse.)
+  it('reads as a traffic light: green for low risk, red for critical', () => {
+    // Green-to-red is understood at a glance. The green leans blue-green so that
+    // red-green colour-blind readers can still tell Low from High (validated with
+    // the dataviz palette checker: worst colour-blind pair dE 9.5, target >= 8).
+    const [lr, lg, lb] = riskColor(20)
+    expect(lg).toBeGreaterThan(lr)
+    expect(lg).toBeGreaterThan(lb)
+    const [cr, cg, cb] = riskColor(75)
+    expect(cr).toBeGreaterThan(cg * 2)
+    expect(cr).toBeGreaterThan(cb * 2)
+  })
+
+  it('gets darker from Elevated to Critical, so severity also shows as lightness', () => {
     const lightness = ([r, g, b]: number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b
-    const bands = [20, 40, 55, 75].map(score => lightness(riskColor(score)))
+    const bands = [40, 55, 75].map(score => lightness(riskColor(score)))
     for (let i = 1; i < bands.length; i++) expect(bands[i]).toBeLessThan(bands[i - 1])
-    const [r, g] = riskColor(20)
-    expect(r).toBeGreaterThan(g)   // warm hue even at the low end, distinct from the blue ocean
   })
 
   it('returns grey with lower alpha when score is undefined (no data)', () => {
