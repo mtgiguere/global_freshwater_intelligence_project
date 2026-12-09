@@ -2,11 +2,11 @@
   "iso3": "IRQ",
   "country_name": "Iraq",
   "year": 2023,
-  "scarcity_score": 0.5125,
-  "instability_probability": 0.1828,
-  "migration_score": 0.8421,
-  "compound_risk_score": 51.2,
-  "expected_refugees": 330605.0,
+  "scarcity_score": 0.5113,
+  "instability_probability": 0.0871,
+  "migration_score": 0.8451,
+  "compound_risk_score": 48.0,
+  "expected_refugees": 332717.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.100055705338782,
+        "contribution": -1.0995482876177085,
         "value": 798.7193080476796,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5520240382387419,
+        "contribution": 0.5673261431977152,
         "value": 44070600.00000007,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.5121941153088119,
-        "value": -11.2403978792799,
-        "typical": -1.9419215410198487
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.5355739922833164,
+        "value": 1.0,
+        "typical": null
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.44081882406666406,
-        "value": 798.7193080476796,
-        "typical": 2488.72708535984
+        "contribution": 0.36666304181388115,
+        "value": -11.2403978792799,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 5.388373422212899,
+        "contribution": 5.406319643054157,
         "value": 287446.0000000002,
         "typical": 752.0
       }

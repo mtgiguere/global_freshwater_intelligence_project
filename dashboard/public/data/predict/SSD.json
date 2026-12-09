@@ -2,11 +2,11 @@
   "iso3": "SSD",
   "country_name": "South Sudan",
   "year": 2016,
-  "scarcity_score": 0.4371,
-  "instability_probability": 0.0888,
-  "migration_score": 0.9297,
-  "compound_risk_score": 48.8,
-  "expected_refugees": 1108497.0,
+  "scarcity_score": 0.437,
+  "instability_probability": 0.1144,
+  "migration_score": 0.929,
+  "compound_risk_score": 49.6,
+  "expected_refugees": 1071939.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,14 +14,14 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": -0.03950055934185002,
+        "contribution": -0.045653899314675075,
         "value": 1080.1471862476503,
         "typical": 6792.13183495565
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": -0.02037294264373486,
+        "contribution": -0.01635484682468814,
         "value": null,
         "typical": 80.6420172046077
       }
@@ -30,30 +30,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.9755939595395466,
+        "contribution": 1.1074759362108306,
         "value": 1080.1471862476503,
         "typical": 6792.13183495565
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.41528436225889886,
+        "contribution": -0.39191615268995517,
         "value": 1.0,
         "typical": null
       },
       {
-        "variable": "population",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.25662569814914604,
-        "value": 11107599.999999994,
-        "typical": 6916100.0
+        "contribution": 0.31088064560142814,
+        "value": 2340.7478923590893,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 6.634936841763556,
+        "contribution": 6.6269906220957635,
         "value": 778721.9999999999,
         "typical": 752.0
       }

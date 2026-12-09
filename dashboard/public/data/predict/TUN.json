@@ -2,11 +2,11 @@
   "iso3": "TUN",
   "country_name": "Tunisia",
   "year": 2023,
-  "scarcity_score": 0.579,
-  "instability_probability": 0.2906,
-  "migration_score": 0.5051,
-  "compound_risk_score": 45.2,
-  "expected_refugees": 3138.0,
+  "scarcity_score": 0.578,
+  "instability_probability": 0.1555,
+  "migration_score": 0.5097,
+  "compound_risk_score": 40.6,
+  "expected_refugees": 3093.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.0237905253505595,
+        "contribution": -2.023787585932205,
         "value": 346.1411328378281,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "freshwater_percap",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.8028781411773526,
-        "value": 346.1411328378281,
-        "typical": 2488.72708535984
+        "contribution": 0.5323643009029911,
+        "value": 12119299.999999996,
+        "typical": 6916100.0
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.6964250802915194,
+        "contribution": -0.5121604929747263,
         "value": 67.767269597131,
         "typical": 80.6420172046077
       },
       {
-        "variable": "population",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6666444285749458,
-        "value": 12119299.999999996,
-        "typical": 6916100.0
+        "contribution": 0.5070160378550645,
+        "value": -18.534278829103226,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.6728043264709413,
+        "contribution": 0.6920818149484694,
         "value": 2691.0000000000005,
         "typical": 752.0
       }

@@ -3,10 +3,10 @@
   "country_name": "South Africa",
   "year": 2023,
   "scarcity_score": 0.5219,
-  "instability_probability": 0.0667,
-  "migration_score": 0.3943,
-  "compound_risk_score": 31.8,
-  "expected_refugees": 678.0,
+  "instability_probability": 0.0514,
+  "migration_score": 0.4033,
+  "compound_risk_score": 31.6,
+  "expected_refugees": 702.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.2338240837843295,
+        "contribution": -1.2438536543504415,
         "value": 718.1972095794038,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.018981504868716,
+        "contribution": 1.0529166907595937,
         "value": 62378399.999999925,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.6486300879513146,
+        "contribution": -0.5836328144592698,
         "value": 6.683783444640161,
         "typical": -1.9419215410198487
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.33880296320276104,
+        "contribution": -0.31194571146857925,
         "value": 69.0860845820772,
         "typical": 80.6420172046077
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.6862483624741436,
+        "contribution": -0.6618253024760634,
         "value": 783.9999999999998,
         "typical": 752.0
       }

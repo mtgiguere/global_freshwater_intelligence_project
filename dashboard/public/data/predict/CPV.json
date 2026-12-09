@@ -2,10 +2,10 @@
   "iso3": "CPV",
   "country_name": "Cabo Verde",
   "year": 2023,
-  "scarcity_score": 0.5359,
-  "instability_probability": 0.0479,
-  "migration_score": 0.1223,
-  "compound_risk_score": 22.0,
+  "scarcity_score": 0.5347,
+  "instability_probability": 0.0298,
+  "migration_score": 0.1343,
+  "compound_risk_score": 21.8,
   "expected_refugees": 15.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.3887083787633672,
+        "contribution": -1.4059281244240083,
         "value": 577.2105721888399,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.8086033969698474,
+        "contribution": -1.0469253994355676,
         "value": 519700.0000000002,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.6081586816345225,
+        "contribution": 0.3573713005096943,
         "value": 3997.76763250653,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.3712021666101646,
-        "value": 0.7494862212373529,
-        "typical": -1.9419215410198487
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.26578823632968124,
+        "value": null,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -4.2970447510434315,
+        "contribution": -4.278819929426536,
         "value": 20.0,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "LTU",
   "country_name": "Lithuania",
   "year": 2023,
-  "scarcity_score": 0.3674,
-  "instability_probability": 0.0179,
-  "migration_score": 0.2397,
-  "compound_risk_score": 20.0,
-  "expected_refugees": 79.0,
+  "scarcity_score": 0.3666,
+  "instability_probability": 0.012,
+  "migration_score": 0.2389,
+  "compound_risk_score": 19.8,
+  "expected_refugees": 70.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.8300171881022834,
+        "contribution": 0.8318127435442693,
         "value": 5459.735510070317,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.923510072362842,
+        "contribution": -0.5555711960492772,
         "value": 2831600.0000000005,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.6098268806171836,
-        "value": -4.026533804210007,
-        "typical": -1.9419215410198487
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.549573174912075,
+        "value": 18884.51525316979,
+        "typical": 6792.13183495565
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.4431322113756323,
-        "value": 5459.735510070317,
-        "typical": 2488.72708535984
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.2954897521948442,
+        "value": -4.026533804210007,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.8081258977018297,
+        "contribution": -2.86526601774618,
         "value": 77.0,
         "typical": 752.0
       }

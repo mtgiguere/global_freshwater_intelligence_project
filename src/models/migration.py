@@ -187,10 +187,11 @@ def build_migration_features(panel: pd.DataFrame) -> pd.DataFrame:
     the lagging step operates on the log-transformed series; applying the lag
     to the raw series and then logging would give different (incorrect) results.
 
-    Missing values in features are filled with 0. See the module docstring for
-    the rationale: zero vs. unreported is a meaningful distinction for the
-    TARGET variable, but for FEATURES, zero-fill is acceptable because most
-    feature variables genuinely are near-zero for peaceful, non-stressed countries.
+    Missing values stay missing: an unreported input is unknown, not zero. Filling
+    safe-water gaps with 0 told the model "nobody has safe water" for most of history
+    (the indicator starts in 2000 and covers about a quarter of country-years). The
+    Random Forest handles gaps natively. The exception is armed conflict: UCDP lists
+    only conflict years, so a blank conflict year means peace and is set to 0.
 
     Args:
         panel: Master Panel DataFrame that has already had log transforms applied
@@ -200,9 +201,11 @@ def build_migration_features(panel: pd.DataFrame) -> pd.DataFrame:
     Returns:
         A DataFrame with one row per (iso3, year) and columns corresponding to
         the subset of ``_FEATURE_COLS`` present after feature construction.
-        All NaN values are filled with 0.
+        Unreported inputs are NaN; conflict gaps are 0 (no conflict).
     """
     p = panel.copy()
+    if "ucdp_conflict_binary" in p.columns:
+        p["ucdp_conflict_binary"] = p["ucdp_conflict_binary"].fillna(0)
     p["log_refugee_outflow"] = np.log(p["refugee_outflow"].clip(lower=0) + 1)
 
     p = add_lag_features(
@@ -224,7 +227,7 @@ def build_migration_features(panel: pd.DataFrame) -> pd.DataFrame:
         windows=[3],
     )
     available = [c for c in _FEATURE_COLS if c in p.columns]
-    return p[available].fillna(0)
+    return p[available]
 
 
 def train_migration_model(

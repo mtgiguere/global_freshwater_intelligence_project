@@ -2,11 +2,11 @@
   "iso3": "HRV",
   "country_name": "Croatia",
   "year": 2023,
-  "scarcity_score": 0.3229,
-  "instability_probability": 0.0141,
-  "migration_score": 0.6121,
-  "compound_risk_score": 31.6,
-  "expected_refugees": 13760.0,
+  "scarcity_score": 0.3223,
+  "instability_probability": 0.0216,
+  "migration_score": 0.6123,
+  "compound_risk_score": 31.9,
+  "expected_refugees": 12935.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.4278499773635849,
+        "contribution": 1.4307543415341024,
         "value": 9777.88129133392,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.4995405088449479,
+        "value": 16618.111187472412,
+        "typical": 6792.13183495565
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.35086824521160453,
+        "value": -16.072683227822385,
+        "typical": -1.9419215410198487
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.6545711742911953,
+        "contribution": -0.3430609270953573,
         "value": 9777.88129133392,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.3911783430777723,
-        "value": 3855600.0000000023,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.38364401377970353,
-        "value": 87.1053503801156,
-        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.2903567093797026,
+        "contribution": 2.305975150465965,
         "value": 17698.000000000007,
         "typical": 752.0
       }

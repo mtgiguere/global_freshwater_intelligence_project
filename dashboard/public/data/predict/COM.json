@@ -2,11 +2,11 @@
   "iso3": "COM",
   "country_name": "Comoros",
   "year": 2023,
-  "scarcity_score": 0.4759,
-  "instability_probability": 0.0427,
-  "migration_score": 0.4534,
-  "compound_risk_score": 31.6,
-  "expected_refugees": 1535.0,
+  "scarcity_score": 0.4748,
+  "instability_probability": 0.0396,
+  "migration_score": 0.4589,
+  "compound_risk_score": 31.7,
+  "expected_refugees": 1523.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5267640330920403,
+        "contribution": -0.5334238386843027,
         "value": 1438.5246491198607,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.2014833613220253,
+        "contribution": -0.9923270617495291,
         "value": 834200.0,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.902034983857011,
+        "contribution": 0.7834113880737277,
         "value": 1368.3741885336003,
         "typical": 6792.13183495565
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.629290931733558,
+        "contribution": -0.34772269672423134,
         "value": 3.1469937065049884,
         "typical": -1.9419215410198487
       }
@@ -46,23 +46,16 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.18744496203958988,
+        "contribution": 0.19901632480323314,
         "value": 1899.9999999999993,
         "typical": 752.0
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.14808857197873293,
+        "contribution": -0.13411221714690327,
         "value": 834200.0,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.05556305256905034,
-        "value": 1368.3741885336003,
-        "typical": 6792.13183495565
       }
     ]
   }

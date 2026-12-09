@@ -2,11 +2,11 @@
   "iso3": "AUT",
   "country_name": "Austria",
   "year": 2023,
-  "scarcity_score": 0.3615,
-  "instability_probability": 0.0406,
-  "migration_score": 0.204,
-  "compound_risk_score": 19.4,
-  "expected_refugees": 48.0,
+  "scarcity_score": 0.3606,
+  "instability_probability": 0.0446,
+  "migration_score": 0.209,
+  "compound_risk_score": 19.7,
+  "expected_refugees": 46.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.9322636689046885,
+        "contribution": 0.9426288903669593,
         "value": 6082.825297607764,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.5870372253021924,
-        "value": 6082.825297607764,
-        "typical": 2488.72708535984
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.4730741322657559,
+        "contribution": -0.6088989622396184,
         "value": 47332.4240357971,
         "typical": 6792.13183495565
       },
       {
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.5161640261406865,
+        "value": 98.8963213683601,
+        "typical": 80.6420172046077
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.43890962082892654,
+        "contribution": 0.3446593904279871,
         "value": -12.58152093790294,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.2409431839967144,
+        "contribution": -3.202573865670711,
         "value": 41.00000000000001,
         "typical": 752.0
       }

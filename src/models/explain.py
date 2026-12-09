@@ -44,8 +44,7 @@ def explain_prediction(
     """Return each input's contribution to the prediction for one row.
 
     Args:
-        model: A fitted tree-based model (scikit-learn GradientBoosting / RandomForest,
-            or XGBoost).
+        model: A fitted tree-based model (XGBoost or scikit-learn RandomForest).
         row: A single-row feature DataFrame, with the columns the model was trained on.
         background: Optional reference group. Without it, contributions are measured
             against the model's average over all its training data (decades of history).
@@ -107,8 +106,8 @@ def describe_drivers(
     ``typical`` maps each variable to its median in the training data (real-world units),
     shown next to the country's own value so the reader can judge it.
 
-    ``missing`` names variables whose latest value was not reported. The model saw a
-    zero-filled 0 for them; the driver shows no value ("no data") rather than that 0.
+    ``missing`` names variables whose latest value was not reported. The driver shows
+    no value ("no data") for them; so does any gap (NaN) in the feature row itself.
     """
     typical = typical or {}
     missing = missing or set()
@@ -138,4 +137,6 @@ def _last_year_value(row: pd.DataFrame, variable: str) -> float | None:
     for feature in row.columns:
         if _variable(feature) == variable and feature.endswith("_lag1"):
             v = float(row[feature].iloc[0])
+            if np.isnan(v):
+                return None  # an unreported input: "no data"
             return float(np.expm1(v)) if feature.startswith("log_") else v

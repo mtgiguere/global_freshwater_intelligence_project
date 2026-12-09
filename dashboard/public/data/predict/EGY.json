@@ -2,11 +2,11 @@
   "iso3": "EGY",
   "country_name": "Egypt",
   "year": 2023,
-  "scarcity_score": 0.8309,
-  "instability_probability": 0.4078,
-  "migration_score": 0.6673,
-  "compound_risk_score": 62.6,
-  "expected_refugees": 29505.0,
+  "scarcity_score": 0.8312,
+  "instability_probability": 0.1397,
+  "migration_score": 0.6683,
+  "compound_risk_score": 53.2,
+  "expected_refugees": 28261.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -5.427021413457841,
+        "contribution": -5.454549497577477,
         "value": 8.879555489452198,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 1.2570737200402071,
-        "value": 8.879555489452198,
-        "typical": 2488.72708535984
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8570217597685406,
+        "contribution": 0.8695903105885372,
         "value": 112618199.99999984,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.6384853552514688,
-        "value": -2.1461756585414635,
-        "typical": -1.9419215410198487
+        "contribution": 0.5969820542456,
+        "value": 8.879555489452198,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.542966419410659,
+        "value": 1.0,
+        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.7452124114707113,
+        "contribution": 2.740078189168125,
         "value": 24389.999999999996,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "PAK",
   "country_name": "Pakistan",
   "year": 2023,
-  "scarcity_score": 0.6104,
-  "instability_probability": 0.3783,
-  "migration_score": 0.7671,
-  "compound_risk_score": 58.4,
-  "expected_refugees": 117264.0,
+  "scarcity_score": 0.6063,
+  "instability_probability": 0.2107,
+  "migration_score": 0.7702,
+  "compound_risk_score": 52.5,
+  "expected_refugees": 117091.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.4563508891851598,
+        "contribution": -2.4087089615774855,
         "value": 225.68670277787996,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.763039248851128,
+        "value": 1.0,
+        "typical": null
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.7337663420219905,
+        "value": 243700700.00000042,
+        "typical": 6916100.0
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.8761756180372322,
+        "contribution": 0.5885299610916991,
         "value": 225.68670277787996,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.7090267326234607,
-        "value": -9.804050446758168,
-        "typical": -1.9419215410198487
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.5801695913786534,
-        "value": 1642.28066974826,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.345571113675833,
+        "contribution": 4.33643119353801,
         "value": 112357.00000000006,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "SLE",
   "country_name": "Sierra Leone",
   "year": 2023,
-  "scarcity_score": 0.2829,
-  "instability_probability": 0.1532,
-  "migration_score": 0.5665,
-  "compound_risk_score": 33.7,
-  "expected_refugees": 7332.0,
+  "scarcity_score": 0.2817,
+  "instability_probability": 0.1645,
+  "migration_score": 0.5733,
+  "compound_risk_score": 34.3,
+  "expected_refugees": 7516.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.095898465494756,
+        "contribution": 2.093957321106809,
         "value": 19331.1261214621,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.7486617453198414,
+        "contribution": 1.150110473515233,
         "value": 1077.0888453850696,
         "typical": 6792.13183495565
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.44024885840510253,
-        "value": 19331.1261214621,
-        "typical": 2488.72708535984
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.3807377279171487,
+        "value": 8276799.999999993,
+        "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.2876734616036993,
-        "value": 10.3259637046209,
-        "typical": 80.6420172046077
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.3160040000884328,
+        "value": 19331.1261214621,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.5976679748296738,
+        "contribution": 1.6744517008960247,
         "value": 6939.000000000003,
         "typical": 752.0
       }

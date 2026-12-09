@@ -2,11 +2,11 @@
   "iso3": "COL",
   "country_name": "Colombia",
   "year": 2023,
-  "scarcity_score": 0.2266,
-  "instability_probability": 0.0857,
-  "migration_score": 0.7591,
-  "compound_risk_score": 36.4,
-  "expected_refugees": 105012.0,
+  "scarcity_score": 0.2254,
+  "instability_probability": 0.0275,
+  "migration_score": 0.7595,
+  "compound_risk_score": 34.3,
+  "expected_refugees": 100882.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.7924024634216043,
+        "contribution": 2.795268931170631,
         "value": 41458.93389192269,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9066381105835899,
+        "contribution": 0.7763300479995087,
         "value": 51737899.99999999,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.3891027462281636,
-        "value": 73.9120370386592,
-        "typical": 80.6420172046077
+        "contribution": -0.5142927228484768,
+        "value": 1.0,
+        "typical": null
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.2663095132086892,
-        "value": 6856.725905053742,
-        "typical": 6792.13183495565
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.4416940916798194,
+        "value": 41458.93389192269,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.31537828695029,
+        "contribution": 4.2995466426387425,
         "value": 109012.0,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "GTM",
   "country_name": "Guatemala",
   "year": 2023,
-  "scarcity_score": 0.3647,
-  "instability_probability": 0.1302,
-  "migration_score": 0.665,
-  "compound_risk_score": 38.8,
-  "expected_refugees": 28591.0,
+  "scarcity_score": 0.3627,
+  "instability_probability": 0.1031,
+  "migration_score": 0.6675,
+  "compound_risk_score": 37.9,
+  "expected_refugees": 27964.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.9197668701066505,
+        "contribution": 0.9275781184112384,
         "value": 6118.374751237917,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,16 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8783788770777755,
+        "contribution": 0.7268853505962761,
         "value": 17847900.000000026,
         "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.5289620174508309,
-        "value": 6118.374751237917,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.2640554375681677,
-        "value": 4385.148911780472,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.883939234353602,
+        "contribution": 2.8979913019016386,
         "value": 30259.000000000007,
         "typical": 752.0
       }

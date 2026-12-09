@@ -20,7 +20,7 @@ It serves three categories of data:
    populated by the R pipeline.
 
 3. Phase 4 ML predictions — forward projections for each country from the three
-   machine learning models (XGBoost instability, GradientBoosting scarcity,
+   machine learning models (XGBoost instability, XGBoost scarcity,
    RandomForest migration) and the Compound Risk Score that combines them. If
    the trained model files are not present (run `uv run python src/models/train_all.py`
    to produce them), the endpoint returns synthetic data with `is_trained=False`
@@ -251,7 +251,7 @@ def _load_models() -> dict | None:
     Once `uv run python src/models/train_all.py` has been run, four files are
     written to data/models/:
       - instability_model.joblib  — XGBoost binary classifier
-      - scarcity_model.joblib     — GradientBoosting regressor
+      - scarcity_model.joblib     — XGBoost regressor
       - migration_model.joblib    — RandomForest regressor
       - normalization_stats.json  — min/max values from the training set, needed
                                     to convert raw model outputs to [0,1] for the
@@ -496,7 +496,7 @@ def predict_country(iso3: str) -> CountryPrediction:
     """Return ML model predictions for one country.
 
     When the trained model files exist (run train_all.py first), uses the
-    Phase 4 models — XGBoost instability, GradientBoosting scarcity,
+    Phase 4 models — XGBoost instability, XGBoost scarcity,
     RandomForest migration — on the most recent panel row for this country
     and returns is_trained=True.
 
@@ -643,8 +643,8 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
 def _unreported(country_rows: pd.DataFrame) -> set[str]:
     """Variables with no reported value in the year the forecast's lag-1 inputs come from.
 
-    The feature builders zero-fill these, so the models saw a 0. "Why this score?"
-    must say "no data" for them rather than show that 0 as if it were real.
+    The models received these as gaps. "Why this score?" says "no data" for them
+    rather than showing a number.
     """
     lag1_year = country_rows[country_rows["year"] == country_rows["year"].max() - 1]
     return {

@@ -194,7 +194,7 @@ const MODELS: Array<{
       work? We replayed history: standing in 2010, 2013, 2016 and 2019 with only the data
       available then, the model forecast every country and was checked against what
       happened next. Given one country that went on to see an onset and one that did not,
-      it ranked the first higher about 71% of the time on average (AUC 0.65–0.76) —
+      it ranked the first higher about 70% of the time on average (AUC 0.64–0.75) —
       modestly better than simply ranking countries by their Fragile States Index (0.68).
       It caught some crises (Syria from 2013) and missed others, including the Arab Spring
       and Myanmar's 2021 coup. Treat it as one signal among several, not a prediction.`,

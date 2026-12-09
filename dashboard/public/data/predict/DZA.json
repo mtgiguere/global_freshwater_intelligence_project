@@ -2,11 +2,11 @@
   "iso3": "DZA",
   "country_name": "Algeria",
   "year": 2023,
-  "scarcity_score": 0.6021,
-  "instability_probability": 0.273,
-  "migration_score": 0.5688,
-  "compound_risk_score": 47.5,
-  "expected_refugees": 7564.0,
+  "scarcity_score": 0.5993,
+  "instability_probability": 0.1406,
+  "migration_score": 0.5719,
+  "compound_risk_score": 42.9,
+  "expected_refugees": 7368.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.3332218108601595,
+        "contribution": -2.303350134869015,
         "value": 247.30971252549298,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9197396185033722,
+        "contribution": 0.9124626357891248,
         "value": 45477399.99999998,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.5944274029205553,
-        "value": -6.064331761835032,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5494622226306819,
+        "contribution": -0.5174723757546599,
         "value": 68.9045097977599,
         "typical": 80.6420172046077
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.4394488986922079,
+        "value": 247.30971252549298,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.6193922103755176,
+        "contribution": 1.679554119668901,
         "value": 7733.999999999999,
         "typical": 752.0
       }

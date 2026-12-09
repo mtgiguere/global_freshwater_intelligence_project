@@ -2,11 +2,11 @@
   "iso3": "HUN",
   "country_name": "Hungary",
   "year": 2023,
-  "scarcity_score": 0.5309,
-  "instability_probability": 0.1943,
-  "migration_score": 0.4001,
-  "compound_risk_score": 36.7,
-  "expected_refugees": 735.0,
+  "scarcity_score": 0.5307,
+  "instability_probability": 0.1542,
+  "migration_score": 0.4081,
+  "compound_risk_score": 35.6,
+  "expected_refugees": 749.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.3960108871989905,
+        "contribution": -1.3908866758797194,
         "value": 624.6698359637832,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9807043056556722,
+        "contribution": 0.676136747202836,
         "value": -13.757388523182234,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.5746840244357009,
-        "value": 624.6698359637832,
-        "typical": 2488.72708535984
+        "contribution": 0.4955082601543836,
+        "value": 99.6589320571195,
+        "typical": 80.6420172046077
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.41756995211937464,
+        "contribution": -0.40729749159305356,
         "value": 16487.79739359441,
         "typical": 6792.13183495565
       }
@@ -46,7 +46,7 @@
       {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5183816134487279,
+        "contribution": -0.49521662734565325,
         "value": 99.6589320571195,
         "typical": 80.6420172046077
       }

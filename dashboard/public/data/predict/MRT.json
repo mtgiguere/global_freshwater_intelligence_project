@@ -2,11 +2,11 @@
   "iso3": "MRT",
   "country_name": "Mauritania",
   "year": 2023,
-  "scarcity_score": 0.6957,
-  "instability_probability": 0.1235,
-  "migration_score": 0.6808,
-  "compound_risk_score": 49.0,
-  "expected_refugees": 35571.0,
+  "scarcity_score": 0.6883,
+  "instability_probability": 0.1866,
+  "migration_score": 0.6838,
+  "compound_risk_score": 51.1,
+  "expected_refugees": 35092.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.5574797833208507,
+        "contribution": -3.4933646684611266,
         "value": 82.04056208450302,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.6716569419659209,
+        "contribution": 0.9599764016619884,
         "value": 1576.7562410730798,
         "typical": 6792.13183495565
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.4910895122479997,
+        "contribution": 0.40088191929244205,
         "value": 82.04056208450302,
         "typical": 2488.72708535984
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.3821741854125867,
-        "value": 0.5143989931155688,
-        "typical": -1.9419215410198487
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.3130494904256193,
+        "value": null,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 3.1003864908963443,
+        "contribution": 3.1221657122857867,
         "value": 36928.00000000002,
         "typical": 752.0
       }

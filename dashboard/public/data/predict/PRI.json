@@ -2,11 +2,11 @@
   "iso3": "PRI",
   "country_name": "Puerto Rico",
   "year": 2023,
-  "scarcity_score": 0.4354,
-  "instability_probability": 0.0058,
-  "migration_score": 0.0376,
-  "compound_risk_score": 14.6,
-  "expected_refugees": 4.0,
+  "scarcity_score": 0.435,
+  "instability_probability": 0.0132,
+  "migration_score": 0.3945,
+  "compound_risk_score": 27.3,
+  "expected_refugees": 620.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,37 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.06968694893312204,
+        "contribution": -0.07571180930657648,
         "value": 2204.8751341945995,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.023103222622676185,
-        "value": 99.3044735579141,
-        "typical": 80.6420172046077
       }
     ],
     "instability": [
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -1.7704999901918927,
+        "contribution": -1.4419129057026294,
         "value": 29643.74089078292,
         "typical": 6792.13183495565
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.6123440546006895,
+        "contribution": 0.8403811307351862,
         "value": 99.3044735579141,
         "typical": 80.6420172046077
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.5748267331230454,
+        "contribution": -0.4110404880484566,
         "value": 3220100.000000001,
         "typical": 6916100.0
       }
@@ -53,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.524822270437144,
+        "contribution": -0.7029218169674277,
         "value": null,
         "typical": 752.0
       }

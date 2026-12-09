@@ -2,11 +2,11 @@
   "iso3": "ERI",
   "country_name": "Eritrea",
   "year": 2012,
-  "scarcity_score": 0.5078,
-  "instability_probability": 0.1846,
-  "migration_score": 0.8271,
-  "compound_risk_score": 50.6,
-  "expected_refugees": 268700.0,
+  "scarcity_score": 0.5073,
+  "instability_probability": 0.1937,
+  "migration_score": 0.8297,
+  "compound_risk_score": 51.0,
+  "expected_refugees": 268142.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9736118238832204,
+        "contribution": -0.9750885169955109,
         "value": 933.8049048102616,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.2105202536529396,
+        "contribution": 1.15208431422594,
         "value": 751.3748997946678,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.35775888173899145,
-        "value": 2.0947952194984945,
-        "typical": -1.9419215410198487
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.4747831896095886,
+        "value": 933.8049048102616,
+        "typical": 2488.72708535984
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.3442458761587477,
-        "value": null,
-        "typical": 80.6420172046077
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.32982780363236086,
+        "value": 2.0947952194984945,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 5.298951580617577,
+        "contribution": 5.3237593032233415,
         "value": 251940.9999999998,
         "typical": 752.0
       }

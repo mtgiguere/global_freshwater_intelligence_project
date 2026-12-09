@@ -3,10 +3,10 @@
   "country_name": "Belarus",
   "year": 2023,
   "scarcity_score": 0.3968,
-  "instability_probability": 0.0497,
-  "migration_score": 0.5778,
-  "compound_risk_score": 33.9,
-  "expected_refugees": 8571.0,
+  "instability_probability": 0.0653,
+  "migration_score": 0.5865,
+  "compound_risk_score": 34.7,
+  "expected_refugees": 9033.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.4476777644782669,
+        "contribution": 0.4442809909782409,
         "value": 3684.4103171724614,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.689606179287075,
+        "contribution": 0.6256394532803097,
         "value": -2.233367060563992,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.34467661682952894,
-        "value": 3684.4103171724614,
-        "typical": 2488.72708535984
+        "contribution": -0.321595394758333,
+        "value": 6206.619096854186,
+        "typical": 6792.13183495565
       },
       {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.2502238400655915,
-        "value": 9228099.99999999,
-        "typical": 6916100.0
+        "variable": "safe_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.3169365138078865,
+        "value": 92.9817487124775,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.852567829247564,
+        "contribution": 1.9059767091087998,
         "value": 11597.999999999998,
         "typical": 752.0
       }

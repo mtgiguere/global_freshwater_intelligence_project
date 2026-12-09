@@ -2,11 +2,11 @@
   "iso3": "SAU",
   "country_name": "Saudi Arabia",
   "year": 2023,
-  "scarcity_score": 0.7083,
-  "instability_probability": 0.0655,
-  "migration_score": 0.4629,
-  "compound_risk_score": 39.7,
-  "expected_refugees": 1750.0,
+  "scarcity_score": 0.6967,
+  "instability_probability": 0.0869,
+  "migration_score": 0.4784,
+  "compound_risk_score": 40.7,
+  "expected_refugees": 1999.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.7688757722473745,
+        "contribution": -3.6491865903336294,
         "value": 74.5915552911147,
         "typical": 2488.72708535984
       }
@@ -23,44 +23,37 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -2.140456656854367,
+        "contribution": -1.6102044085867238,
         "value": 26706.917926066006,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.84778184827941,
-        "value": -12.003070377307964,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.7301958343622391,
+        "contribution": 0.9110348489601166,
         "value": 74.5915552911147,
         "typical": 2488.72708535984
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.7177107359061483,
+        "value": 32175200.00000001,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.2226005967054516,
+        "contribution": 0.29051368792541327,
         "value": 1942.0000000000005,
         "typical": 752.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.10073197150137275,
-        "value": 26706.917926066006,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.08711475264281035,
+        "contribution": 0.08577060003532097,
         "value": null,
         "typical": 80.6420172046077
       }

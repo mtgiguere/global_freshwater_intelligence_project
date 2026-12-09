@@ -2,11 +2,11 @@
   "iso3": "POL",
   "country_name": "Poland",
   "year": 2023,
-  "scarcity_score": 0.4671,
-  "instability_probability": 0.176,
-  "migration_score": 0.4237,
-  "compound_risk_score": 35.0,
-  "expected_refugees": 1018.0,
+  "scarcity_score": 0.466,
+  "instability_probability": 0.164,
+  "migration_score": 0.4341,
+  "compound_risk_score": 34.9,
+  "expected_refugees": 1078.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5056120205998923,
+        "contribution": -0.49649343684815905,
         "value": 1455.66143531096,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.07068012032978,
+        "contribution": 1.2487717991232057,
         "value": 36821700.000000015,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.4184799700160511,
+        "contribution": -0.44887480969104215,
         "value": 17303.644943230014,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.4094717451115139,
-        "value": -9.794019394217468,
-        "typical": -1.9419215410198487
+        "contribution": 0.37109482223408125,
+        "value": 89.7069589138763,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.2627738083526492,
+        "contribution": -0.20983319045044482,
         "value": 971.0,
         "typical": 752.0
       }

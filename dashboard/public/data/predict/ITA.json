@@ -2,11 +2,11 @@
   "iso3": "ITA",
   "country_name": "Italy",
   "year": 2023,
-  "scarcity_score": 0.4096,
-  "instability_probability": 0.1818,
-  "migration_score": 0.3028,
-  "compound_risk_score": 29.2,
-  "expected_refugees": 191.0,
+  "scarcity_score": 0.4097,
+  "instability_probability": 0.0797,
+  "migration_score": 0.3118,
+  "compound_risk_score": 26.0,
+  "expected_refugees": 195.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.2832303816226158,
+        "contribution": 0.27847807060259583,
         "value": 3092.503978781729,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.0941835889287177,
+        "contribution": 1.2801055798507877,
         "value": 59013699.99999999,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.45298830082800123,
+        "contribution": -0.725587295810692,
         "value": 33891.88665262162,
         "typical": 6792.13183495565
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.32347653914184776,
+        "value": -13.17912666591774,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.9203684323094785,
+        "contribution": -1.8823294485546649,
         "value": 151.0,
         "typical": 752.0
       }

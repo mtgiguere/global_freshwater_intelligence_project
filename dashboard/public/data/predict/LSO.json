@@ -2,11 +2,11 @@
   "iso3": "LSO",
   "country_name": "Lesotho",
   "year": 2023,
-  "scarcity_score": 0.4415,
-  "instability_probability": 0.0892,
-  "migration_score": 0.1025,
-  "compound_risk_score": 20.0,
-  "expected_refugees": 11.0,
+  "scarcity_score": 0.441,
+  "instability_probability": 0.0577,
+  "migration_score": 0.0957,
+  "compound_risk_score": 18.6,
+  "expected_refugees": 9.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,14 +14,14 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.06381112966977526,
+        "contribution": -0.07031028984197292,
         "value": 2287.72893692779,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": -0.02890732131902041,
+        "contribution": -0.03795135651727833,
         "value": 967.5192859832498,
         "typical": 6792.13183495565
       }
@@ -30,30 +30,23 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.0457647064159392,
+        "contribution": 1.0291183258086676,
         "value": 967.5192859832498,
         "typical": 6792.13183495565
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.32940121105115394,
+        "contribution": -0.4932758412207477,
         "value": 11.436651013496364,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.30179051837447335,
-        "value": 2287.72893692779,
-        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -4.722597297779284,
+        "contribution": -4.896632202130276,
         "value": 12.0,
         "typical": 752.0
       }

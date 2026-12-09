@@ -2,11 +2,11 @@
   "iso3": "ISR",
   "country_name": "Israel",
   "year": 2022,
-  "scarcity_score": 0.7005,
-  "instability_probability": 0.2362,
-  "migration_score": 0.351,
-  "compound_risk_score": 41.6,
-  "expected_refugees": 372.0,
+  "scarcity_score": 0.6885,
+  "instability_probability": 0.1839,
+  "migration_score": 0.3617,
+  "compound_risk_score": 39.8,
+  "expected_refugees": 392.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.633996491552134,
+        "contribution": -3.5204095565464923,
         "value": 80.0307318010116,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.9473725168092642,
+        "contribution": -0.718820244075032,
         "value": 40804.968980253565,
         "typical": 6792.13183495565
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.8681877443380654,
+        "contribution": 0.7121115847449982,
         "value": 80.0307318010116,
         "typical": 2488.72708535984
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.8200273189984728,
+        "contribution": 0.6327856048583635,
         "value": -6.276655015329043,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.1169611910730601,
+        "contribution": -1.0643054326530546,
         "value": 453.00000000000017,
         "typical": 752.0
       }

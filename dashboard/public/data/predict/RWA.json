@@ -2,11 +2,11 @@
   "iso3": "RWA",
   "country_name": "Rwanda",
   "year": 2023,
-  "scarcity_score": 0.5315,
-  "instability_probability": 0.1578,
-  "migration_score": 0.8398,
-  "compound_risk_score": 50.9,
-  "expected_refugees": 320135.0,
+  "scarcity_score": 0.53,
+  "instability_probability": 0.1145,
+  "migration_score": 0.8426,
+  "compound_risk_score": 49.4,
+  "expected_refugees": 321091.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.2863318767809324,
+        "contribution": -1.2830622510347438,
         "value": 695.9181834630789,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.030466688523593,
+        "contribution": 0.9517033995012752,
         "value": 948.4136869480244,
         "typical": 6792.13183495565
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.6120052806008607,
+        "contribution": -0.4705955580316368,
         "value": 38.24574214882736,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "population",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.36979377344046954,
-        "value": 13650999.999999981,
-        "typical": 6916100.0
+        "contribution": 0.3584753207379254,
+        "value": 695.9181834630789,
+        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 5.3652177342027425,
+        "contribution": 5.397236974537373,
         "value": 249753.0000000002,
         "typical": 752.0
       }

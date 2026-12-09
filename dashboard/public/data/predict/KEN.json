@@ -2,11 +2,11 @@
   "iso3": "KEN",
   "country_name": "Kenya",
   "year": 2023,
-  "scarcity_score": 0.5756,
-  "instability_probability": 0.1735,
-  "migration_score": 0.5702,
-  "compound_risk_score": 43.3,
-  "expected_refugees": 7717.0,
+  "scarcity_score": 0.5748,
+  "instability_probability": 0.0942,
+  "migration_score": 0.5729,
+  "compound_risk_score": 40.6,
+  "expected_refugees": 7475.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.9158209135101059,
+        "contribution": -1.9285375398343876,
         "value": 381.5495116433519,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8084840319838258,
+        "contribution": 0.6280848275317112,
         "value": 54252500.00000006,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.7019252607022645,
+        "contribution": 0.6132903055180213,
         "value": 1747.5319880442798,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.4568952874786919,
-        "value": 6.982093329982301,
-        "typical": -1.9419215410198487
+        "contribution": -0.6037802333803848,
+        "value": 1.0,
+        "typical": null
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.6320112618617713,
+        "contribution": 1.684876760635525,
         "value": 7595.000000000001,
         "typical": 752.0
       }

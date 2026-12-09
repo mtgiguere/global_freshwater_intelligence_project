@@ -3,10 +3,10 @@
   "country_name": "Saint Lucia",
   "year": 2023,
   "scarcity_score": 0.463,
-  "instability_probability": 0.002,
-  "migration_score": 0.2661,
-  "compound_risk_score": 23.3,
-  "expected_refugees": 115.0,
+  "instability_probability": 0.0015,
+  "migration_score": 0.2754,
+  "compound_risk_score": 23.6,
+  "expected_refugees": 117.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.3816906352461592,
+        "contribution": -0.38837044404979676,
         "value": 1678.0306632136508,
         "typical": 2488.72708535984
       }
@@ -23,7 +23,7 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.485146090547787,
+        "contribution": -2.6300004117219213,
         "value": 178799.99999999988,
         "typical": 6916100.0
       }
@@ -32,7 +32,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.3447349577210845,
+        "contribution": -2.3154238190781324,
         "value": 94.0,
         "typical": 752.0
       }

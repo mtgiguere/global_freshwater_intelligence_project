@@ -2,11 +2,11 @@
   "iso3": "BLZ",
   "country_name": "Belize",
   "year": 2023,
-  "scarcity_score": 0.2325,
-  "instability_probability": 0.0213,
-  "migration_score": 0.2191,
-  "compound_risk_score": 15.4,
-  "expected_refugees": 59.0,
+  "scarcity_score": 0.2315,
+  "instability_probability": 0.0141,
+  "migration_score": 0.2243,
+  "compound_risk_score": 15.3,
+  "expected_refugees": 57.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.746093017068124,
+        "contribution": 2.7354937485678055,
         "value": 37891.10899777272,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,14 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.6944947381614475,
+        "contribution": -0.7763314950425411,
         "value": 402700.0000000003,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.4162915098515805,
-        "value": 2.174211451048337,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.17412240160454528,
+        "contribution": -0.4249801928643137,
         "value": 37891.10899777272,
         "typical": 2488.72708535984
       }
@@ -46,7 +39,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.0037722810637204,
+        "contribution": -2.9888823503861204,
         "value": 64.99999999999997,
         "typical": 752.0
       }

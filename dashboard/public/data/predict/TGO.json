@@ -2,11 +2,11 @@
   "iso3": "TGO",
   "country_name": "Togo",
   "year": 2023,
-  "scarcity_score": 0.4869,
-  "instability_probability": 0.2804,
-  "migration_score": 0.5699,
-  "compound_risk_score": 44.4,
-  "expected_refugees": 7684.0,
+  "scarcity_score": 0.4856,
+  "instability_probability": 0.1435,
+  "migration_score": 0.5762,
+  "compound_risk_score": 39.8,
+  "expected_refugees": 7821.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.6667988811400573,
+        "contribution": -0.6652316426308517,
         "value": 1265.1629782948596,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.1374871878678094,
+        "contribution": 0.9604645753244404,
         "value": 861.5080108030538,
         "typical": 6792.13183495565
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.42659053845156447,
-        "value": 18.06233339254739,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "safe_water_access_pct",
         "effect": "raises",
-        "contribution": 0.4204516115248407,
+        "contribution": 0.5539642956265015,
         "value": 19.8775201063187,
         "typical": 80.6420172046077
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.4645497155751218,
+        "value": 18.06233339254739,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.6445198464207351,
+        "contribution": 1.7175689898245037,
         "value": 7870.999999999994,
         "typical": 752.0
       }

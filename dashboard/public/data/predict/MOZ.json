@@ -2,11 +2,11 @@
   "iso3": "MOZ",
   "country_name": "Mozambique",
   "year": 2023,
-  "scarcity_score": 0.4196,
-  "instability_probability": 0.1372,
-  "migration_score": 0.2662,
-  "compound_risk_score": 26.7,
-  "expected_refugees": 115.0,
+  "scarcity_score": 0.4199,
+  "instability_probability": 0.0783,
+  "migration_score": 0.2795,
+  "compound_risk_score": 25.1,
+  "expected_refugees": 124.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.24510586130279988,
+        "contribution": 0.23427435590821918,
         "value": 3071.387936016899,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.8080686617945321,
+        "contribution": 0.9821761983027681,
         "value": 596.0588894614659,
         "typical": 6792.13183495565
       },
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.3305290415979107,
-        "value": 32656199.999999996,
-        "typical": 6916100.0
-      },
-      {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.2415794025343348,
+        "contribution": -0.586151426685974,
         "value": 1.0,
         "typical": null
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.3870722569141071,
+        "value": 32656199.999999996,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.5157309550466014,
+        "contribution": -2.432537581846118,
         "value": 109.00000000000004,
         "typical": 752.0
       }

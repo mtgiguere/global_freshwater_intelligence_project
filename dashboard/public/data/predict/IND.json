@@ -2,11 +2,11 @@
   "iso3": "IND",
   "country_name": "India",
   "year": 2023,
-  "scarcity_score": 0.4911,
-  "instability_probability": 0.0855,
-  "migration_score": 0.645,
-  "compound_risk_score": 40.3,
-  "expected_refugees": 21690.0,
+  "scarcity_score": 0.4914,
+  "instability_probability": 0.0727,
+  "migration_score": 0.6492,
+  "compound_risk_score": 40.0,
+  "expected_refugees": 21651.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.8504510129859773,
+        "contribution": -0.8514016626476041,
         "value": 1014.4355639972596,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.7920990953294677,
+        "value": 1425423200.0000024,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.7010932793165557,
+        "value": 1.0,
+        "typical": null
+      },
+      {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.8168208353943192,
+        "contribution": -0.47087129861458377,
         "value": 73.0266809621397,
         "typical": 80.6420172046077
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.4576861286498024,
-        "value": 1014.4355639972596,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.4052419287763769,
-        "value": 2098.2112447615004,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.5549334320239723,
+        "contribution": 2.57755879195407,
         "value": 20827.999999999993,
         "typical": 752.0
       }

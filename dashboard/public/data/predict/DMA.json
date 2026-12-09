@@ -2,11 +2,11 @@
   "iso3": "DMA",
   "country_name": "Dominica",
   "year": 2023,
-  "scarcity_score": 0.4157,
-  "instability_probability": 0.0041,
-  "migration_score": 0.2188,
-  "compound_risk_score": 20.3,
-  "expected_refugees": 59.0,
+  "scarcity_score": 0.4151,
+  "instability_probability": 0.0027,
+  "migration_score": 0.2238,
+  "compound_risk_score": 20.4,
+  "expected_refugees": 56.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.1950053964881954,
+        "contribution": 0.23680634393145736,
         "value": 2992.8470954418876,
         "typical": 2488.72708535984
       }
@@ -23,7 +23,7 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.2632977976111577,
+        "contribution": -2.323835912407885,
         "value": 66800.00000000004,
         "typical": 6916100.0
       }
@@ -32,7 +32,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.9912363044824453,
+        "contribution": -2.9880883065471426,
         "value": 56.999999999999986,
         "typical": 752.0
       }

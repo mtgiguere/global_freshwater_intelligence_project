@@ -3,10 +3,10 @@
   "country_name": "Serbia",
   "year": 2023,
   "scarcity_score": 0.4765,
-  "instability_probability": 0.0542,
-  "migration_score": 0.6635,
-  "compound_risk_score": 39.4,
-  "expected_refugees": 27999.0,
+  "instability_probability": 0.0463,
+  "migration_score": 0.6653,
+  "compound_risk_score": 39.2,
+  "expected_refugees": 27120.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.651634171753958,
+        "contribution": -0.6507701513579922,
         "value": 1261.4696278717101,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6294454306783155,
+        "contribution": 0.5110837154777255,
         "value": -13.765116214666476,
         "typical": -1.9419215410198487
       },
       {
         "variable": "safe_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.6000233035799465,
+        "contribution": -0.27844130381745347,
         "value": 74.901299487962,
         "typical": 80.6420172046077
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.1876918645791011,
-        "value": 1261.4696278717101,
-        "typical": 2488.72708535984
+        "contribution": -0.2694642592457239,
+        "value": 7862.95387364846,
+        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.892969780098647,
+        "contribution": 2.907154172733426,
         "value": 30676.99999999999,
         "typical": 752.0
       }

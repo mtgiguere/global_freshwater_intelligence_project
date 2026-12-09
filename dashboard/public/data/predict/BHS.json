@@ -2,11 +2,11 @@
   "iso3": "BHS",
   "country_name": "Bahamas",
   "year": 2023,
-  "scarcity_score": 0.458,
-  "instability_probability": 0.0051,
-  "migration_score": 0.3987,
+  "scarcity_score": 0.457,
+  "instability_probability": 0.0038,
+  "migration_score": 0.4003,
   "compound_risk_score": 27.9,
-  "expected_refugees": 721.0,
+  "expected_refugees": 672.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.31740920732514494,
+        "contribution": -0.32787369064082666,
         "value": 1760.8379576292095,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.9687944390351185,
-        "value": 397499.99999999994,
-        "typical": 6916100.0
-      },
-      {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.9601120874765912,
+        "contribution": -1.1441223076055758,
         "value": 32186.457503923724,
         "typical": 6792.13183495565
       },
       {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.8656921508780215,
+        "value": 397499.99999999994,
+        "typical": 6916100.0
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.3568914549064357,
+        "contribution": -0.36058210302755467,
         "value": 4.1279008259027306,
         "typical": -1.9419215410198487
       }
@@ -46,16 +46,9 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.48208382446318865,
+        "contribution": -0.5090073996130378,
         "value": 781.0000000000001,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.1328200812661089,
-        "value": 397499.99999999994,
-        "typical": 6916100.0
       }
     ]
   }

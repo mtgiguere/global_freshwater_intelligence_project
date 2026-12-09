@@ -2,11 +2,11 @@
   "iso3": "LKA",
   "country_name": "Sri Lanka",
   "year": 2023,
-  "scarcity_score": 0.4313,
-  "instability_probability": 0.1582,
-  "migration_score": 0.7738,
-  "compound_risk_score": 45.6,
-  "expected_refugees": 128553.0,
+  "scarcity_score": 0.4302,
+  "instability_probability": 0.1243,
+  "migration_score": 0.7754,
+  "compound_risk_score": 44.4,
+  "expected_refugees": 125784.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,53 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.020550600251226566,
+        "contribution": 0.019145809907586225,
         "value": 2380.41567106983,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": 0.015595291904010083,
+        "contribution": 0.015789182267844808,
         "value": 4033.14561476298,
         "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": -0.007937919790324486,
-        "value": 47.1047618375178,
-        "typical": 80.6420172046077
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8638908250897657,
+        "contribution": 0.8000526866363361,
         "value": 22180999.999999993,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.44967101620248284,
+        "contribution": 0.3174289872162626,
         "value": 4033.14561476298,
         "typical": 6792.13183495565
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.274490520368854,
-        "value": 2380.41567106983,
-        "typical": 2488.72708535984
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.486152118220925,
+        "contribution": 4.478212959244847,
         "value": 148144.0000000001,
         "typical": 752.0
       }

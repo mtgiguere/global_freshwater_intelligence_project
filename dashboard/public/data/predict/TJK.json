@@ -2,11 +2,11 @@
   "iso3": "TJK",
   "country_name": "Tajikistan",
   "year": 2023,
-  "scarcity_score": 0.3648,
-  "instability_probability": 0.037,
-  "migration_score": 0.5058,
-  "compound_risk_score": 29.9,
-  "expected_refugees": 3168.0,
+  "scarcity_score": 0.364,
+  "instability_probability": 0.1289,
+  "migration_score": 0.5104,
+  "compound_risk_score": 33.3,
+  "expected_refugees": 3125.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.9192253444441667,
+        "contribution": 0.9232716469423213,
         "value": 6232.431388747955,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.6872093488404062,
-        "value": 64.9174409445842,
-        "typical": 80.6420172046077
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.6787320530720171,
-        "value": 6232.431388747955,
-        "typical": 2488.72708535984
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.8538088680824149,
+        "value": 1325.7554529084905,
+        "typical": 6792.13183495565
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.48785794055613224,
+        "contribution": 0.6857683323413949,
         "value": 10182199.999999989,
         "typical": 6916100.0
+      },
+      {
+        "variable": "safe_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.3290462179725728,
+        "value": 64.9174409445842,
+        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 0.6757020794972778,
+        "contribution": 0.6951802264340222,
         "value": 2951.0000000000005,
         "typical": 752.0
       }

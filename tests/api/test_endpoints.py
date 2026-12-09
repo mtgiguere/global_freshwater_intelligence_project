@@ -230,7 +230,7 @@ def test_predict_country_is_trained_true_when_models_loaded():
     fake_instability = MagicMock()
     fake_instability.predict_proba.return_value = np.array([[0.1, 0.9]])
 
-    # Scarcity model: GBR — returns predicted log(freshwater_percap)
+    # Scarcity model: XGBoost regressor — returns predicted log(freshwater_percap)
     fake_scarcity = MagicMock()
     fake_scarcity.predict.return_value = np.array([6.5])
 
@@ -437,7 +437,7 @@ def test_predict_country_explains_against_todays_countries_when_available():
 
 
 def test_predict_country_driver_shows_no_value_for_an_unreported_input():
-    """Sudan has no safe-water data, so the model saw a zero-filled 0. Its driver must
+    """Sudan has no safe-water data, so the model received a gap. Its driver must
     show no value ("no data"), not "0% safe water access"."""
     panel = _panel_with_empty_recent_years()
     panel["safe_water_access_pct"] = np.nan

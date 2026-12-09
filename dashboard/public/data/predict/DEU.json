@@ -2,11 +2,11 @@
   "iso3": "DEU",
   "country_name": "Germany",
   "year": 2023,
-  "scarcity_score": 0.473,
-  "instability_probability": 0.0755,
-  "migration_score": 0.2997,
-  "compound_risk_score": 27.3,
-  "expected_refugees": 183.0,
+  "scarcity_score": 0.4724,
+  "instability_probability": 0.0512,
+  "migration_score": 0.3104,
+  "compound_risk_score": 26.8,
+  "expected_refugees": 191.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5802536216371846,
+        "contribution": -0.5807094405592761,
         "value": 1286.4007376582504,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.9971938685904024,
-        "value": 44817.13163313887,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9356915306614246,
+        "contribution": 1.0679289622197394,
         "value": 83177800.00000006,
         "typical": 6916100.0
       },
       {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.6984708771842998,
+        "value": 44817.13163313887,
+        "typical": 6792.13183495565
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.45499510899477175,
+        "contribution": 0.3434697568506817,
         "value": -11.25193378415654,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.8503156742919236,
+        "contribution": -1.7898424418549985,
         "value": 162.0,
         "typical": 752.0
       }
