@@ -70,3 +70,16 @@ export const numericToIso3: Record<string, string> = {
   '704': 'VNM', '887': 'YEM', '894': 'ZMB', '716': 'ZWE', '275': 'PSE',
   '336': 'VAT', '352': 'ISL', '690': 'SYC',
 }
+
+/**
+ * Alpha-3 code for a world-map feature ID, or undefined if unknown.
+ *
+ * The map file writes IDs as zero-padded strings ("076" for Brazil), while the
+ * table above is keyed without padding ("76"). Converting through a number makes
+ * both spellings agree. Before this, every country with a code below 100 —
+ * Afghanistan, Australia, Brazil, Argentina, Algeria and others — showed as "no data".
+ */
+export function iso3FromMapId(id: string | number | undefined): string | undefined {
+  if (id === undefined) return undefined
+  return numericToIso3[String(Number(id))]
+}
