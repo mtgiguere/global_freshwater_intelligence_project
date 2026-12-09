@@ -15,7 +15,7 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 217 Python tests · 63 frontend tests · 92.6% coverage.**
+**All five phases complete and deployed. 238 Python tests · 66 frontend tests · 94.5% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
@@ -87,7 +87,7 @@ All endpoints have a synthetic CI fallback — the API works without the real pa
 |-------|---------|
 | `GlobalWaterAtlas` | Deck.gl MapView (flat Mercator) + GeoJsonLayer, CRS colour bins, country click, `wrapLongitude: true` |
 | `OutcomesExplorer` | H1–H7 findings-first layout, country spotlight, stats in expandable |
-| `CountryDeepDive` | Recharts LineChart (4 metrics), cancellation pattern |
+| `CountryDeepDive` | Recharts LineChart (4 metrics), cancellation pattern, sharp jumps ringed and named with an event (`src/pipeline/events.py`: UCDP conflicts + worldwide events) |
 | `MLFutures` | `/predict` endpoint or static JSON, score bars, `is_trained` warning banner |
 
 Note: `HypothesisDetail` was planned but not built — hypothesis scatter content lives in `OutcomesExplorer`.
@@ -296,7 +296,7 @@ gfip/
   notebooks/      # Jupyter EDA and analysis notebooks
   src/
     ingest/       # One module per data source — complete
-    pipeline/     # master_panel.py + validate.py + assemble.py — complete
+    pipeline/     # master_panel.py + validate.py + assemble.py + events.py — complete
     models/       # ML training & evaluation (Phase 4)
     api/          # FastAPI application (Phase 4)
   dashboard/      # React + TypeScript (Phase 5)

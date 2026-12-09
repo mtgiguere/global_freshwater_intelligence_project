@@ -255,6 +255,29 @@ Where rows skip years (training drops rows with no target), "last year" could be
 They now look up the calendar year and leave a gap when it is missing. The water
 scarcity and instability results did not change.
 
+## Event Labels on the Country History Charts (December 2026)
+
+A sharp one-year jump in a history line is ringed and named with an event recorded at
+the same time (`src/pipeline/events.py`). Matching dates is not proof of a cause, and
+the page says so.
+
+**What counts as a sharp jump**, in plain units: life expectancy falling 1.5 years or
+more; income per person falling 10% or more; the Fragile States Index rising 4 points or
+more; freshwater per person moving 5% or more either way (it moves suddenly only when
+people flee or return). Only the bad direction is labelled, so a recovery is never tied
+to a war. Changes across a missing year do not count.
+
+**Which event is named**, biggest first: a UCDP conflict that became a war, or began as
+one (1,000+ battle deaths a year), in the same year or the year before; then a worldwide
+event in its own years (global financial crisis 2009, COVID-19 2020-2021); then a minor
+conflict starting (25-999 deaths). Minor conflicts rank below worldwide events because
+UCDP lists some under a government fighting abroad: without this, the US's 2020 fall in
+life expectancy was pinned on its conflict with al-Qaida.
+
+**Coverage:** 222 labels in 108 countries from 1990. Natural disasters and epidemics
+other than COVID-19 (the Haiti earthquake, Ebola) are not yet named: ReliefWeb's
+disasters API now requires an approved app name, which GFIP has requested.
+
 ## H1, H2, H3, H5 Measure Population Growth, Not Changing Water
 
 AQUASTAT's total renewable water resources is a long-term average, fixed for each

@@ -94,6 +94,25 @@ export interface TimeSeriesPoint {
  * the last AQUASTAT/World Bank update). Years with no data at all for a country are
  * omitted entirely.
  */
+/**
+ * A sharp jump in one history line, named with an event at the same time (a conflict
+ * starting, a worldwide crisis). Built by src/pipeline/events.py. Matching dates is not
+ * proof of a cause, and the sentence says "at the same time as".
+ */
+export interface EventLabel {
+  /** The line that jumped, e.g. "life_expectancy". */
+  metric: string;
+  year: number;
+  /** A few words, e.g. "War began". */
+  label: string;
+  /** The full sentence naming the event. */
+  sentence: string;
+  /** Who records the event, e.g. "UCDP". */
+  source: string;
+  /** The source's page for the event. */
+  url: string;
+}
+
 export interface CountryDetail {
   /** ISO 3166-1 alpha-3 country code. */
   iso3: string;
@@ -101,6 +120,8 @@ export interface CountryDetail {
   country_name: string;
   /** Year-by-year observations from the Master Panel, sorted ascending by year. */
   timeseries: TimeSeriesPoint[];
+  /** Sharp jumps in the charted lines, each named with an event at the same time. */
+  events?: EventLabel[];
 }
 
 /**

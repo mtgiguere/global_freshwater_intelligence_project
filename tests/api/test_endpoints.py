@@ -552,3 +552,41 @@ def test_predict_country_gives_the_typical_countrys_refugees_for_comparison():
         data = client.get("/api/v1/predict/MEX").json()
 
     assert data["typical_refugees"] == 752.0
+
+
+def test_country_detail_labels_a_sharp_jump_with_the_event_at_the_same_time():
+    """The history chart marks Syria's 2011 fall in life expectancy with the civil war
+    UCDP records as beginning that year."""
+    panel = pd.DataFrame(
+        {"iso3": "SYR", "year": [2009, 2010, 2011], "life_expectancy": [72.0, 72.2, 70.2]}
+    )
+    conflicts = pd.DataFrame(
+        [
+            {
+                "iso3": "SYR",
+                "year": 2011,
+                "kind": "began",
+                "description": "fighting between the government and Syrian insurgents",
+                "url": "https://ucdp.uu.se/conflict/299",
+            }
+        ]
+    )
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_conflict_events", return_value=conflicts),
+    ):
+        events = client.get("/api/v1/country/SYR").json()["events"]
+    assert [(e["metric"], e["year"], e["label"], e["source"]) for e in events] == [
+        ("life_expectancy", 2011, "Conflict began", "UCDP")
+    ]
+
+
+def test_country_detail_names_worldwide_events_without_the_conflict_table():
+    """On a fresh clone the conflict table is absent; COVID-19 can still be named."""
+    panel = pd.DataFrame({"iso3": "NAM", "year": [2020, 2021], "life_expectancy": [62.0, 59.3]})
+    with (
+        patch("src.api.main._load_panel", return_value=panel),
+        patch("src.api.main._load_conflict_events", return_value=None),
+    ):
+        events = client.get("/api/v1/country/NAM").json()["events"]
+    assert [(e["year"], e["label"]) for e in events] == [(2021, "COVID-19")]
