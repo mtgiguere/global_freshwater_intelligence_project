@@ -6,6 +6,8 @@
   "instability_probability": 0.0982,
   "migration_score": 0.6146,
   "compound_risk_score": 37.0,
+  "expected_refugees": 14261.0,
+  "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [

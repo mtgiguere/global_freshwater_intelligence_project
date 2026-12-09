@@ -632,6 +632,9 @@ def _run_models(iso3: str, country_rows: pd.DataFrame, models: dict) -> CountryP
         instability_probability=round(instab_prob, 4),
         migration_score=round(migr_norm, 4),
         compound_risk_score=min(crs, 100.0),
+        # The model predicts log(refugees + 1); e^x - 1 turns it back into people.
+        expected_refugees=float(round(np.expm1(migr_raw))),
+        typical_refugees=models["norm"].get("typical", {}).get("refugee_outflow"),
         is_trained=True,
         drivers=_explain_scores(models, X_scarc, X_instab, X_migr, _unreported(country_rows)),
     )

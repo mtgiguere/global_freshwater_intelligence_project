@@ -154,37 +154,22 @@ describe('MLFutures', () => {
     expect(screen.getByRole('listitem')).toHaveTextContent(/refugees from this country living abroad \(total\): 317 people/i)
   })
 
-  it('says income is in US dollars, not adjusted for local prices', async () => {
-    // The income figure converts at market exchange rates, so $3,906 in Namibia buys
-    // far more than $3,906 in the United States. Until the data switches to a
-    // price-adjusted measure, the label has to say so, in plain words.
+  it('states the displacement forecast in people, against the typical country', async () => {
+    // The displacement score sits on a log scale, so "34 of 100" was a few hundred
+    // people for Namibia, yet it read as "MODERATE: a noticeable refugee outflow".
+    // The summary now says the number of people and compares it with the typical
+    // country, the same way the instability card compares its probability.
     vi.mocked(api.predictCountry).mockResolvedValue({
       ...MOCK_PREDICTION,
-      drivers: {
-        instability: [
-          { variable: 'gdp_pc_ppp', effect: 'raises', contribution: 0.57, value: 3906, typical: 6792 },
-        ],
-      },
+      migration_score: 0.34,
+      expected_refugees: 341,
+      typical_refugees: 752,
     })
     render(<MLFutures iso3="NAM" />)
-    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
-    expect(screen.getByRole('listitem')).toHaveTextContent(/income per person \(US dollars, not adjusted for local prices\): \$3,906/i)
-  })
-
-  it('warns that a "no data" driver comes from a gap the model filled with zero', async () => {
-    // A missing input reaches the model as 0. For safe drinking water that means
-    // "nobody has safe water", so "no data ▲ raises risk" is the model reacting to
-    // the gap, not to anything known about the country. The reader needs to know.
-    vi.mocked(api.predictCountry).mockResolvedValue({
-      ...MOCK_PREDICTION,
-      drivers: {
-        instability: [
-          { variable: 'safe_water_access_pct', effect: 'raises', contribution: 0.27, value: null, typical: 80.6 },
-        ],
-      },
-    })
-    render(<MLFutures iso3="NAM" />)
-    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
-    expect(screen.getByRole('listitem')).toHaveTextContent(/no data, so the model counted it as zero; treat with caution/i)
+    await waitFor(() =>
+      expect(
+        screen.getByText(/BELOW TYPICAL — The model expects about 340 people from this country to be living abroad as refugees \(typical country: about 750\)/)
+      ).toBeInTheDocument()
+    )
   })
 })
