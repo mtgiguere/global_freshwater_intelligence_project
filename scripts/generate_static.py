@@ -87,6 +87,13 @@ def main() -> None:
     iso3_list = sorted(c["iso3"] for c in risks)
     print(f"Generating {len(iso3_list)} country files (detail + predict)…\n")
 
+    # Start from empty folders. A country that leaves the map (for example because a
+    # source stopped reporting it) would otherwise keep its old files, and the site
+    # would still show a stale forecast for it when someone searches for it.
+    for folder in ("country", "predict"):
+        for old in (OUTPUT / folder).glob("*.json"):
+            old.unlink()
+
     detail_ok = predict_ok = 0
     for iso3 in iso3_list:
         # Country historical time-series

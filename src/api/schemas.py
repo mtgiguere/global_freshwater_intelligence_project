@@ -198,10 +198,11 @@ class HypothesisResult(BaseModel):
     an association, not proof of cause.
 
     The `beta` coefficient tells us the SIZE of the relationship, not just
-    whether it exists. A beta of 0.47 on log(freshwater per capita) → log(GDP)
-    means: doubling freshwater per capita is associated with a 47% higher GDP per
-    capita. Within a country, though, freshwater per capita changes only through
-    population, so for H1, H2, H3 and H5 this is a population-growth effect.
+    whether it exists. A beta of 0.31 on log(freshwater per capita) → log(GDP)
+    means: doubling freshwater per capita is associated with about 24% higher GDP
+    per capita (2 to the power 0.31 is 1.24). Within a country, though, freshwater
+    per capita changes only through population, so for H1, H2, H3 and H5 this is a
+    population-growth effect.
     """
 
     id: str = Field(..., description="Hypothesis identifier: H1, H2, H3 ... H7 (or H4b)")

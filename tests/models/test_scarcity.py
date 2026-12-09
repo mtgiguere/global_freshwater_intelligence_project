@@ -36,7 +36,7 @@ def _make_declining_panel(n_countries: int = 5, n_years: int = 20) -> pd.DataFra
                     "log_gdp_pc_ppp": 7.0 + j * 0.03,
                     "log_population": 17.0 + j * 0.01,
                     "grace_lwe_anomaly_cm": -j * 0.1,
-                    "safe_water_access_pct": 70.0 + j * 0.5,
+                    "basic_water_access_pct": 70.0 + j * 0.5,
                 }
             )
     return pd.DataFrame(rows)
@@ -110,9 +110,9 @@ def test_build_scarcity_features_leave_unreported_inputs_missing_not_zero():
     """A gap in safe-water or groundwater data is unknown, not zero. Zero-filling told
     the model "nobody has safe water" for most of history (see build_instability_features)."""
     panel = _make_declining_panel()
-    panel["safe_water_access_pct"] = np.nan
+    panel["basic_water_access_pct"] = np.nan
     X = build_scarcity_features(panel)
-    assert X["safe_water_access_pct_lag1"].isna().all()
+    assert X["basic_water_access_pct_lag1"].isna().all()
 
 
 # ---------------------------------------------------------------------------

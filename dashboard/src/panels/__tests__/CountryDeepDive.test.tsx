@@ -61,7 +61,7 @@ describe('CountryDeepDive', () => {
     )
     // Each chart has its own <h3> section heading — distinct from table <th> cells.
     expect(screen.getByRole('heading', { name: /freshwater per capita/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /gdp per capita/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /income per person/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /life expectancy/i })).toBeInTheDocument()
   })
 
@@ -74,5 +74,15 @@ describe('CountryDeepDive', () => {
       expect(screen.getByRole('heading', { name: /afghanistan/i })).toBeInTheDocument()
     )
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+  })
+  it('labels the income chart as income adjusted for local prices', async () => {
+    // The series is World Bank GDP per person adjusted for what money buys locally,
+    // in constant 2021 prices. The old caption said "2015 USD", which it no longer is.
+    vi.mocked(api.countryDetail).mockResolvedValue(MOCK_DETAIL)
+    render(<CountryDeepDive iso3="AFG" />)
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: /income per person/i })).toBeInTheDocument()
+    )
+    expect(screen.getByText(/adjusted for local prices/i)).toBeInTheDocument()
   })
 })

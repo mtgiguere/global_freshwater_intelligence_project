@@ -58,7 +58,7 @@ interface HypothesisVars {
 /**
  * Maps each hypothesis ID to the timeseries fields available for the country spotlight.
  *
- * Not every hypothesis variable is in the API timeseries (e.g., safe_water_access_pct,
+ * Not every hypothesis variable is in the API timeseries (e.g., basic_water_access_pct,
  * refugee_outflow, and grace_lwe_anomaly_cm are not exposed). Where a variable is
  * missing, the spotlight shows only what is available.
  */
@@ -67,7 +67,7 @@ const HYPOTHESIS_VARS: Record<string, HypothesisVars> = {
     exposureField: "renewable_freshwater_percap",
     exposureLabel: "Freshwater / capita (m³/yr)",
     outcomeField: "gdp_pc_ppp",
-    outcomeLabel: "GDP / capita (USD)",
+    outcomeLabel: "Income per person (adjusted for local prices)",
   },
   H2: {
     exposureField: "renewable_freshwater_percap",
@@ -96,7 +96,7 @@ const HYPOTHESIS_VARS: Record<string, HypothesisVars> = {
   H6: {},
   H7: {
     outcomeField: "gdp_pc_ppp",
-    outcomeLabel: "GDP / capita (USD)",
+    outcomeLabel: "Income per person (adjusted for local prices)",
   },
 };
 
@@ -146,10 +146,11 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       manufacturing, and healthy workers. As a population grows on a fixed water supply,
       each person has less to work with. This hypothesis asks: within the same country,
       as water per person falls, does income per person fall behind?`,
-    insight: `Yes, strongly (p=0.0000035, nearly 10,000 country-years): countries where
-      water per person fell faster — because their populations grew faster — saw lower
-      income per person than the global trend. A halving of water per person goes with
-      roughly 47% lower GDP per person. What this cannot tell us is whether water is the
+    insight: `Yes (p=0.012, about 5,700 country-years from 1990, when income adjusted for
+      local prices begins): countries where water per person fell faster — because their
+      populations grew faster — saw lower income per person than the global trend. A
+      halving of water per person goes with roughly 20% lower income per person. What
+      this cannot tell us is whether water is the
       reason: faster population growth affects income in many ways, and part of the
       link is arithmetic, since GDP per person also divides by population.`,
     limitation: `AQUASTAT's renewable freshwater figure is a long-term average:
@@ -166,7 +167,7 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       provide safe water lose legitimacy. This hypothesis asks whether fragility rises
       as water per person falls within a country.`,
     insight: `Within the same country, a halving of water per person — driven by
-      population growth — goes with an FSI about 11 points higher (more fragile;
+      population growth — goes with an FSI about 8 points higher (more fragile;
       p=0.004, 2,902 country-years). The FSI global average is around 65. This fits the
       idea that pressure on a fixed water supply strains states, but population growth
       strains them in other ways too, so the result cannot isolate water.`,
@@ -193,15 +194,17 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
     why: `Safe drinking water and sanitation directly prevent waterborne disease — the
       leading cause of death in low-income countries. Cholera, typhoid, and diarrhoeal
       illness are transmitted almost exclusively through contaminated water. Extending
-      safe water access should therefore increase life expectancy directly (fewer
+      drinking water access should therefore increase life expectancy directly (fewer
       deaths from waterborne disease) and indirectly (healthier workers, higher
       productivity, more investment in children's education).`,
-    insight: `Every additional percentage point of safe water access is associated with
-      0.078 additional years of life expectancy. Going from 50% to 100% safe water
-      access is associated with nearly 4 extra years of life. With 3,567 observations
-      and p=0.00093, this is one of the clearest findings in the project. It is an
-      association: countries that expand safe water often improve health care,
-      income and sanitation at the same time, which also lengthen lives.`,
+    insight: `Water access here means drinking water from a protected source (piped, a
+      borehole, a protected well) within a 30-minute round trip. Every additional
+      percentage point of the population with that access is associated with 0.18 more
+      years of life expectancy: going from 50% to 100% goes with about 9 extra years.
+      With 4,770 observations and p below 0.001, this is one of the clearest findings
+      in the project. It is an association, and the size shows why: countries that
+      bring water to more people usually improve health care, income and sanitation at
+      the same time, and those lengthen lives too.`,
   },
   H4b: {
     why: `Children under 5 are the most vulnerable to waterborne disease. Their immune
@@ -209,14 +212,13 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       diarrhoeal illness, and they receive a higher dose of pathogens relative to
       body weight. The under-5 mortality rate (U5MR) is therefore the single most
       sensitive indicator of water and sanitation quality in a population. This
-      hypothesis tests whether expanding safe water access visibly reduces child deaths.`,
-    insight: `Each percentage-point improvement in safe water access is associated with
-      0.65 fewer deaths per 1,000 live births. At a typical U5MR of 35 (global
-      average for lower-middle income countries), that is roughly a 2% reduction
-      per percentage point of water access. The result is highly significant
-      (p=0.00036, n=3,369). As with H4, this is an association: improvements in
-      water access tend to arrive alongside other improvements that also save
-      children's lives.`,
+      hypothesis tests whether expanding drinking water access visibly reduces child deaths.`,
+    insight: `Each percentage-point improvement in drinking water access is associated
+      with 1.8 fewer deaths per 1,000 live births. The result is highly significant
+      (p below 0.001, n=4,538). As with H4, this is an association: improvements in
+      water access tend to arrive alongside vaccination, health clinics and higher
+      incomes, which also save children's lives, so the number is larger than water
+      alone could explain.`,
   },
   H5: {
     why: `Water scarcity can force people to flee through several channels: drought and
@@ -224,8 +226,8 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       direct displacement; and economic collapse pushes people toward countries with
       better opportunities. This hypothesis asks whether, within a country, more
       refugees leave as water per person falls.`,
-    insight: `Not statistically significant (p=0.159). The direction fits the theory
-      (β = -0.929: less water per person, more refugees), but the result could
+    insight: `Not statistically significant (p=0.135). The direction fits the theory
+      (β = -0.898: less water per person, more refugees), but the result could
       plausibly be chance. Most variation in refugee flows follows political violence,
       and many water-scarce countries see displacement inside their borders rather
       than across them, which this data does not count.`,
@@ -236,18 +238,18 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       often missing for the countries most likely to be affected.`,
   },
   H6: {
-    why: `Access to safe water is a basic service. When governments extend that service
+    why: `Access to drinking water is a basic service. When governments extend that service
       universally, several inequality-reducing mechanisms activate: poor households
       no longer spend a disproportionate share of income on water (the "water poverty
       trap"); healthier poor populations participate more in the formal economy; and
       governments willing to invest in universal water access tend to invest in other
       equalising public goods too. This hypothesis asks whether the Gini coefficient
       (0=perfect equality, 100=complete inequality) falls as water access rises.`,
-    insight: `Each percentage-point increase in safe water access is associated with a
-      0.10-point fall in the Gini coefficient. The direction fits the theory, but the
-      result is not statistically significant (p=0.113): it could plausibly be
-      chance. With only 1,520 observations (Gini data is sparse for low-income
-      countries), there is not enough evidence either way.`,
+    insight: `Each percentage-point increase in drinking water access is associated with
+      a 0.05-point fall in the Gini coefficient. The direction fits the theory, but the
+      result is not statistically significant (p=0.44): it could easily be chance.
+      With only 1,797 observations (Gini data is sparse for low-income countries),
+      there is not enough evidence either way.`,
     limitation: `Gini data has significant coverage gaps, particularly for the
       countries with the most to gain from water investment.`,
   },
@@ -259,13 +261,13 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       country started in 2005, do countries that depleted their aquifers faster end
       up with a lower GDP in 2020 than we would have predicted? The expected sign
       is negative: faster depletion → worse economic trajectory.`,
-    insight: `Statistically significant (β = -0.030, p = 0.041). Countries depleting their groundwater
+    insight: `Statistically significant (β = -0.030, p = 0.037). Countries depleting their groundwater
       faster end up economically worse off than their starting point would predict.
       The small coefficient reflects the log-log scale — in absolute terms, the
       effect is economically meaningful for countries highly dependent on aquifer
       irrigation (e.g. northern India, the Saharan states, the US High Plains).
       Unlike H1–H3 and H5, this uses water storage that really does change from
-      year to year. With only 159 countries (GRACE data begins in 2002) and p close
+      year to year. With only 156 countries (GRACE data begins in 2002) and p close
       to 0.05, it should be treated as promising rather than settled.`,
     limitation: `GRACE cannot distinguish groundwater loss from soil moisture or
       ice-sheet changes at the country level. The depletion rate estimate captures

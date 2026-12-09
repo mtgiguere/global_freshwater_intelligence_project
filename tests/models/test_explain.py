@@ -64,7 +64,7 @@ def test_drivers_are_the_strongest_few_strongest_first_in_either_direction():
         {
             "log_gdp_pc_ppp_lag1": -0.9,
             "log_population_lag1": 0.5,
-            "safe_water_access_pct_lag1": 0.05,
+            "basic_water_access_pct_lag1": 0.05,
             "grace_lwe_anomaly_cm_lag1": 0.7,
         }
     )
@@ -113,17 +113,19 @@ def test_driver_value_is_empty_when_the_input_was_missing_not_zero():
     """A variable the API lists as unreported gets no value ("no data"), whatever
     number the feature row holds: showing "safe water access: 0%" for a country with
     no data would be false."""
-    contributions = pd.Series({"safe_water_access_pct_lag1": 0.3})
-    row = pd.DataFrame([{"safe_water_access_pct_lag1": 0.0}])
-    driver = describe_drivers(contributions, row, risk_sign=1, missing={"safe_water_access_pct"})[0]
+    contributions = pd.Series({"basic_water_access_pct_lag1": 0.3})
+    row = pd.DataFrame([{"basic_water_access_pct_lag1": 0.0}])
+    driver = describe_drivers(contributions, row, risk_sign=1, missing={"basic_water_access_pct"})[
+        0
+    ]
     assert driver["value"] is None
 
 
 def test_driver_value_is_empty_when_the_feature_row_holds_a_gap():
     """Models now receive unreported inputs as gaps (NaN), not zeros. A gap has no
     value to show, and NaN is not valid JSON, so the driver says "no data" (None)."""
-    contributions = pd.Series({"safe_water_access_pct_lag1": 0.3})
-    row = pd.DataFrame([{"safe_water_access_pct_lag1": np.nan}])
+    contributions = pd.Series({"basic_water_access_pct_lag1": 0.3})
+    row = pd.DataFrame([{"basic_water_access_pct_lag1": np.nan}])
     driver = describe_drivers(contributions, row, risk_sign=1)[0]
     assert driver["value"] is None
 
@@ -140,7 +142,7 @@ def test_drivers_too_small_to_matter_are_left_out():
         {
             "log_freshwater_percap_lag1": 0.104,
             "log_gdp_pc_ppp_lag1": -0.017,
-            "safe_water_access_pct_lag1": 0.016,
+            "basic_water_access_pct_lag1": 0.016,
         }
     )
     row = pd.DataFrame([dict.fromkeys(contributions.index, 1.0)])

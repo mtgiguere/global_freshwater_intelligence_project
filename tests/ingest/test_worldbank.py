@@ -117,7 +117,7 @@ def test_load_worldbank_safe_water_is_the_basic_measure_most_countries_report():
         '"Namibia","NAM","Basic drinking water","SH.H2O.BASW.ZS","86.0"\n'
     )
     result = load_worldbank(io.StringIO(csv))
-    assert result.loc[result["iso3"] == "NAM", "safe_water_access_pct"].iloc[0] == 86.0
+    assert result.loc[result["iso3"] == "NAM", "basic_water_access_pct"].iloc[0] == 86.0
 
 
 def test_load_worldbank_drops_regional_totals_that_are_not_countries():

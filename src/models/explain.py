@@ -31,7 +31,7 @@ VARIABLE_SOURCES = {
     "freshwater_percap": "renewable_freshwater_percap",
     "gdp_pc_ppp": "gdp_pc_ppp",
     "population": "population",
-    "safe_water_access_pct": "safe_water_access_pct",
+    "basic_water_access_pct": "basic_water_access_pct",
     "grace_lwe_anomaly_cm": "grace_lwe_anomaly_cm",
     "fsi_score": "fsi_score",
     "refugee_outflow": "refugee_outflow",

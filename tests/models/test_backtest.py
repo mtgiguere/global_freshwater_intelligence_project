@@ -37,7 +37,7 @@ def _panel(n_years: int = 20) -> pd.DataFrame:
                     "log_freshwater_percap": 7.0 + 0.01 * i,
                     "log_gdp_pc_ppp": 8.0,
                     "log_population": 16.0,
-                    "safe_water_access_pct": 80.0,
+                    "basic_water_access_pct": 80.0,
                     "grace_lwe_anomaly_cm": 0.0,
                 }
             )

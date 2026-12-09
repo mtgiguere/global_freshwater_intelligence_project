@@ -2,7 +2,7 @@
  * Panel 3 — Country Deep Dive
  *
  * Time-series panel showing historical trends for a selected country across four
- * dimensions: renewable freshwater per capita, GDP per capita (PPP), life
+ * dimensions: renewable freshwater per capita, income per person (GDP per capita, adjusted for local prices), life
  * expectancy, and FSI fragility score. Each metric gets its own line chart so a
  * reader can focus on one relationship at a time without being overwhelmed by a
  * multi-axis overlay.
@@ -60,8 +60,8 @@ const CHARTS: {
   },
   {
     key: 'gdp_pc_ppp',
-    heading: 'GDP per capita',
-    unit: '2015 USD',
+    heading: 'Income per person',
+    unit: 'US dollars a year, adjusted for local prices (2021 prices)',
     color: '#2e7d32',
   },
   {

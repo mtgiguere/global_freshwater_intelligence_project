@@ -100,8 +100,9 @@ from src.models.features import add_lag_features, add_rolling_features
 #         snapshot would miss (especially important in arid regions where
 #         aquifer recharge is negligible).
 #
-#   safe_water_access_pct_lag1
-#       — Percentage of the population with access to safe drinking water.
+#   basic_water_access_pct_lag1
+#       — Percentage of the population with basic drinking water: a protected
+#         source within a 30-minute round trip (WHO/UNICEF JMP).
 #         A proxy for infrastructure investment and institutional water management
 #         capacity. Countries with high access are better at converting
 #         available water into usable supply, buffering the per-capita metric.
@@ -114,7 +115,7 @@ _FEATURE_COLS = [
     "log_population_lag1",
     "grace_lwe_anomaly_cm_lag1",
     "grace_lwe_anomaly_cm_roll3_mean",
-    "safe_water_access_pct_lag1",
+    "basic_water_access_pct_lag1",
 ]
 
 
@@ -181,9 +182,9 @@ def build_scarcity_features(panel: pd.DataFrame) -> pd.DataFrame:
     rolling versions of the variable are included as features — these represent
     information that was genuinely available before the prediction year.
 
-    Missing values stay missing: an unreported input is unknown, not zero. Safe-water
+    Missing values stay missing: an unreported input is unknown, not zero. Drinking-water
     access starts in 2000 and GRACE groundwater in 2002, so zero-filling told the model
-    "no safe water, no groundwater change" for most of history. The model (XGBoost)
+    "no drinking water, no groundwater change" for most of history. The model (XGBoost)
     learns from the training data where missing values should go at each split.
 
     Args:
@@ -203,7 +204,7 @@ def build_scarcity_features(panel: pd.DataFrame) -> pd.DataFrame:
             "log_gdp_pc_ppp",
             "log_population",
             "grace_lwe_anomaly_cm",
-            "safe_water_access_pct",
+            "basic_water_access_pct",
         ],
         lags=[1, 2, 3],
     )

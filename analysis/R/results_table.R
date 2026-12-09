@@ -18,22 +18,22 @@ build_results_table <- function(panel, output_path = NULL) {
       panel, "ucdp_conflict_binary", "log_freshwater_percap"
     ),
     "H4: Life exp." = fit_twoway_fe(
-      panel, "life_expectancy", "safe_water_access_pct", "log_gdp_pc_ppp"
+      panel, "life_expectancy", "basic_water_access_pct", "log_gdp_pc_ppp"
     ),
     "H4b: U5MR" = fit_twoway_fe(
-      panel, "u5mr", "safe_water_access_pct", "log_gdp_pc_ppp"
+      panel, "u5mr", "basic_water_access_pct", "log_gdp_pc_ppp"
     ),
     "H5: log(Refugees)" = fit_twoway_fe(
       panel, "log_refugee_outflow", "log_freshwater_percap", "log_gdp_pc_ppp"
     ),
     "H6: Gini" = fit_twoway_fe(
-      panel, "gini", "safe_water_access_pct", "log_gdp_pc_ppp"
+      panel, "gini", "basic_water_access_pct", "log_gdp_pc_ppp"
     )
   )
 
   coef_map <- c(
     "log_freshwater_percap" = "log(Freshwater per capita)",
-    "safe_water_access_pct" = "Safe water access (%)",
+    "basic_water_access_pct" = "Basic drinking water access (%)",
     "log_gdp_pc_ppp"        = "log(GDP per capita)"
   )
 
