@@ -2,11 +2,11 @@
   "iso3": "LBR",
   "country_name": "Liberia",
   "year": 2023,
-  "scarcity_score": 0.2375,
-  "instability_probability": 0.1137,
-  "migration_score": 0.5625,
-  "compound_risk_score": 30.8,
-  "expected_refugees": 6461.0,
+  "scarcity_score": 0.2364,
+  "instability_probability": 0.0829,
+  "migration_score": 0.5658,
+  "compound_risk_score": 29.8,
+  "expected_refugees": 6712.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.6933545537212376,
+        "contribution": 2.7748871872816014,
         "value": 37221.116134721095,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,30 @@
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 1.196871112975641,
-        "value": 638.005183858289,
-        "typical": 6792.13183495565
+        "contribution": 0.5226148240111069,
+        "value": 1578.9983706917503,
+        "typical": 18882.561069959702
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.3769931705878116,
+        "value": 77.5249138658914,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "population",
         "effect": "lowers",
-        "contribution": -0.5045137192410766,
-        "value": 37221.116134721095,
-        "typical": 2488.72708535984
+        "contribution": -0.24301677872485017,
+        "value": 5373299.999999996,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.5867151291109622,
+        "contribution": 1.2396307510696352,
         "value": 5156.0,
         "typical": 752.0
       }

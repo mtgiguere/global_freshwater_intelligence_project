@@ -2,11 +2,11 @@
   "iso3": "COG",
   "country_name": "Congo",
   "year": 2023,
-  "scarcity_score": 0.2366,
-  "instability_probability": 0.0467,
-  "migration_score": 0.614,
-  "compound_risk_score": 30.2,
-  "expected_refugees": 13249.0,
+  "scarcity_score": 0.2339,
+  "instability_probability": 0.02,
+  "migration_score": 0.6135,
+  "compound_risk_score": 29.2,
+  "expected_refugees": 13075.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.689928828558886,
+        "contribution": 2.7660275267273757,
         "value": 36784.78448755812,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.823047655634,
-        "value": 1686.0023439138504,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5569377094818628,
+        "contribution": -0.6680131621615146,
         "value": 8.650717387933438,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "population",
         "effect": "lowers",
-        "contribution": -0.39166381570743397,
-        "value": 36784.78448755812,
-        "typical": 2488.72708535984
+        "contribution": -0.35137489267566707,
+        "value": 6035100.000000001,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.25107342870905996,
+        "value": 6205.105041403398,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.1202738219685853,
+        "contribution": 1.756444280836731,
         "value": 13331.000000000011,
         "typical": 752.0
       }

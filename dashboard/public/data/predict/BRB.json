@@ -2,11 +2,11 @@
   "iso3": "BRB",
   "country_name": "Barbados",
   "year": 2023,
-  "scarcity_score": 0.5932,
-  "instability_probability": 0.0011,
-  "migration_score": 0.3204,
-  "compound_risk_score": 29.0,
-  "expected_refugees": 220.0,
+  "scarcity_score": 0.589,
+  "instability_probability": 0.0009,
+  "migration_score": 0.3267,
+  "compound_risk_score": 29.1,
+  "expected_refugees": 237.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.201652111557632,
+        "contribution": -2.111012176434524,
         "value": 283.36840017285505,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,23 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.176387427019654,
+        "contribution": -2.698539179434883,
         "value": 282299.99999999977,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -1.2265287342610827,
-        "value": 20472.94940486469,
-        "typical": 6792.13183495565
+        "contribution": -0.7024300237616989,
+        "value": 99.1150666283904,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.6648529689200222,
+        "contribution": -1.9744319150503724,
         "value": 230.99999999999997,
         "typical": 752.0
       }

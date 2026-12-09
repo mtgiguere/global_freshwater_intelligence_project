@@ -2,11 +2,11 @@
   "iso3": "GUY",
   "country_name": "Guyana",
   "year": 2023,
-  "scarcity_score": 0.0812,
-  "instability_probability": 0.0109,
-  "migration_score": 0.3036,
-  "compound_risk_score": 13.4,
-  "expected_refugees": 174.0,
+  "scarcity_score": 0.0816,
+  "instability_probability": 0.0034,
+  "migration_score": 0.3002,
+  "compound_risk_score": 13.1,
+  "expected_refugees": 163.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 4.76920227219508,
+        "contribution": 4.811129260946182,
         "value": 293316.8783781651,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,23 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.8816374472563621,
+        "contribution": -1.999680998622498,
         "value": 821600.0000000002,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.4426975292577117,
-        "value": 293316.8783781651,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.3954918801120948,
-        "value": 17365.333642864185,
-        "typical": 6792.13183495565
+        "contribution": -0.5364433388310136,
+        "value": 20.405366065487833,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.967897878657095,
+        "contribution": -2.375399594148621,
         "value": 249.9999999999999,
         "typical": 752.0
       }

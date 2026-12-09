@@ -3,10 +3,10 @@
   "country_name": "Chile",
   "year": 2023,
   "scarcity_score": 0.2179,
-  "instability_probability": 0.0802,
-  "migration_score": 0.4543,
+  "instability_probability": 0.0763,
+  "migration_score": 0.4557,
   "compound_risk_score": 25.2,
-  "expected_refugees": 1428.0,
+  "expected_refugees": 1441.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.8826778551710417,
+        "contribution": 2.9441588480536303,
         "value": 45261.51335270902,
         "typical": 2488.72708535984
       }
@@ -23,46 +23,32 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9146428396707051,
+        "contribution": 0.7878873898525489,
         "value": 19552999.99999998,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.490054789778369,
-        "value": 45261.51335270902,
-        "typical": 2488.72708535984
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3327179681099369,
+        "contribution": 0.6098631608419237,
         "value": -33.68680062543585,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.5942465024342528,
+        "value": 98.8839274081625,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
-        "effect": "raises",
-        "contribution": 0.05209635007195175,
+        "effect": "lowers",
+        "contribution": -0.2939271952956915,
         "value": 1499.9999999999998,
         "typical": 752.0
-      },
-      {
-        "variable": "fsi_score",
-        "effect": "raises",
-        "contribution": 0.029052561002317817,
-        "value": 43.2,
-        "typical": 68.19999999999999
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.027816882132319733,
-        "value": 19552999.99999998,
-        "typical": 6916100.0
       }
     ]
   }

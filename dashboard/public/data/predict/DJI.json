@@ -2,11 +2,11 @@
   "iso3": "DJI",
   "country_name": "Djibouti",
   "year": 2023,
-  "scarcity_score": 0.6007,
-  "instability_probability": 0.0927,
-  "migration_score": 0.4561,
-  "compound_risk_score": 37.2,
-  "expected_refugees": 1464.0,
+  "scarcity_score": 0.5989,
+  "instability_probability": 0.0125,
+  "migration_score": 0.4566,
+  "compound_risk_score": 34.4,
+  "expected_refugees": 1459.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,23 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.285473681784988,
+        "contribution": -2.1833005125467024,
         "value": 263.82996686295587,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.6704505440130014,
-        "value": 263.82996686295587,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.504275941898959,
-        "value": 2959.7867301126807,
-        "typical": 6792.13183495565
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -1.2245980467373738,
+        "value": 1137100.0000000007,
+        "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.440552292210632,
+        "contribution": -0.7365740121796261,
         "value": 3.954872583936726,
         "typical": -1.9419215410198487
       }
@@ -45,24 +38,17 @@
     "migration": [
       {
         "variable": "refugee_outflow",
-        "effect": "raises",
-        "contribution": 0.14347818463109432,
+        "effect": "lowers",
+        "contribution": -0.21047744262963533,
         "value": 1706.0000000000005,
         "typical": 752.0
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.12548464889638125,
+        "contribution": -0.11165308711468241,
         "value": 1137100.0000000007,
         "typical": 6916100.0
-      },
-      {
-        "variable": "fsi_score",
-        "effect": "raises",
-        "contribution": 0.04805562321795151,
-        "value": 81.3,
-        "typical": 68.19999999999999
       }
     ]
   }

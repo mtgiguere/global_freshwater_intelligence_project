@@ -2,11 +2,11 @@
   "iso3": "EST",
   "country_name": "Estonia",
   "year": 2023,
-  "scarcity_score": 0.3256,
-  "instability_probability": 0.0045,
-  "migration_score": 0.2191,
+  "scarcity_score": 0.3241,
+  "instability_probability": 0.0046,
+  "migration_score": 0.2193,
   "compound_risk_score": 17.6,
-  "expected_refugees": 53.0,
+  "expected_refugees": 52.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.4241035880418167,
+        "contribution": 1.4942304089910612,
         "value": 9422.911538803712,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,16 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.3057810009425157,
+        "contribution": -1.8891640932482552,
         "value": 1348799.9999999993,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -1.0625851930235513,
-        "value": 21023.29949372461,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.3903061407516361,
-        "value": -2.4739560867633075,
-        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.9818899836437778,
+        "contribution": -3.378155144536868,
         "value": 45.0,
         "typical": 752.0
       }

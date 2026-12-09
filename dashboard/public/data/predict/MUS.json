@@ -2,42 +2,49 @@
   "iso3": "MUS",
   "country_name": "Mauritius",
   "year": 2023,
-  "scarcity_score": 0.439,
-  "instability_probability": 0.0061,
-  "migration_score": 0.3174,
-  "compound_risk_score": 24.5,
-  "expected_refugees": 211.0,
+  "scarcity_score": 0.4349,
+  "instability_probability": 0.0024,
+  "migration_score": 0.3223,
+  "compound_risk_score": 24.4,
+  "expected_refugees": 222.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
-        "variable": "freshwater_percap",
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.021576994157330772,
+        "value": 25005.066614572283,
+        "typical": 18882.561069959702
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.015403138223482528,
+        "value": 99.8780672728138,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "population",
         "effect": "raises",
-        "contribution": -0.08220818754567517,
-        "value": 2178.97020489924,
-        "typical": 2488.72708535984
+        "contribution": -0.006640820012726181,
+        "value": 1262500.0,
+        "typical": 6916100.0
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.0930433618533426,
+        "contribution": -1.786051733941422,
         "value": 1262500.0,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.569490218724095,
-        "value": 10688.438311272193,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.3701584596090834,
+        "contribution": -0.5389497781143291,
         "value": 4.247028919899282,
         "typical": -1.9419215410198487
       }
@@ -46,7 +53,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.6860647680610419,
+        "contribution": -1.966816824413836,
         "value": 207.99999999999997,
         "typical": 752.0
       }

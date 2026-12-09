@@ -2,11 +2,11 @@
   "iso3": "IRL",
   "country_name": "Ireland",
   "year": 2023,
-  "scarcity_score": 0.3273,
-  "instability_probability": 0.0632,
-  "migration_score": 0.1093,
-  "compound_risk_score": 15.9,
-  "expected_refugees": 11.0,
+  "scarcity_score": 0.3243,
+  "instability_probability": 0.0344,
+  "migration_score": 0.1163,
+  "compound_risk_score": 15.0,
+  "expected_refugees": 12.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.451189466777323,
+        "contribution": 1.491614764402675,
         "value": 9399.873696390985,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6075790833047359,
+        "contribution": 0.468591108743276,
         "value": -3.303034660315793,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.31757420005349557,
-        "value": 95.1339726452281,
-        "typical": 80.6420172046077
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.42012530659063485,
+        "value": 5212800.000000003,
+        "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.2702235517837107,
+        "contribution": -0.2850395153765567,
         "value": 9399.873696390985,
         "typical": 2488.72708535984
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -4.617238903103862,
+        "contribution": -4.9021961295837535,
         "value": 12.999999999999996,
         "typical": 752.0
       }

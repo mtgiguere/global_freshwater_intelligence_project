@@ -2,11 +2,11 @@
   "iso3": "BTN",
   "country_name": "Bhutan",
   "year": 2023,
-  "scarcity_score": 0.1596,
-  "instability_probability": 0.0195,
-  "migration_score": 0.5475,
-  "compound_risk_score": 24.6,
-  "expected_refugees": 5241.0,
+  "scarcity_score": 0.1582,
+  "instability_probability": 0.0066,
+  "migration_score": 0.5576,
+  "compound_risk_score": 24.5,
+  "expected_refugees": 5987.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.6888584775489472,
+        "contribution": 3.759997650128935,
         "value": 99882.95766243151,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,23 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.3725525965774432,
+        "contribution": -2.0270263718481876,
         "value": 780899.9999999999,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.4729685475502629,
-        "value": 3349.7330963279915,
-        "typical": 6792.13183495565
+        "contribution": 0.6314193203765899,
+        "value": -32.21342210005541,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.6150920907966793,
+        "contribution": 1.338697417192161,
         "value": 6687.999999999998,
         "typical": 752.0
       }

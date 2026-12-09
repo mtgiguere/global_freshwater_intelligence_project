@@ -2,11 +2,11 @@
   "iso3": "MEX",
   "country_name": "Mexico",
   "year": 2023,
-  "scarcity_score": 0.4081,
-  "instability_probability": 0.1123,
-  "migration_score": 0.6223,
-  "compound_risk_score": 38.0,
-  "expected_refugees": 14871.0,
+  "scarcity_score": 0.4068,
+  "instability_probability": 0.305,
+  "migration_score": 0.6295,
+  "compound_risk_score": 44.9,
+  "expected_refugees": 16349.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.3080381366141409,
+        "contribution": 0.3781278008819209,
         "value": 3180.079991374438,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,23 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.232566647460917,
+        "contribution": 1.9593551920325263,
         "value": 128613100.00000009,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.36890983151941326,
-        "value": 10013.247923614295,
-        "typical": 6792.13183495565
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.5712126909667858,
+        "value": -8.81896108216991,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.3133028985559942,
+        "contribution": 2.0705822557397187,
         "value": 17635.0,
         "typical": 752.0
       }

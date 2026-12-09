@@ -2,10 +2,10 @@
   "iso3": "LUX",
   "country_name": "Luxembourg",
   "year": 2023,
-  "scarcity_score": 0.471,
-  "instability_probability": 0.0276,
-  "migration_score": 0.0439,
-  "compound_risk_score": 16.6,
+  "scarcity_score": 0.4682,
+  "instability_probability": 0.0448,
+  "migration_score": 0.0455,
+  "compound_risk_score": 17.2,
   "expected_refugees": 4.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.4461966556980769,
+        "contribution": -0.40863576128438583,
         "value": 1531.1520541170398,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.9602361047954764,
+        "contribution": -0.7219277039985172,
         "value": 653100.0000000003,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.8166551303202868,
-        "value": 99.6457366440271,
-        "typical": 80.6420172046077
+        "contribution": 0.6303275266068522,
+        "value": -10.03902730890099,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.5414082442614017,
-        "value": 107467.18708263706,
-        "typical": 6792.13183495565
+        "contribution": -0.3721573321323376,
+        "value": 132570.83227262594,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.299042277659755,
+        "contribution": -5.686104597505182,
         "value": 5.0,
         "typical": 752.0
       }

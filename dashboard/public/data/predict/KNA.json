@@ -2,10 +2,10 @@
   "iso3": "KNA",
   "country_name": "Saint Kitts and Nevis",
   "year": 2023,
-  "scarcity_score": 0.5504,
-  "instability_probability": 0.0012,
-  "migration_score": 0.0432,
-  "compound_risk_score": 18.1,
+  "scarcity_score": 0.5479,
+  "instability_probability": 0.002,
+  "migration_score": 0.043,
+  "compound_risk_score": 18.0,
   "expected_refugees": 4.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.512035748056769,
+        "contribution": -1.4413542287232848,
         "value": 513.819606499818,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,16 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.984020177051425,
+        "contribution": -2.324714040356048,
         "value": 46699.999999999985,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -1.2976556451538637,
-        "value": 21050.758653728983,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -4.6303837285912595,
+        "contribution": -4.996370389665244,
         "value": 22.0,
         "typical": 752.0
       }

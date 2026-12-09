@@ -2,10 +2,10 @@
   "iso3": "AUT",
   "country_name": "Austria",
   "year": 2023,
-  "scarcity_score": 0.3606,
-  "instability_probability": 0.0446,
-  "migration_score": 0.209,
-  "compound_risk_score": 19.7,
+  "scarcity_score": 0.3588,
+  "instability_probability": 0.0338,
+  "migration_score": 0.2105,
+  "compound_risk_score": 19.3,
   "expected_refugees": 46.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.9426288903669593,
+        "contribution": 1.0153600485178866,
         "value": 6082.825297607764,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.6088989622396184,
-        "value": 47332.4240357971,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.5161640261406865,
-        "value": 98.8963213683601,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3446593904279871,
-        "value": -12.58152093790294,
+        "contribution": 0.5578040669867187,
+        "value": -12.581520937902939,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.5549198970489669,
+        "value": 6082.825297607764,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.38681750575080515,
+        "value": 65694.45915014684,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.202573865670711,
+        "contribution": -3.5634456343017518,
         "value": 41.00000000000001,
         "typical": 752.0
       }

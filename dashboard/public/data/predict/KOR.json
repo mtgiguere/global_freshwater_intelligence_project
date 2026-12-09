@@ -2,11 +2,11 @@
   "iso3": "KOR",
   "country_name": "Korea, Republic of",
   "year": 2023,
-  "scarcity_score": 0.4775,
-  "instability_probability": 0.1885,
-  "migration_score": 0.3057,
-  "compound_risk_score": 31.6,
-  "expected_refugees": 179.0,
+  "scarcity_score": 0.4757,
+  "instability_probability": 0.0488,
+  "migration_score": 0.3176,
+  "compound_risk_score": 27.1,
+  "expected_refugees": 208.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.6557724929075448,
+        "contribution": -0.5688250043567677,
         "value": 1255.0179186949301,
         "typical": 2488.72708535984
       }
@@ -23,30 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.142315528858744,
+        "contribution": 0.6951668500591768,
         "value": 51672599.999999985,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.9670548894963577,
-        "value": 99.1703476690398,
-        "typical": 80.6420172046077
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.42473487080365885,
+        "value": 99.9085387997134,
+        "typical": 97.29436480181135
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.8011232452478726,
-        "value": 35809.013810514414,
-        "typical": 6792.13183495565
+        "contribution": -0.21248045178857866,
+        "value": -1.4010632369745342,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.865145988529548,
+        "contribution": -2.1004329916276037,
         "value": 132.0,
         "typical": 752.0
       }

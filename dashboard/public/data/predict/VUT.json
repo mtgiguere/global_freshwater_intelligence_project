@@ -2,10 +2,10 @@
   "iso3": "VUT",
   "country_name": "Vanuatu",
   "year": 2023,
-  "scarcity_score": 0.2445,
-  "instability_probability": 0.0085,
-  "migration_score": 0.0437,
-  "compound_risk_score": 9.2,
+  "scarcity_score": 0.2429,
+  "instability_probability": 0.0091,
+  "migration_score": 0.0487,
+  "compound_risk_score": 9.3,
   "expected_refugees": 4.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.576209006999052,
+        "contribution": 2.6719333977951463,
         "value": 31944.18711627049,
         "typical": 2488.72708535984
       }
@@ -23,7 +23,7 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.569331219791202,
+        "contribution": -1.601694603994256,
         "value": 312999.9999999999,
         "typical": 6916100.0
       }
@@ -32,7 +32,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -5.48152454410214,
+        "contribution": -5.789757208426018,
         "value": 5.0,
         "typical": 752.0
       }

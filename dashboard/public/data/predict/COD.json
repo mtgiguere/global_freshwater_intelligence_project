@@ -2,11 +2,11 @@
   "iso3": "COD",
   "country_name": "Congo, The Democratic Republic of the",
   "year": 2023,
-  "scarcity_score": 0.3381,
-  "instability_probability": 0.144,
-  "migration_score": 0.9549,
-  "compound_risk_score": 48.6,
-  "expected_refugees": 1537976.0,
+  "scarcity_score": 0.3396,
+  "instability_probability": 0.0421,
+  "migration_score": 0.9469,
+  "compound_risk_score": 44.8,
+  "expected_refugees": 1379369.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.3419262375009748,
+        "contribution": 1.413466437342231,
         "value": 8789.322746353191,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.7000734375010507,
-        "value": 11.5847367804937,
-        "typical": 80.6420172046077
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.6994097361550666,
+        "contribution": 0.3986205338628497,
         "value": 102396999.99999994,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.552250400124758,
-        "value": 513.5127043721668,
-        "typical": 6792.13183495565
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.37566899082332383,
+        "value": 1.0,
+        "typical": null
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.28607787388733413,
+        "value": null,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 6.8819137901812795,
+        "contribution": 6.520003231354058,
         "value": 932679.9999999998,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "IRN",
   "country_name": "Iran, Islamic Republic of",
   "year": 2023,
-  "scarcity_score": 0.4683,
-  "instability_probability": 0.1309,
-  "migration_score": 0.7608,
-  "compound_risk_score": 45.3,
-  "expected_refugees": 102652.0,
+  "scarcity_score": 0.4662,
+  "instability_probability": 0.1166,
+  "migration_score": 0.7609,
+  "compound_risk_score": 44.7,
+  "expected_refugees": 102506.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5205549095666174,
+        "contribution": -0.4418479682085308,
         "value": 1435.365342256,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9367484779565711,
+        "contribution": 0.8677773757689283,
         "value": 89524199.99999985,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.7860369598586112,
-        "value": 94.1639395882777,
-        "typical": 80.6420172046077
+        "contribution": 0.7099131551128812,
+        "value": -20.079696575693887,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5150006503157784,
+        "contribution": -0.6544169452838833,
         "value": 1.0,
         "typical": null
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.336271861065179,
+        "contribution": 3.997651642858982,
         "value": 122763.99999999999,
         "typical": 752.0
       }

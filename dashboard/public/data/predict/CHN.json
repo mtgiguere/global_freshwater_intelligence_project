@@ -2,11 +2,11 @@
   "iso3": "CHN",
   "country_name": "China",
   "year": 2023,
-  "scarcity_score": 0.4444,
-  "instability_probability": 0.095,
-  "migration_score": 0.8024,
-  "compound_risk_score": 44.7,
-  "expected_refugees": 183450.0,
+  "scarcity_score": 0.4425,
+  "instability_probability": 0.1329,
+  "migration_score": 0.7852,
+  "compound_risk_score": 45.4,
+  "expected_refugees": 143912.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.18612609013352996,
+        "contribution": -0.11891089624972664,
         "value": 1991.891939738349,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,16 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.2463185949064792,
+        "contribution": 1.5159399612483684,
         "value": 1412174999.9999983,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.38664327510807195,
-        "value": 11830.598370349608,
-        "typical": 6792.13183495565
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 4.831869410369546,
+        "contribution": 4.36960280817002,
         "value": 173921.0,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "CAN",
   "country_name": "Canada",
   "year": 2023,
-  "scarcity_score": 0.1849,
-  "instability_probability": 0.0705,
-  "migration_score": 0.315,
-  "compound_risk_score": 19.0,
-  "expected_refugees": 204.0,
+  "scarcity_score": 0.1847,
+  "instability_probability": 0.0684,
+  "migration_score": 0.3064,
+  "compound_risk_score": 18.7,
+  "expected_refugees": 178.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.3436654156642724,
+        "contribution": 3.4054166522305604,
         "value": 73197.16537427875,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.0169836708146613,
+        "contribution": 0.668101166326669,
         "value": 38935899.99999994,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5469722823816119,
-        "value": 45677.68657880403,
-        "typical": 6792.13183495565
+        "contribution": -0.6008323936391389,
+        "value": 98.35892858848,
+        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.2875358366413275,
+        "contribution": 0.5517954718173133,
         "value": -16.018816009420867,
         "typical": -1.9419215410198487
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.8188938932027667,
+        "contribution": -2.2181797356624156,
         "value": 186.00000000000003,
         "typical": 752.0
       }

@@ -2,11 +2,11 @@
   "iso3": "HUN",
   "country_name": "Hungary",
   "year": 2023,
-  "scarcity_score": 0.5307,
-  "instability_probability": 0.1542,
-  "migration_score": 0.4081,
-  "compound_risk_score": 35.6,
-  "expected_refugees": 749.0,
+  "scarcity_score": 0.5275,
+  "instability_probability": 0.1491,
+  "migration_score": 0.4474,
+  "compound_risk_score": 36.7,
+  "expected_refugees": 1283.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.3908866758797194,
+        "contribution": -1.290454167196658,
         "value": 624.6698359637832,
         "typical": 2488.72708535984
       }
@@ -23,32 +23,46 @@
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.676136747202836,
+        "contribution": 0.9819439010121278,
         "value": -13.757388523182234,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.4955082601543836,
-        "value": 99.6589320571195,
-        "typical": 80.6420172046077
+        "contribution": 0.46497143274056724,
+        "value": 624.6698359637832,
+        "typical": 2488.72708535984
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.40729749159305356,
-        "value": 16487.79739359441,
-        "typical": 6792.13183495565
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.3829329890123336,
+        "value": 9605100.00000001,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
-        "variable": "safe_water_access_pct",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.49521662734565325,
-        "value": 99.6589320571195,
-        "typical": 80.6420172046077
+        "contribution": -0.21177248912979849,
+        "value": 99.9999990521068,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -0.1407281955331564,
+        "value": 1952.9999999999993,
+        "typical": 752.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.07052853632485494,
+        "value": 40610.97113682381,
+        "typical": 18882.561069959702
       }
     ]
   }

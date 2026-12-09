@@ -2,11 +2,11 @@
   "iso3": "GIN",
   "country_name": "Guinea",
   "year": 2023,
-  "scarcity_score": 0.2994,
-  "instability_probability": 0.0947,
-  "migration_score": 0.6742,
-  "compound_risk_score": 35.9,
-  "expected_refugees": 30678.0,
+  "scarcity_score": 0.2989,
+  "instability_probability": 0.0784,
+  "migration_score": 0.6741,
+  "compound_risk_score": 35.3,
+  "expected_refugees": 30484.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.8630111602126453,
+        "contribution": 1.9353556965325152,
         "value": 16079.530210200002,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 1.0768271865509451,
-        "value": 987.502501465337,
-        "typical": 6792.13183495565
+        "contribution": 0.7433321044576587,
+        "value": 72.0532813701912,
+        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5707160336046946,
+        "contribution": -0.696769928287249,
         "value": 6.857543823538151,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.4176427690353012,
+        "contribution": 0.410158089416218,
         "value": 14055100.000000019,
         "typical": 6916100.0
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.9646873430907728,
+        "contribution": 2.671940572615713,
         "value": 35243.99999999999,
         "typical": 752.0
       }

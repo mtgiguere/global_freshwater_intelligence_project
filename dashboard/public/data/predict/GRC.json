@@ -2,11 +2,11 @@
   "iso3": "GRC",
   "country_name": "Greece",
   "year": 2023,
-  "scarcity_score": 0.3669,
-  "instability_probability": 0.0098,
-  "migration_score": 0.3031,
-  "compound_risk_score": 22.0,
-  "expected_refugees": 173.0,
+  "scarcity_score": 0.3664,
+  "instability_probability": 0.0468,
+  "migration_score": 0.3036,
+  "compound_risk_score": 23.3,
+  "expected_refugees": 171.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,25 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.84050957876947,
+        "contribution": 0.9045781278079085,
         "value": 5557.215267931549,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.4428104822387104,
+        "value": 10436900.000000006,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -1.6930080917048327,
-        "value": 20552.3223279685,
-        "typical": 6792.13183495565
+        "contribution": -0.41520142259600107,
+        "value": 5557.215267931549,
+        "typical": 2488.72708535984
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.3486211129956064,
+        "value": -3.8917973416178366,
+        "typical": -1.9419215410198487
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.0208832608535885,
+        "contribution": -2.3188831236027183,
         "value": 125.0,
         "typical": 752.0
       }

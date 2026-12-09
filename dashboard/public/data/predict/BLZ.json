@@ -2,11 +2,11 @@
   "iso3": "BLZ",
   "country_name": "Belize",
   "year": 2023,
-  "scarcity_score": 0.2315,
-  "instability_probability": 0.0141,
-  "migration_score": 0.2243,
-  "compound_risk_score": 15.3,
-  "expected_refugees": 57.0,
+  "scarcity_score": 0.2287,
+  "instability_probability": 0.007,
+  "migration_score": 0.2299,
+  "compound_risk_score": 15.2,
+  "expected_refugees": 60.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.7354937485678055,
+        "contribution": 2.8063374149761513,
         "value": 37891.10899777272,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,23 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.7763314950425411,
+        "contribution": -1.7645465471048374,
         "value": 402700.0000000003,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.4249801928643137,
-        "value": 37891.10899777272,
-        "typical": 2488.72708535984
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.46102263884153216,
+        "value": 94.7220374936113,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -2.9888823503861204,
+        "contribution": -3.3267487972369416,
         "value": 64.99999999999997,
         "typical": 752.0
       }

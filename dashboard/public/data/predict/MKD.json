@@ -2,11 +2,11 @@
   "iso3": "MKD",
   "country_name": "North Macedonia",
   "year": 2023,
-  "scarcity_score": 0.4112,
-  "instability_probability": 0.0081,
-  "migration_score": 0.457,
-  "compound_risk_score": 28.6,
-  "expected_refugees": 1484.0,
+  "scarcity_score": 0.4106,
+  "instability_probability": 0.0044,
+  "migration_score": 0.4582,
+  "compound_risk_score": 28.5,
+  "expected_refugees": 1491.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.2380809325860355,
+        "contribution": 0.3109529687196482,
         "value": 2948.0617040233396,
         "typical": 2488.72708535984
       }
@@ -23,32 +23,18 @@
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.1906848417336005,
+        "contribution": -1.9669430001167347,
         "value": 1831699.9999999984,
         "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.3587235536162188,
-        "value": 80.6962568341004,
-        "typical": 80.6420172046077
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
-        "effect": "raises",
-        "contribution": 0.06542999194003642,
+        "effect": "lowers",
+        "contribution": -0.25999776520766316,
         "value": 1862.0000000000007,
         "typical": 752.0
-      },
-      {
-        "variable": "fsi_score",
-        "effect": "raises",
-        "contribution": 0.053233776714187116,
-        "value": 62.6,
-        "typical": 68.19999999999999
       }
     ]
   }

@@ -2,11 +2,11 @@
   "iso3": "NER",
   "country_name": "Niger",
   "year": 2023,
-  "scarcity_score": 0.6452,
-  "instability_probability": 0.0981,
-  "migration_score": 0.6685,
-  "compound_risk_score": 46.2,
-  "expected_refugees": 28349.0,
+  "scarcity_score": 0.6473,
+  "instability_probability": 0.0731,
+  "migration_score": 0.6605,
+  "compound_risk_score": 45.1,
+  "expected_refugees": 25214.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,30 +14,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.867961513113751,
+        "contribution": -2.778078494343827,
         "value": 138.27448377888197,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.6656558378698537,
-        "value": 138.27448377888197,
-        "typical": 2488.72708535984
+        "contribution": 1.1349932407622692,
+        "value": 52.0806785975452,
+        "typical": 97.29436480181135
       },
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.5942938239744399,
-        "value": 566.797962983866,
-        "typical": 6792.13183495565
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.6096335024407017,
+        "value": 5.522115448111598,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5703872443549335,
+        "contribution": -0.540688208877109,
         "value": 1.0,
         "typical": null
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.7078873100690544,
+        "contribution": 2.337581455875188,
         "value": 21946.0,
         "typical": 752.0
       }

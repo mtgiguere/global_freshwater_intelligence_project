@@ -2,11 +2,11 @@
   "iso3": "KWT",
   "country_name": "Kuwait",
   "year": 2023,
-  "scarcity_score": 0.9929,
-  "instability_probability": 0.0112,
-  "migration_score": 0.4027,
-  "compound_risk_score": 44.3,
-  "expected_refugees": 695.0,
+  "scarcity_score": 0.9913,
+  "instability_probability": 0.013,
+  "migration_score": 0.4442,
+  "compound_risk_score": 45.7,
+  "expected_refugees": 1226.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,41 +14,55 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -7.626406053114188,
+        "contribution": -7.5349435004536645,
         "value": 0.0,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.657159628107911,
+        "value": 1.7525500348647587,
+        "typical": -1.9419215410198487
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 1.0795016205692083,
+        "contribution": 0.5066368502855767,
         "value": 0.0,
         "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -1.0064264546451158,
-        "value": 26579.83216468758,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.530596334963775,
-        "value": 100.0,
-        "typical": 80.6420172046077
+        "contribution": -0.503252528544981,
+        "value": 51379.88331941187,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
-        "variable": "safe_water_access_pct",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5448111762409098,
+        "contribution": -0.23391867574886419,
         "value": 100.0,
-        "typical": 80.6420172046077
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "refugee_outflow",
+        "effect": "lowers",
+        "contribution": -0.15428966449573636,
+        "value": 1981.0000000000007,
+        "typical": 752.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.08548137307167053,
+        "value": 51379.88331941187,
+        "typical": 18882.561069959702
       }
     ]
   }

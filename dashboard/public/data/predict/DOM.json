@@ -2,11 +2,11 @@
   "iso3": "DOM",
   "country_name": "Dominican Republic",
   "year": 2023,
-  "scarcity_score": 0.4381,
-  "instability_probability": 0.0352,
-  "migration_score": 0.4094,
-  "compound_risk_score": 28.7,
-  "expected_refugees": 763.0,
+  "scarcity_score": 0.4344,
+  "instability_probability": 0.0578,
+  "migration_score": 0.4083,
+  "compound_risk_score": 29.3,
+  "expected_refugees": 743.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,53 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.09886399678578528,
+        "contribution": -0.02133404113999859,
         "value": 2092.4723174816504,
         "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.02071030339520803,
+        "value": 22986.958081050012,
+        "typical": 18882.561069959702
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.016028819740240577,
+        "value": 97.3603332914567,
+        "typical": 97.29436480181135
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.35327999428118345,
-        "value": 8698.135920943947,
-        "typical": 6792.13183495565
+        "contribution": -0.39724931466422275,
+        "value": null,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.2039609152963385,
+        "contribution": 0.28758964589447716,
         "value": 11230699.999999985,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.20305082456448872,
-        "value": 45.1857198571577,
-        "typical": 80.6420172046077
+        "contribution": 0.12110542892245575,
+        "value": 22986.958081050012,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -0.6197004807926715,
+        "contribution": -0.9571716153249145,
         "value": 719.0000000000001,
         "typical": 752.0
       }

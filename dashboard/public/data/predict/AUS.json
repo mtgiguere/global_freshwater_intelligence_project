@@ -3,9 +3,9 @@
   "country_name": "Australia",
   "year": 2023,
   "scarcity_score": 0.2802,
-  "instability_probability": 0.071,
-  "migration_score": 0.2002,
-  "compound_risk_score": 17.9,
+  "instability_probability": 0.0483,
+  "migration_score": 0.2008,
+  "compound_risk_score": 17.1,
   "expected_refugees": 40.0,
   "typical_refugees": 752.0,
   "is_trained": true,
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.0809020415059605,
+        "contribution": 2.116669767589265,
         "value": 18909.461383593814,
         "typical": 2488.72708535984
       }
@@ -23,23 +23,30 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9538356184936129,
+        "contribution": 0.7553479126741877,
         "value": 26018700.000000015,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.32881562487396876,
-        "value": 61200.458896478114,
-        "typical": 6792.13183495565
+        "contribution": -0.3421418314197217,
+        "value": 2.057931673883029,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.3129021174990339,
+        "value": 99.9697269040604,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -3.4184257588954643,
+        "contribution": -3.6999672746751457,
         "value": 35.99999999999999,
         "typical": 752.0
       }

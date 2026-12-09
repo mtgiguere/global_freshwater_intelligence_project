@@ -2,11 +2,11 @@
   "iso3": "EGY",
   "country_name": "Egypt",
   "year": 2023,
-  "scarcity_score": 0.8312,
-  "instability_probability": 0.1397,
-  "migration_score": 0.6683,
-  "compound_risk_score": 53.2,
-  "expected_refugees": 28261.0,
+  "scarcity_score": 0.8281,
+  "instability_probability": 0.2755,
+  "migration_score": 0.6701,
+  "compound_risk_score": 57.9,
+  "expected_refugees": 28836.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,7 +14,7 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -5.454549497577477,
+        "contribution": -5.363624969711381,
         "value": 8.879555489452198,
         "typical": 2488.72708535984
       }
@@ -23,21 +23,21 @@
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8695903105885372,
+        "contribution": 1.0556646586189162,
         "value": 112618199.99999984,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.5969820542456,
+        "contribution": 0.8510885619360488,
         "value": 8.879555489452198,
         "typical": 2488.72708535984
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.542966419410659,
+        "contribution": -0.6307399081077892,
         "value": 1.0,
         "typical": null
       }
@@ -46,7 +46,7 @@
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 2.740078189168125,
+        "contribution": 2.4826228494383393,
         "value": 24389.999999999996,
         "typical": 752.0
       }

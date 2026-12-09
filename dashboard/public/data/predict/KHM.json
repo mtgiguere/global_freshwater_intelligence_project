@@ -2,11 +2,11 @@
   "iso3": "KHM",
   "country_name": "Cambodia",
   "year": 2023,
-  "scarcity_score": 0.356,
-  "instability_probability": 0.1454,
-  "migration_score": 0.6005,
-  "compound_risk_score": 36.8,
-  "expected_refugees": 10973.0,
+  "scarcity_score": 0.3549,
+  "instability_probability": 0.1647,
+  "migration_score": 0.6004,
+  "compound_risk_score": 37.4,
+  "expected_refugees": 10888.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.0638358835707367,
+        "contribution": 1.1473760732481788,
         "value": 7010.925184010627,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.9049839034309843,
-        "value": 2011.2743331326194,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.659702548769419,
+        "contribution": 0.8245151361695026,
         "value": 17201700.000000026,
         "typical": 6916100.0
       },
       {
-        "variable": "safe_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.3323470228945371,
-        "value": 28.8787767026893,
-        "typical": 80.6420172046077
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.5114309898280771,
+        "value": 80.8599549237853,
+        "typical": 97.29436480181135
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "raises",
-        "contribution": 1.9656067486479878,
+        "contribution": 1.6231575617007912,
         "value": 11699.999999999995,
         "typical": 752.0
       }

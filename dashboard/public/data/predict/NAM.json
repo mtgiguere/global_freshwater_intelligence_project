@@ -2,51 +2,65 @@
   "iso3": "NAM",
   "country_name": "Namibia",
   "year": 2023,
-  "scarcity_score": 0.4395,
-  "instability_probability": 0.0518,
-  "migration_score": 0.3494,
-  "compound_risk_score": 27.2,
-  "expected_refugees": 330.0,
+  "scarcity_score": 0.4379,
+  "instability_probability": 0.0244,
+  "migration_score": 0.3512,
+  "compound_risk_score": 26.3,
+  "expected_refugees": 334.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
       {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": -0.023595884259411833,
+        "value": 85.7619951593707,
+        "typical": 97.29436480181135
+      },
+      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.10281279703971449,
+        "contribution": -0.02242106861289358,
         "value": 2131.73720663524,
         "typical": 2488.72708535984
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.01973870527865074,
+        "value": 9953.097524034903,
+        "typical": 18882.561069959702
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.6476546041236725,
-        "value": 3905.551352681638,
-        "typical": 6792.13183495565
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.4107241385697853,
+        "contribution": -0.5627242885227315,
         "value": 4.777196251352024,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "safe_water_access_pct",
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.3186301393265603,
+        "value": 2889700.0000000005,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.24114277526561637,
-        "value": null,
-        "typical": 80.6420172046077
+        "contribution": 0.16172731866594403,
+        "value": 9953.097524034903,
+        "typical": 18882.561069959702
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.4210857739113272,
+        "contribution": -1.7774302985239774,
         "value": 317.0,
         "typical": 752.0
       }

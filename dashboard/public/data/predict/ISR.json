@@ -2,11 +2,11 @@
   "iso3": "ISR",
   "country_name": "Israel",
   "year": 2022,
-  "scarcity_score": 0.6885,
-  "instability_probability": 0.1839,
-  "migration_score": 0.3617,
-  "compound_risk_score": 39.8,
-  "expected_refugees": 392.0,
+  "scarcity_score": 0.6846,
+  "instability_probability": 0.1314,
+  "migration_score": 0.3664,
+  "compound_risk_score": 38.0,
+  "expected_refugees": 413.0,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -14,39 +14,39 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.5204095565464923,
+        "contribution": -3.4227800852773727,
         "value": 80.0307318010116,
         "typical": 2488.72708535984
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.718820244075032,
-        "value": 40804.968980253565,
-        "typical": 6792.13183495565
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.916624135847378,
+        "value": -6.276655015329043,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.7121115847449982,
+        "contribution": 0.6231980933167506,
         "value": 80.0307318010116,
         "typical": 2488.72708535984
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.6327856048583635,
-        "value": -6.276655015329043,
-        "typical": -1.9419215410198487
+        "contribution": 0.5483905170747312,
+        "value": 9371399.999999994,
+        "typical": 6916100.0
       }
     ],
     "migration": [
       {
         "variable": "refugee_outflow",
         "effect": "lowers",
-        "contribution": -1.0643054326530546,
+        "contribution": -1.4110226413980127,
         "value": 453.00000000000017,
         "typical": 752.0
       }
