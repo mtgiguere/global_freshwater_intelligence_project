@@ -67,7 +67,7 @@ _NAME_FIXES = {
 
 def _clean(name: str) -> str:
     """Undo PDF line-break hyphens ("Bar- buda") and curly apostrophes."""
-    return name.replace("- ", "").replace("2019", "'")
+    return name.replace("- ", "").replace(chr(0x2019), "'")
 
 
 def _to_iso3(name: str) -> str | None:
