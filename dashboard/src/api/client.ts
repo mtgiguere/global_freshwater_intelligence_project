@@ -172,6 +172,13 @@ export interface CountryPrediction {
   migration_score: number;
   /** Compound Risk Score (0–100), combining all three components. */
   compound_risk_score: number;
+  /**
+   * The displacement model's prediction in people: refugees from this country living
+   * abroad (UNHCR running total). Present only for real trained models.
+   */
+  expected_refugees?: number | null;
+  /** The typical country's refugees living abroad, to read expected_refugees against. */
+  typical_refugees?: number | null;
   /** False when the API is returning synthetic CI fallback data rather than real model output. */
   is_trained: boolean;
   /**

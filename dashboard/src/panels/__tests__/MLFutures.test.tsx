@@ -136,4 +136,40 @@ describe('MLFutures', () => {
     await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
     expect(screen.getByRole('listitem')).toHaveTextContent(/safe drinking water: no data/i)
   })
+
+  it('describes refugees as a running total living abroad, not people leaving each year', async () => {
+    // UNHCR counts everyone from this country who holds refugee status abroad, at the
+    // end of the year. "Refugees who had left the country (latest year)" read as a
+    // yearly flow, so 317 for Namibia looked like a drop in the bucket of emigration.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      drivers: {
+        migration: [
+          { variable: 'refugee_outflow', effect: 'lowers', contribution: -1.4, value: 317, typical: 752 },
+        ],
+      },
+    })
+    render(<MLFutures iso3="NAM" />)
+    await waitFor(() => expect(screen.getByRole('listitem')).toBeInTheDocument())
+    expect(screen.getByRole('listitem')).toHaveTextContent(/refugees from this country living abroad \(total\): 317 people/i)
+  })
+
+  it('states the displacement forecast in people, against the typical country', async () => {
+    // The displacement score sits on a log scale, so "34 of 100" was a few hundred
+    // people for Namibia, yet it read as "MODERATE: a noticeable refugee outflow".
+    // The summary now says the number of people and compares it with the typical
+    // country, the same way the instability card compares its probability.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      migration_score: 0.34,
+      expected_refugees: 341,
+      typical_refugees: 752,
+    })
+    render(<MLFutures iso3="NAM" />)
+    await waitFor(() =>
+      expect(
+        screen.getByText(/BELOW TYPICAL — The model expects about 340 people from this country to be living abroad as refugees \(typical country: about 750\)/)
+      ).toBeInTheDocument()
+    )
+  })
 })

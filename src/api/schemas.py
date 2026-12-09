@@ -147,6 +147,22 @@ class CountryPrediction(BaseModel):
     instability_probability: float = Field(..., ge=0, le=1)
     migration_score: float = Field(..., ge=0, le=1)
     compound_risk_score: float = Field(..., ge=0, le=100)
+    expected_refugees: float | None = Field(
+        None,
+        description=(
+            "The displacement model's prediction in people: how many people from this "
+            "country it expects to be living abroad as refugees (UNHCR's running total). "
+            "migration_score places the same prediction on a 0-1 log scale for comparison; "
+            "this gives it in plain numbers. Only present when real trained models are used."
+        ),
+    )
+    typical_refugees: float | None = Field(
+        None,
+        description=(
+            "The typical country's refugees living abroad (median, across countries, of "
+            "each country's latest UNHCR count), to read expected_refugees against."
+        ),
+    )
     is_trained: bool = Field(
         ...,
         description=(

@@ -53,6 +53,17 @@ import { api } from "../api/client";
 const TYPICAL_ONSET_RATE = 0.08;
 
 /**
+ * A count of people rounded to two significant figures ("about 340", "about 22,000",
+ * "about 6.6 million"). Model predictions are not precise to the person, and a round
+ * number says so without a caveat.
+ */
+function aboutPeople(n: number): string {
+  if (n >= 1e6) return `${Number((n / 1e6).toPrecision(2))} million`;
+  if (n < 10) return String(Math.round(n));
+  return Number(n.toPrecision(2)).toLocaleString("en-US");
+}
+
+/**
  * Plain-language name and real-world units for each variable a driver can refer to.
  * Values arrive from the API already in real units (m³, dollars, people, %).
  */
@@ -85,7 +96,10 @@ const VARIABLES: Record<string, { label: string; format: (v: number) => string }
     format: v => v.toFixed(1),
   },
   refugee_outflow: {
-    label: "Refugees who had left the country (latest year)",
+    // UNHCR's count of everyone from this country holding refugee status abroad at the
+    // end of the year: a running total, not people leaving that year, and not ordinary
+    // emigration. "Refugees who had left the country (latest year)" read as a yearly flow.
+    label: "Refugees from this country living abroad (total)",
     format: v => `${Math.round(v).toLocaleString("en-US")} people`,
   },
   ucdp_conflict_binary: {
@@ -120,7 +134,8 @@ const MODELS: Array<{
   color: string;
   why: string;
   how: string;
-  interpret: (score: number) => string;
+  /** The plain-language verdict. Gets the whole forecast for figures beyond the score. */
+  interpret: (score: number, prediction: CountryPrediction) => string;
 }> = [
   {
     key: "scarcity_score",
@@ -199,7 +214,7 @@ const MODELS: Array<{
     driversKey: "migration",
     label: "Displacement Pressure Forecast",
     method: "Random Forest Regression",
-    predicts: "log(refugee outflow + 1)",
+    predicts: "log(refugees from the country living abroad + 1)",
     color: "#e65100",
     why: `Forced displacement is one of the most severe humanitarian consequences of
       combined water stress, economic failure, and political violence. According to
@@ -210,17 +225,28 @@ const MODELS: Array<{
       water → instability → displacement.`,
     how: `Built using Random Forest — an ensemble of decision trees that copes well with
       refugee data, which is extremely skewed (most countries produce few refugees; a few
-      produce millions). Inputs: last year's refugee outflow (the strongest signal —
-      displacement tends to persist), freshwater per person and its 3-year average, income
-      per person, population, safe-water access, armed conflict in the previous two years
-      (UCDP), and last year's Fragile States Index score. The model predicts log(refugee
-      outflow + 1); the score places that prediction on a scale from the lowest (0) to the
-      highest (100) outflows in the data. It compares countries; it is not a probability.`,
-    interpret: (s) => {
-      const score = `displacement score ${Math.round(s * 100)} of 100`;
-      if (s >= 0.6) return `HIGH — ${score}. The model expects large numbers of refugees to be leaving this country, among the highest outflows in the world.`;
-      if (s >= 0.3) return `MODERATE — ${score}. The model expects a noticeable refugee outflow from this country.`;
-      return `LOW — ${score}. The model expects few refugees to leave this country.`;
+      produce millions). It predicts how many people from the country will be living
+      abroad as refugees (UNHCR's running total, not people leaving in one year).
+      Inputs: last year's count (the strongest signal — displacement tends to persist),
+      freshwater per person and its 3-year average, income per person, population,
+      safe-water access, armed conflict in the previous two years (UCDP), and last year's
+      Fragile States Index score. The bar places the prediction on a log scale from the
+      fewest (0) to the most (100) refugees in the data. It compares countries; it is not
+      a probability.`,
+    interpret: (s, p) => {
+      // The score is a position on a log scale, so "34 of 100" can be a few hundred
+      // people. Say the number of people and compare it with the typical country, as
+      // the instability card does with its probability. Refugee counts are extremely
+      // skewed (most countries: hundreds; a few: millions), hence the wide bands.
+      if (p.expected_refugees == null || !p.typical_refugees) {
+        return `Displacement score ${Math.round(s * 100)} of 100.`;
+      }
+      const people = `The model expects about ${aboutPeople(p.expected_refugees)} people from this country to be living abroad as refugees (typical country: about ${aboutPeople(p.typical_refugees)}).`;
+      const ratio = p.expected_refugees / p.typical_refugees;
+      if (ratio >= 10) return `WELL ABOVE TYPICAL — ${people}`;
+      if (ratio >= 2) return `ABOVE TYPICAL — ${people}`;
+      if (ratio >= 0.5) return `CLOSE TO TYPICAL — ${people}`;
+      return `BELOW TYPICAL — ${people}`;
     },
   },
 ];
@@ -382,7 +408,7 @@ export default function MLFutures({ iso3 }: { iso3: string }) {
                   <ScoreBar value={score} color="var(--water)" />
                   {/* Plain-language verdict — the so-what, shown immediately after the bar */}
                   <p style={{ margin: "0 0 16px", fontSize: 16, color: "var(--ink)", lineHeight: 1.6 }}>
-                    {m.interpret(score)}
+                    {m.interpret(score, prediction)}
                   </p>
                   {/* "Why this score?" — the inputs that moved this country's prediction
                       most, measured against the typical country today (SHAP values). */}

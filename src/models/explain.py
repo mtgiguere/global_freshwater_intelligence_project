@@ -83,6 +83,7 @@ def describe_drivers(
     top: int = 3,
     typical: dict[str, float] | None = None,
     missing: set[str] | None = None,
+    min_share: float = 0.25,
 ) -> list[dict]:
     """Turn raw contributions into one driver per real-world variable.
 
@@ -97,6 +98,12 @@ def describe_drivers(
     Only the ``top`` strongest drivers are returned, strongest first, whichever direction
     they push: a large push down is as informative as a large push up.
 
+    A driver is also left out when it moved the score less than ``min_share`` of what the
+    strongest driver did. Listing an input tells the reader "this mattered"; a runner-up a
+    sixth the size of the leader is noise, and two noisy drivers pointing opposite ways in
+    two models read as a contradiction. The threshold is relative to the strongest driver,
+    not a fixed number, because each model's contributions are in its own units.
+
     ``typical`` maps each variable to its median in the training data (real-world units),
     shown next to the country's own value so the reader can judge it.
 
@@ -108,6 +115,8 @@ def describe_drivers(
     by_variable = contributions.groupby(contributions.index.map(_variable)).sum()
     by_variable = by_variable.reindex(by_variable.abs().sort_values(ascending=False).index)
     by_variable = by_variable.head(top)
+    if not by_variable.empty:
+        by_variable = by_variable[by_variable.abs() >= min_share * by_variable.abs().iloc[0]]
     return [
         {
             "variable": variable,

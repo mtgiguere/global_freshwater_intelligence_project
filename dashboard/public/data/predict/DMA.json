@@ -6,6 +6,8 @@
   "instability_probability": 0.0041,
   "migration_score": 0.2188,
   "compound_risk_score": 20.3,
+  "expected_refugees": 59.0,
+  "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
@@ -15,20 +17,6 @@
         "contribution": 0.1950053964881954,
         "value": 2992.8470954418876,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": 0.03378571494477001,
-        "value": 66800.00000000004,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.02452910563459227,
-        "value": 8590.922090698157,
-        "typical": 6792.13183495565
       }
     ],
     "instability": [
@@ -38,20 +26,6 @@
         "contribution": -2.2632977976111577,
         "value": 66800.00000000004,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.3204510136981844,
-        "value": 8590.922090698157,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.24733712920220569,
-        "value": null,
-        "typical": -1.9419215410198487
       }
     ],
     "migration": [
@@ -61,20 +35,6 @@
         "contribution": -2.9912363044824453,
         "value": 56.999999999999986,
         "typical": 752.0
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.13666972384322434,
-        "value": 66800.00000000004,
-        "typical": 6916100.0
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.013489557845750823,
-        "value": null,
-        "typical": 80.6420172046077
       }
     ]
   }

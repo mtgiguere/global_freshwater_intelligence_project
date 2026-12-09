@@ -477,3 +477,33 @@ def test_freshwater_per_person_hypotheses_say_population_drives_the_change():
     assert len(per_person) == 4
     for h in per_person:
         assert "population" in h["label"].lower(), h["id"]
+
+
+def test_predict_country_states_expected_refugees_in_people():
+    """The displacement score is a position on a log scale (0 = fewest refugees in the
+    data, 100 = most), so "34 of 100" can mean a few hundred people. Readers should not
+    have to undo a log scale in their heads: the forecast also gives the model's
+    prediction in people. The model predicts log(refugees + 1), so people = e^x - 1."""
+    with (
+        patch("src.api.main._load_panel", return_value=_panel_with_empty_recent_years()),
+        patch("src.api.main._load_models", return_value=_fake_models()),
+    ):
+        data = client.get("/api/v1/predict/MEX").json()
+
+    assert data["expected_refugees"] == round(np.expm1(10.0))  # whole people
+
+
+def test_predict_country_gives_the_typical_countrys_refugees_for_comparison():
+    """A number of people means little alone: "about 400 refugees abroad" is small or
+    large only next to the typical country. Training saves that typical value (the
+    median, across countries, of each country's latest count), and the forecast passes
+    it on."""
+    models = _fake_models()
+    models["norm"]["typical"] = {"refugee_outflow": 752.0}
+    with (
+        patch("src.api.main._load_panel", return_value=_panel_with_empty_recent_years()),
+        patch("src.api.main._load_models", return_value=models),
+    ):
+        data = client.get("/api/v1/predict/MEX").json()
+
+    assert data["typical_refugees"] == 752.0

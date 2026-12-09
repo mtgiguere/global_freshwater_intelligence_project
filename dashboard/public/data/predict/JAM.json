@@ -6,6 +6,8 @@
   "instability_probability": 0.0353,
   "migration_score": 0.452,
   "compound_risk_score": 28.9,
+  "expected_refugees": 1506.0,
+  "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
     "scarcity": [
@@ -15,20 +17,6 @@
         "contribution": 0.48755812431390955,
         "value": 3812.0644814070724,
         "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.023236689719615244,
-        "value": 5965.461274648735,
-        "typical": 6792.13183495565
-      },
-      {
-        "variable": "safe_water_access_pct",
-        "effect": "raises",
-        "contribution": -0.0169785366112319,
-        "value": null,
-        "typical": 80.6420172046077
       }
     ],
     "instability": [
