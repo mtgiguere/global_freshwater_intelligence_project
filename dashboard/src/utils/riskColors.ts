@@ -62,10 +62,31 @@ export function buildRiskIndex(risks: CountryRisk[]): Map<string, number> {
  * @param score - CRS value 0–100, or undefined if no data exists for the country.
  * @returns RGBA tuple [r, g, b, a] with values 0–255.
  */
+/**
+ * The four risk bands, lowest first. One warm hue, light → dark, so magnitude is
+ * carried by lightness (readable with colour-vision deficiency) and the warm hue
+ * never competes with the blue of the ocean. Validated with the dataviz palette
+ * checker as an ordinal ramp against the map's ocean colour (#e8f0f6): monotone
+ * lightness, visible steps, light end clears 2:1 contrast.
+ * Used by both the map fill and its legend, so the two cannot drift apart.
+ */
+export const RISK_BANDS = [
+  { label: 'Low', range: 'under 30', min: 0, hex: '#c2a08a' },
+  { label: 'Elevated', range: '30–50', min: 30, hex: '#cf7448' },
+  { label: 'High', range: '50–70', min: 50, hex: '#ad3826' },
+  { label: 'Critical', range: '70 and above', min: 70, hex: '#741a1f' },
+] as const
+
+/** Countries without a score: neutral grey (no hue), so it never reads as a band. */
+export const NO_DATA_HEX = '#c4c4c4'
+
+function hexToRgba(hex: string, alpha = 255): RGBA {
+  const n = parseInt(hex.slice(1), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255, alpha]
+}
+
 export function riskColor(score: number | undefined): RGBA {
-  if (score === undefined) return [150, 150, 150, 100]  // No data — neutral grey
-  if (score >= 70) return [198, 40, 40, 200]            // Critical — deep red
-  if (score >= 50) return [230, 81, 0, 200]             // High — orange
-  if (score >= 30) return [249, 168, 37, 200]           // Elevated — amber
-  return [46, 125, 50, 200]                             // Low — green
+  if (score === undefined) return hexToRgba(NO_DATA_HEX, 140)
+  const band = [...RISK_BANDS].reverse().find(b => score >= b.min) ?? RISK_BANDS[0]
+  return hexToRgba(band.hex)
 }

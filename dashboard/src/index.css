@@ -1,111 +1,193 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/*
+ * GFIP design system — one place for colour, type and layout.
+ *
+ * Direction: editorial and calm, like a serious research publication — deep-water
+ * navy for structure, a serif for headings (authority, readability), a clean sans
+ * for everything else, and generous white space. Colour is spent on the data:
+ * the risk ramp (see utils/riskColors.ts) is the only strong colour on the map.
+ */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+:root {
+  /* Ink and surfaces */
+  --ink: #0f1e2e;          /* headings */
+  --text: #33424f;         /* body copy */
+  --muted: #66727e;        /* secondary text, captions */
+  --line: #dfe5eb;         /* hairlines, card borders */
+  --page: #f5f7f9;         /* page background */
+  --surface: #ffffff;      /* cards */
+
+  /* Brand: deep water */
+  --navy: #0b2540;
+  --navy-2: #12355a;
+  --water: #1f6fb2;        /* links, active states */
+  --water-soft: #e8f0f6;   /* map ocean, tints */
+
+  /* Type */
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(15, 30, 46, 0.06), 0 8px 24px rgba(15, 30, 46, 0.08);
+
+  font: 16px/1.6 var(--sans);
   color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  background: var(--page);
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  text-rendering: optimizeLegibility;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+* { box-sizing: border-box; }
+body { margin: 0; }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+h1, h2, h3 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
 }
+h2 { font-size: 30px; }
+h3 { font-size: 21px; }
+p { margin: 0 0 1em; }
+a { color: var(--water); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+/* ---- Layout ------------------------------------------------------------- */
 
-body {
-  margin: 0;
-}
+.container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 720px) { .container { padding: 0 16px; } }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+.page { padding-top: 40px; padding-bottom: 64px; }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
+.eyebrow {
+  font: 600 12px/1.4 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--water);
   margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
 }
-p {
-  margin: 0;
+.lede { font-size: 18px; color: var(--text); max-width: 760px; }
+.caption { font-size: 13px; color: var(--muted); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* ---- Header -------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.brand-name { font: 600 17px/1.2 var(--serif); letter-spacing: 0.01em; }
+.brand-sub { font-size: 11px; opacity: 0.65; letter-spacing: 0.04em; }
+
+.tabs { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.tab {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 20px 12px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover { color: #fff; }
+.tab[aria-current="page"] { color: #fff; border-bottom-color: #7fb8e6; }
+
+.notice {
+  background: var(--navy-2);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  padding: 6px 0;
+}
+.notice strong { color: #fff; font-weight: 600; }
+
+/* ---- Hero (map page) ----------------------------------------------------- */
+
+.hero {
+  background:
+    radial-gradient(1200px 400px at 80% -10%, rgba(127, 184, 230, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  padding: 56px 0 120px;
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(32px, 4.6vw, 52px);
+  max-width: 820px;
+  margin-bottom: 16px;
+}
+.hero .eyebrow { color: #7fb8e6; }
+.hero .lede { color: rgba(255, 255, 255, 0.82); font-size: 19px; }
+
+.stats { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
+.stat-value { font: 600 34px/1 var(--serif); color: #fff; }
+.stat-label { font-size: 13px; color: rgba(255, 255, 255, 0.7); margin-top: 6px; max-width: 170px; }
+
+/* The map card rises into the hero for depth. */
+.map-card { margin-top: -88px; overflow: hidden; }
+.map-frame { position: relative; height: 560px; background: var(--water-soft); }
+@media (max-width: 720px) { .map-frame { height: 380px; } }
+.map-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.legend { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.legend-title { font-weight: 600; color: var(--ink); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+.swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+/* ---- Buttons ------------------------------------------------------------- */
+
+.btn {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
 }
+.btn-primary { background: var(--water); color: #fff; }
+.btn-primary:hover { background: #185d96; }
+.btn-ghost { background: transparent; color: var(--water); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--water); }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---- Footer -------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 32px 0 40px;
+  font-size: 13px;
+  color: var(--muted);
 }
+.site-footer p { margin: 0 0 6px; max-width: 860px; }

@@ -381,20 +381,20 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
 
   return (
     <div style={{ maxWidth: 900 }}>
-      <h2>Global Outcomes Explorer</h2>
+      <p className="eyebrow">What we found</p>
+      <h2 style={{ fontSize: 40, marginBottom: 12 }}>Seven questions about water and people</h2>
 
       {/* Global study banner — makes clear these are worldwide findings, not per-country */}
       <div style={{
-        background: "#1a3a5c",
+        background: "var(--navy)",
         color: "white",
-        borderRadius: 8,
+        borderRadius: 10,
         padding: "12px 18px",
         marginBottom: 20,
         display: "flex",
         alignItems: "center",
         gap: 14,
       }}>
-        <span style={{ fontSize: 28 }}>🌍</span>
         <div>
           <div style={{ fontWeight: 700, fontSize: 15 }}>
             Worldwide findings · up to 10,000 country-year observations
@@ -421,10 +421,8 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
         {hypotheses.map(h => {
           const desc = DESCRIPTIONS[h.id];
           return (
-            <div key={h.id} style={{
-              border: "1px solid #ddd",
-              borderRadius: 8,
-              padding: 16,
+            <div key={h.id} className="card" style={{
+              padding: "20px 22px",
               // Green border = statistically significant (p < 0.05).
               // Amber border = right direction, but could plausibly be chance.
               borderLeft: `4px solid ${h.confirmed ? "#2e7d32" : "#e65100"}`,

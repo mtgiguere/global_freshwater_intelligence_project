@@ -38,7 +38,7 @@ import type { GeoJsonProperties } from 'geojson'
 import worldAtlas from 'world-atlas/countries-110m.json'
 import { api } from '../api/client'
 import type { CountryRisk } from '../api/client'
-import { riskColor, buildRiskIndex } from '../utils/riskColors'
+import { riskColor, buildRiskIndex, RISK_BANDS, NO_DATA_HEX } from '../utils/riskColors'
 import { iso3FromMapId } from '../utils/numericToIso3'
 
 // Convert the TopoJSON topology to a GeoJSON FeatureCollection once at module
@@ -53,12 +53,6 @@ const WORLD_GEOJSON = feature(
 // latitude: 15 centres on the populated landmasses rather than the mid-ocean equator.
 const INITIAL_VIEW_STATE = { longitude: 10, latitude: 15, zoom: 1.2 }
 
-const LEGEND: [string, string][] = [
-  ['Critical (≥70)', '#c62828'],
-  ['High (50–70)',   '#e65100'],
-  ['Elevated (30–50)', '#f9a825'],
-  ['Low (<30)',      '#2e7d32'],
-]
 
 /** Shape of the info panel shown after a country is clicked. */
 interface SelectedCountry {
@@ -70,10 +64,7 @@ interface SelectedCountry {
 /** CRS tier label for the info bar. */
 function tierLabel(score: number | undefined): string {
   if (score === undefined) return 'No data'
-  if (score >= 70) return 'Critical'
-  if (score >= 50) return 'High'
-  if (score >= 30) return 'Elevated'
-  return 'Low'
+  return [...RISK_BANDS].reverse().find(b => score >= b.min)?.label ?? 'Low'
 }
 
 /**
@@ -133,7 +124,7 @@ export default function GlobalWaterAtlas({
       const iso3 = iso3FromMapId(f.id)
       return riskColor(iso3 ? riskIndex.get(iso3) : undefined)
     },
-    getLineColor: [255, 255, 255, 40],
+    getLineColor: [255, 255, 255, 160],
     pickable: true,
     // onClick: set the selected country info bar AND notify App.tsx so that
     // CountryDeepDive and MLFutures are primed for this country.
@@ -149,97 +140,116 @@ export default function GlobalWaterAtlas({
     updateTriggers: { getFillColor: [riskIndex] },
   })
 
-  if (loading) return <p>Loading global risk data…</p>
+  if (loading) return <div className="container page"><p>Loading global risk data…</p></div>
 
   return (
     <div>
-      <h2>Global Water Risk Atlas</h2>
-      <p style={{ color: '#555', maxWidth: 720 }}>
-        Each country is scored 0–100 on the <strong>Compound Risk Score</strong> —
-        a combination of water scarcity (30%), political instability risk (35%),
-        and migration pressure (35%). Darker red = greater vulnerability.
-        <strong> Click any country</strong> to see its score and explore its data.
-      </p>
-
-      {/* Colour legend */}
-      <div style={{ display: 'flex', gap: 16, marginBottom: 12, flexWrap: 'wrap' }}>
-        {LEGEND.map(([label, color]) => (
-          <span key={label} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-            <span style={{ width: 14, height: 14, background: color, borderRadius: 2, display: 'inline-block' }} />
-            {label}
-          </span>
-        ))}
-      </div>
-
-      {/* Map container — explicit height required by Deck.gl */}
-      <div style={{ position: 'relative', height: 520, borderRadius: 8, overflow: 'hidden', background: '#d0e8f5' }}>
-        <DeckGL
-          views={new MapView({ id: 'map', repeat: true })}
-          initialViewState={INITIAL_VIEW_STATE}
-          controller={true}
-          layers={[layer]}
-          style={{ position: 'absolute', inset: '0' }}
-        />
-      </div>
-
-      {/* Country info bar — appears after a country is clicked.
-          Shows the country name, CRS score, and navigation buttons so the user
-          can jump directly to the Country Deep Dive or ML Futures panel without
-          having to find the country again using the search bar. */}
-      {selected ? (
-        <div style={{
-          marginTop: 12,
-          padding: '12px 16px',
-          background: '#1a3a5c',
-          color: 'white',
-          borderRadius: 8,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 16,
-          flexWrap: 'wrap',
-        }}>
-          <div>
-            <span style={{ fontWeight: 700, fontSize: 16 }}>{selected.name}</span>
-            <span style={{ marginLeft: 10, fontSize: 13, opacity: 0.8 }}>
-              {selected.iso3}
-            </span>
-          </div>
-          <div style={{
-            background: 'rgba(255,255,255,0.15)',
-            borderRadius: 6,
-            padding: '4px 12px',
-            fontSize: 14,
-          }}>
-            CRS: <strong>{selected.score !== undefined ? selected.score.toFixed(1) : '—'}</strong>
-            {' '}· <span style={{ opacity: 0.85 }}>{tierLabel(selected.score)}</span>
-          </div>
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
-            <button
-              onClick={() => onNavigate('country')}
-              style={{ background: '#2196f3', color: 'white', border: 'none', borderRadius: 4, padding: '6px 14px', cursor: 'pointer', fontSize: 13 }}
-            >
-              Country Deep Dive
-            </button>
-            <button
-              onClick={() => onNavigate('futures')}
-              style={{ background: '#43a047', color: 'white', border: 'none', borderRadius: 4, padding: '6px 14px', cursor: 'pointer', fontSize: 13 }}
-            >
-              ML Futures
-            </button>
-            <button
-              onClick={() => setSelected(null)}
-              style={{ background: 'transparent', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.3)', borderRadius: 4, padding: '6px 10px', cursor: 'pointer', fontSize: 13 }}
-              aria-label="Dismiss country info"
-            >
-              ✕
-            </button>
+      <section className="hero">
+        <div className="container">
+          <p className="eyebrow">An open look at freshwater and human welfare</p>
+          <h1>Where water runs short, what happens to people?</h1>
+          <p className="lede">
+            GFIP combines ten open global datasets to study how freshwater relates to
+            stability, health and displacement, and gives every country a risk forecast
+            that shows its working.
+          </p>
+          <div className="stats">
+            <div>
+              <div className="stat-value">{risks.length}</div>
+              <div className="stat-label">countries with a risk forecast</div>
+            </div>
+            <div>
+              <div className="stat-value">10</div>
+              <div className="stat-label">open global datasets, 1946 to today</div>
+            </div>
+            <div>
+              <div className="stat-value">7</div>
+              <div className="stat-label">questions tested about water and people</div>
+            </div>
+            <div>
+              <div className="stat-value">2010</div>
+              <div className="stat-label">forecasts checked against real events since</div>
+            </div>
           </div>
         </div>
-      ) : (
-        <p style={{ color: '#999', fontSize: 12, marginTop: 8 }}>
-          {risks.length} countries loaded · scroll to zoom · drag to pan · click a country to explore
+      </section>
+
+      <div className="container" style={{ paddingBottom: 56 }}>
+        <div className="card map-card">
+          {/* Map container — explicit height required by Deck.gl */}
+          <div className="map-frame">
+            <DeckGL
+              views={new MapView({ id: 'map', repeat: true })}
+              initialViewState={INITIAL_VIEW_STATE}
+              controller={true}
+              layers={[layer]}
+              style={{ position: 'absolute', inset: '0' }}
+            />
+
+            {/* Country card — appears after a country is clicked, floating over the
+                map, with links straight to that country's history and forecast. */}
+            {selected && (
+              <div className="card" style={{
+                position: 'absolute', top: 16, left: 16, padding: '16px 18px',
+                minWidth: 260, maxWidth: 320,
+              }}>
+                <button
+                  onClick={() => setSelected(null)}
+                  aria-label="Dismiss country info"
+                  style={{ position: 'absolute', top: 8, right: 10, background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: 16 }}
+                >
+                  ✕
+                </button>
+                <div className="eyebrow" style={{ marginBottom: 2 }}>{selected.iso3}</div>
+                <h3 style={{ marginBottom: 10 }}>{selected.name}</h3>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 4 }}>
+                  <span style={{ font: '600 36px/1 var(--serif)', color: 'var(--ink)' }}>
+                    {selected.score !== undefined ? selected.score.toFixed(1) : '—'}
+                  </span>
+                  <span style={{ fontSize: 14, color: 'var(--text)', fontWeight: 600 }}>
+                    {tierLabel(selected.score)}
+                  </span>
+                </div>
+                <div className="caption" style={{ marginBottom: 14 }}>Compound Risk Score, 0–100</div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button className="btn btn-primary" onClick={() => onNavigate('futures')}>
+                    Forecast →
+                  </button>
+                  <button className="btn btn-ghost" onClick={() => onNavigate('country')}>
+                    Country history
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="map-bar">
+            <div className="legend" aria-label="Map legend">
+              <span className="legend-title">Compound Risk Score</span>
+              {RISK_BANDS.map(b => (
+                <span key={b.label} className="legend-item">
+                  <span className="swatch" style={{ background: b.hex }} />
+                  {b.label} <span style={{ color: 'var(--muted)' }}>({b.range})</span>
+                </span>
+              ))}
+              <span className="legend-item">
+                <span className="swatch" style={{ background: NO_DATA_HEX }} />
+                No data
+              </span>
+            </div>
+            <span className="caption" style={{ marginLeft: 'auto' }}>
+              Click a country · scroll to zoom · drag to pan
+            </span>
+          </div>
+        </div>
+
+        <p className="caption" style={{ marginTop: 14, maxWidth: 820 }}>
+          The Compound Risk Score combines three forecasts: water scarcity (30%), political
+          instability (35%) and displacement pressure (35%). The bands are for comparing
+          countries; they are not validated alarm thresholds. Open a country's forecast to
+          see what drives its score.
         </p>
-      )}
+      </div>
     </div>
   )
 }
