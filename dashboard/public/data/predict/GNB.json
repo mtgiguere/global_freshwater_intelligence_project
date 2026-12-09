@@ -4,9 +4,10 @@
   "year": 2023,
   "scarcity_score": 0.3518,
   "instability_probability": 0.0505,
-  "migration_score": 0.4903,
-  "compound_risk_score": 29.5,
-  "expected_refugees": 2336.0,
+  "migration_score": 0.4763,
+  "compound_risk_score": 29.0,
+  "refugees_abroad": 1800.0,
+  "refugees_year": 2025,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -40,29 +41,6 @@
         "contribution": 0.4590964340860955,
         "value": 61.6363537721631,
         "typical": 97.29436480181135
-      }
-    ],
-    "migration": [
-      {
-        "variable": "refugee_outflow",
-        "effect": "raises",
-        "contribution": 0.09277205288410187,
-        "value": 2037.0000000000005,
-        "typical": 752.0
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.0638495549216168,
-        "value": 61.6363537721631,
-        "typical": 97.29436480181135
-      },
-      {
-        "variable": "fsi_score",
-        "effect": "raises",
-        "contribution": 0.03386320531368256,
-        "value": 91.3,
-        "typical": 68.19999999999999
       }
     ]
   }

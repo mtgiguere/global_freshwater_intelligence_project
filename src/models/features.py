@@ -116,9 +116,14 @@ def add_lag_features(
         into those positions.
     """
     result = panel.copy()
+    # Look the value up by calendar year, not by row position. Rows can skip years
+    # (training drops rows whose target is unreported), and shifting by row would then
+    # pass off an older year's value as last year's. A missing year gives NaN.
     for col in cols:
+        by_year = result.set_index(["iso3", "year"])[col]
         for lag in lags:
-            result[f"{col}_lag{lag}"] = result.groupby("iso3")[col].shift(lag)
+            wanted = pd.MultiIndex.from_arrays([result["iso3"], result["year"] - lag])
+            result[f"{col}_lag{lag}"] = by_year.reindex(wanted).to_numpy()
     return result
 
 
@@ -146,26 +151,25 @@ def add_rolling_features(
     Returns:
         A copy of ``panel`` with new columns appended for each (col, window)
         combination, named ``{col}_roll{window}_mean``. Rows that do not yet
-        have a full window of prior data are NaN (``min_periods=k`` enforces this —
-        we never return a mean based on fewer years than the window size, which
-        would be misleading for trend features).
+        have a full window of calendar years are NaN — we never return a mean based
+        on fewer years than the window size, which would be misleading for trend
+        features.
     """
     result = panel.copy()
+    # Average the window's calendar years, looked up by year rather than by row
+    # position: rows can skip years, and three consecutive rows can then span far more
+    # than three years. If any year in the window is missing, the average is unknown
+    # (the same rule as before: never a mean of fewer years than the window).
     for col in cols:
+        by_year = result.set_index(["iso3", "year"])[col]
         for window in windows:
-            # Python closures capture variables by reference, not by value.
-            # If we wrote `lambda x: x.rolling(window, ...).mean()` directly,
-            # all lambdas created in this loop would share the SAME `window`
-            # variable, and by the time any of them executes, `window` would
-            # hold only the final value from the loop iteration — all rolling
-            # features would use the same (wrong) window size. Binding to a
-            # local `w` here, or using a default argument `k=w` in the lambda,
-            # captures the current value of `window` at the moment the lambda
-            # is created, which is the correct behaviour.
-            w = window  # bind loop variable to freeze its current value
-            result[f"{col}_roll{w}_mean"] = result.groupby("iso3")[col].transform(
-                lambda x, k=w: x.rolling(k, min_periods=k).mean()
-            )
+            years_back = [
+                by_year.reindex(
+                    pd.MultiIndex.from_arrays([result["iso3"], result["year"] - k])
+                ).to_numpy()
+                for k in range(window)
+            ]
+            result[f"{col}_roll{window}_mean"] = np.mean(years_back, axis=0)
     return result
 
 

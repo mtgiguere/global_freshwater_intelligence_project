@@ -126,12 +126,15 @@ class CountryPrediction(BaseModel):
       jump in political fragility or a new armed conflict in the next 3 years?
       This is a true probability (0 to 1) from an XGBoost binary classifier.
 
-    - migration_score: How much forced displacement is the country likely to
-      generate? Produced by a RandomForest regression model trained to predict
-      log(refugee outflow + 1). Normalised to 0-1 using training-set min/max.
+    - migration_score: How many people from this country are living abroad as
+      refugees, from UNHCR's latest count (not a model: no model beat "same as last
+      year" in testing; see docs/METHODOLOGY_NOTES.md). log(refugees + 1) divided by
+      log(largest count in the data + 1), so 0 = none and 1 = the largest crisis on
+      record. None when UNHCR has no count for the country.
 
     - compound_risk_score: A weighted average of the three scores above, scaled
-      to 0-100. Weights: scarcity 30%, instability 35%, migration 35%.
+      to 0-100. Weights: scarcity 30%, instability 35%, displacement 35%. When a
+      part is missing, the others' weights are scaled up to add to 100%.
 
     - is_trained: This flag tells the dashboard whether the scores are real
       model outputs or synthetic placeholder data. If False, the MLFutures
@@ -145,22 +148,24 @@ class CountryPrediction(BaseModel):
     year: int = Field(..., description="Projection year")
     scarcity_score: float = Field(..., ge=0, le=1)
     instability_probability: float = Field(..., ge=0, le=1)
-    migration_score: float = Field(..., ge=0, le=1)
+    migration_score: float | None = Field(..., ge=0, le=1)
     compound_risk_score: float = Field(..., ge=0, le=100)
-    expected_refugees: float | None = Field(
+    refugees_abroad: float | None = Field(
         None,
         description=(
-            "The displacement model's prediction in people: how many people from this "
-            "country it expects to be living abroad as refugees (UNHCR's running total). "
-            "migration_score places the same prediction on a 0-1 log scale for comparison; "
-            "this gives it in plain numbers. Only present when real trained models are used."
+            "UNHCR's latest count of people from this country living abroad as refugees "
+            "(a year-end running total, not people leaving that year). migration_score "
+            "places the same number on a 0-1 log scale; this gives it in people."
         ),
+    )
+    refugees_year: int | None = Field(
+        None, description="The year refugees_abroad was counted (end of that year)."
     )
     typical_refugees: float | None = Field(
         None,
         description=(
             "The typical country's refugees living abroad (median, across countries, of "
-            "each country's latest UNHCR count), to read expected_refugees against."
+            "each country's latest UNHCR count), to read refugees_abroad against."
         ),
     )
     is_trained: bool = Field(
@@ -172,8 +177,9 @@ class CountryPrediction(BaseModel):
     drivers: dict[str, list[Driver]] | None = Field(
         None,
         description=(
-            "Why each score is what it is: for each model ('scarcity', 'instability', "
-            "'migration'), the inputs that moved this country's prediction most. "
+            "Why each model score is what it is: for each model ('scarcity', 'instability'), "
+            "the inputs that moved this country's prediction most. Displacement has none: "
+            "it is UNHCR's count, not a model. "
             "Only present when real trained models are used."
         ),
     )

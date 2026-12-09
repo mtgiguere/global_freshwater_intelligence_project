@@ -7,7 +7,8 @@ audience: a country scoring 80+ is in a critical situation.
 Components and weights (from GFIP project plan):
   Water Scarcity Index:    30%  (how severe is current and projected water stress?)
   Instability Risk:        35%  (what is the probability of political collapse?)
-  Migration Pressure:      35%  (how much forced displacement is the country generating?)
+  Displacement:            35%  (how many of its people live abroad as refugees? UNHCR's
+                                latest count, not a model; the key is still "migration")
 
 All three component inputs must be normalised to [0, 1] before combining.
 The final score is multiplied by 100 to produce a human-readable 0-100 scale.
@@ -115,8 +116,13 @@ def compute_compound_risk_score(
         matches the ordering of the three input arrays — element i of the output
         corresponds to element i of each input.
     """
-    return (
-        WEIGHTS["scarcity"] * scarcity
-        + WEIGHTS["instability"] * instability
-        + WEIGHTS["migration"] * migration
-    ) * 100.0
+    # A component can be missing (NaN), for example a country UNHCR has never counted
+    # (every mapped country has a count as of December 2026). "No data" is not "no risk", so
+    # the score comes from the components that exist, their weights scaled up to add
+    # to 1. With all three present this is exactly the weighted sum.
+    parts = np.vstack([scarcity, instability, migration]).astype(float)
+    weights = np.array([WEIGHTS["scarcity"], WEIGHTS["instability"], WEIGHTS["migration"]])
+    present = ~np.isnan(parts)
+    weighted = np.where(present, parts, 0.0) * weights[:, None]
+    weight_present = (present * weights[:, None]).sum(axis=0)
+    return weighted.sum(axis=0) / weight_present * 100.0

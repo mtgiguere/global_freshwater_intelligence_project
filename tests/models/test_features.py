@@ -65,6 +65,19 @@ def test_add_lag_features_correct_value():
     assert val_2000 == lag_2001
 
 
+def test_add_lag_features_leaves_the_lag_blank_when_the_previous_year_is_missing():
+    """A lag-1 value must come from the previous calendar year, not the previous row.
+
+    Training drops rows whose target is unreported, so a country's rows can skip
+    years. Shifting by row then passes off a value from two or more years earlier as
+    "last year". When the previous calendar year has no row, the lag is unknown.
+    """
+    panel = pd.DataFrame({"iso3": ["NAM"] * 3, "year": [2018, 2019, 2022], "x": [1.0, 2.0, 5.0]})
+    result = add_lag_features(panel, cols=["x"], lags=[1])
+    assert result.loc[result["year"] == 2019, "x_lag1"].iloc[0] == 1.0
+    assert np.isnan(result.loc[result["year"] == 2022, "x_lag1"].iloc[0])
+
+
 # ---------------------------------------------------------------------------
 # add_rolling_features
 # ---------------------------------------------------------------------------
@@ -84,6 +97,20 @@ def test_add_rolling_features_is_within_country():
     for iso3 in panel["iso3"].unique():
         subset = result[result["iso3"] == iso3].sort_values("year")
         assert subset["freshwater_roll3_mean"].iloc[:2].isna().all()
+
+
+def test_add_rolling_features_averages_the_last_three_calendar_years_not_three_rows():
+    """A 3-year average must cover the year itself and the two before it.
+
+    When rows skip years, three consecutive rows can span far more than three years.
+    If any of the three years is missing, the average is unknown.
+    """
+    panel = pd.DataFrame(
+        {"iso3": ["NAM"] * 4, "year": [2016, 2017, 2018, 2022], "x": [1.0, 2.0, 3.0, 9.0]}
+    )
+    result = add_rolling_features(panel, cols=["x"], windows=[3])
+    assert result.loc[result["year"] == 2018, "x_roll3_mean"].iloc[0] == 2.0
+    assert np.isnan(result.loc[result["year"] == 2022, "x_roll3_mean"].iloc[0])
 
 
 # ---------------------------------------------------------------------------

@@ -124,8 +124,8 @@ were above a 30% chance against 4 now. Twenty countries changed band on the risk
 
 **Open issue — the displacement model loses to "same as last year"**, before and after
 this change, and it underestimates the largest crises (Syria about 2.6 million predicted
-against 6.5 million). Planned fix: predict the change from last year's count rather than
-the count itself, and keep it only if it beats the baseline.
+against 6.5 million). Resolved by retiring the model: see "Displacement: No Model Beat
+'Same as Last Year'" below.
 
 **Earlier figure corrected:** a test-AUC of 0.74 quoted before this backtest came from a
 split that trained on 2012-2014 rows whose outcome windows reached into the test years
@@ -203,6 +203,57 @@ countries without a published figure, 1 is Puerto Rico's refugee count.
 per person goes with "roughly 47% lower GDP per person"; with β = 0.469 it was 28%
 (0.5^0.469 = 0.72), and with today's β = 0.314 it is 20%. H2 said "about 11 points higher";
 β is per natural-log unit, so halving (ln 0.5 = -0.69) gives about 8 points.
+
+## Displacement: No Model Beat "Same as Last Year" (December 2026)
+
+Reproduce with `PYTHONPATH=. python scripts/displacement_experiment.py`.
+
+The displacement model predicted each country's year-end count of refugees abroad
+(UNHCR, log(refugees + 1)) from last year's inputs. It lost to the simplest baseline,
+"the same as last year", and badly underestimated the largest crises. Before retiring
+it, we tested the obvious fix and longer horizons. Train on target years before 2015,
+test on 2015 onward; RMSE on log(refugees + 1), lower is better; "big" = crises of
+100,000 or more.
+
+**One year ahead** (1,429 test rows, 174 big):
+
+| Variant | RMSE all | RMSE big | Syria 2016 (actual 5.5M) |
+|---|---|---|---|
+| Same as last year | **0.420** | **0.500** | 4.9M |
+| Random Forest, predicts the count (the model on the site) | 0.487 | 0.573 | 2.3M |
+| Random Forest, predicts the change from last year | 0.458 | 0.520 | 5.1M |
+| XGBoost depth 2, predicts the change | 0.429 | 0.509 | 5.1M |
+| Random Forest, predicts the change, without last year's count as an input | 0.429 | 0.504 | 5.6M |
+
+**Further ahead**, predicting the change from the current count:
+
+| Horizon | No change | XGBoost depth 2 | Random Forest | Big crises: no change / best model |
+|---|---|---|---|---|
+| 3 years | 0.677 | 0.671 | 0.662 | 0.836 / 0.862 |
+| 5 years | 0.918 | 0.892 | 0.886 | 1.272 / 1.241 |
+
+Predicting the change fixed the Syria underestimate, but nothing beat "same as last year"
+one year ahead, and the 2-3.5% gains at 3-5 years vanish or reverse on the big crises,
+the cases that matter. No input foresaw Ukraine 2022 (about 30,000 refugees abroad to 5.7
+million in a year). Refugee totals are driven by wars and persecution that yearly water,
+income, conflict and fragility data cannot see coming.
+
+**Decision:** the site shows UNHCR's latest count instead of a forecast, labelled with the
+year it was counted. Its score is log(refugees + 1) / log(largest count on record + 1),
+so 0 = none and 1 = the largest crisis in the data (6.85 million). When a country has no
+count, its Compound Risk Score uses the two other parts, their weights scaled up to add
+to 100%; every mapped country has a count today. Effects: Syria and Ukraine now show
+their real counts (4.9 and 5.2 million at the end of 2025) where the model expected 2.6
+and 2.0 million. Puerto Rico's combined score fell from 27.1 to 13.4: UNHCR counts 0
+refugees from it (Puerto Ricans are US citizens), where the model had invented 583.
+Countries with a few dozen refugees abroad rose slightly (Denmark 18.6 to 24.5), because
+the scale now starts at zero rather than at the model's smallest prediction. Sixteen
+countries changed band.
+
+**Also fixed:** lag and rolling features looked one *row* back, not one calendar year.
+Where rows skip years (training drops rows with no target), "last year" could be older.
+They now look up the calendar year and leave a gap when it is missing. The water
+scarcity and instability results did not change.
 
 ## H1, H2, H3, H5 Measure Population Growth, Not Changing Water
 

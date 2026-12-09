@@ -154,24 +154,40 @@ describe('MLFutures', () => {
     expect(screen.getByRole('listitem')).toHaveTextContent(/refugees from this country living abroad \(total\): 317 people/i)
   })
 
-  it('states the displacement forecast in people, against the typical country', async () => {
-    // The displacement score sits on a log scale, so "34 of 100" was a few hundred
-    // people for Namibia, yet it read as "MODERATE: a noticeable refugee outflow".
-    // The summary now says the number of people and compares it with the typical
-    // country, the same way the instability card compares its probability.
+  it("states UNHCR's latest refugee count and its year, against the typical country", async () => {
+    // No model beat "same as last year" at forecasting refugees, so the card shows
+    // UNHCR's own count, with the year it was counted, next to the typical country.
     vi.mocked(api.predictCountry).mockResolvedValue({
       ...MOCK_PREDICTION,
-      migration_score: 0.34,
-      expected_refugees: 341,
+      migration_score: 0.98,
+      refugees_abroad: 5_224_131,
+      refugees_year: 2025,
       typical_refugees: 752,
     })
-    render(<MLFutures iso3="NAM" />)
+    render(<MLFutures iso3="UKR" />)
     await waitFor(() =>
       expect(
-        screen.getByText(/BELOW TYPICAL — The model expects about 340 people from this country to be living abroad as refugees \(typical country: about 750\)/)
+        screen.getByText(/WELL ABOVE TYPICAL — UNHCR counted about 5\.2 million people from this country living abroad as refugees at the end of 2025 \(typical country: about 750\)/)
       ).toBeInTheDocument()
     )
   })
+
+  it('says "no data" without a score bar when UNHCR has no count for the country', async () => {
+    // An empty bar would read as "no refugees". With no count, the card says so and
+    // shows no bar; the other two cards keep theirs.
+    vi.mocked(api.predictCountry).mockResolvedValue({
+      ...MOCK_PREDICTION,
+      migration_score: null,
+      refugees_abroad: null,
+      refugees_year: null,
+    })
+    render(<MLFutures iso3="XYZ" />)
+    await waitFor(() =>
+      expect(screen.getByText(/no data — UNHCR has no count of refugees from this country/i)).toBeInTheDocument()
+    )
+    expect(screen.getAllByRole('meter')).toHaveLength(2)
+  })
+
   it('says income is adjusted for local prices', async () => {
     // Income comes from the World Bank series adjusted for what money buys locally
     // ("purchasing power parity"). Saying so in plain words lets a reader compare

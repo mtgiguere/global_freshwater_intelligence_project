@@ -258,8 +258,9 @@ export default function GlobalWaterAtlas({
         </div>
 
         <p className="caption" style={{ marginTop: 14, maxWidth: 820 }}>
-          The Compound Risk Score combines three forecasts: water scarcity (30%), political
-          instability (35%) and displacement pressure (35%). The bands are for comparing
+          The Compound Risk Score combines three parts: forecasts of water scarcity (30%) and
+          political instability (35%), and UNHCR's latest count of refugees abroad (35%). The
+          bands are for comparing
           countries; they are not validated alarm thresholds. Open a country's forecast to
           see what drives its score.
         </p>

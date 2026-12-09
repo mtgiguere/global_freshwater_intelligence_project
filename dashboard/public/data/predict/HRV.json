@@ -4,9 +4,10 @@
   "year": 2023,
   "scarcity_score": 0.3222,
   "instability_probability": 0.0168,
-  "migration_score": 0.617,
-  "compound_risk_score": 31.8,
-  "expected_refugees": 13720.0,
+  "migration_score": 0.6197,
+  "compound_risk_score": 31.9,
+  "refugees_abroad": 17207.0,
+  "refugees_year": 2025,
   "typical_refugees": 752.0,
   "is_trained": true,
   "drivers": {
@@ -40,15 +41,6 @@
         "contribution": -0.47132920391391964,
         "value": 39863.91093776491,
         "typical": 18882.561069959702
-      }
-    ],
-    "migration": [
-      {
-        "variable": "refugee_outflow",
-        "effect": "raises",
-        "contribution": 2.0477360878326,
-        "value": 17698.000000000007,
-        "typical": 752.0
       }
     ]
   }
