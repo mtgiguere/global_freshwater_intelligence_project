@@ -151,10 +151,30 @@ export interface HypothesisResult {
   p_value: number;
   /** Number of country-year observations used in this regression. */
   n_obs: number;
-  /** True if p_value < 0.05 AND the sign of beta matches the predicted direction. */
+  /** True only if p_value < 0.05 (statistically significant). */
   confirmed: boolean;
   /** Optional plain-language note about caveats or methodological choices. */
   note?: string;
+  /**
+   * The pattern behind the result: dots plus a fitted line whose slope is `beta`
+   * (built by src/pipeline/finding_charts.py). Absent when the API runs without
+   * the Master Panel.
+   */
+  chart?: FindingChart | null;
+}
+
+/** One dot: a group of `n` country-years (H1–H6) or one country (`name`, H7). */
+export interface ChartPoint {
+  x: number;
+  y: number;
+  n?: number | null;
+  name?: string | null;
+}
+
+/** A finding's chart, in the units the page shows (percent, points, years…). */
+export interface FindingChart {
+  points: ChartPoint[];
+  line: { x: number; y: number }[];
 }
 
 /**

@@ -66,6 +66,7 @@ from src.api.schemas import (
     CountryDetail,
     CountryPrediction,
     CountryRisk,
+    FindingChart,
     HealthResponse,
     HypothesisResult,
     TimeSeriesPoint,
@@ -73,6 +74,7 @@ from src.api.schemas import (
 from src.models.explain import VARIABLE_SOURCES, describe_drivers, explain_prediction
 from src.models.features import CORE_INPUTS, trim_to_forecast_year
 from src.pipeline.events import label_jumps
+from src.pipeline.finding_charts import finding_charts
 
 app = FastAPI(
     title="GFIP API",
@@ -454,9 +456,21 @@ def hypotheses_summary() -> list[HypothesisResult]:
     """Return Phase 3 hypothesis testing results for all H1-H7.
 
     Used by the Outcomes Explorer panel to display effect sizes and
-    statistical significance alongside the scatter plots.
+    statistical significance. When the Master Panel is present each result also
+    carries its chart: the data the regression used, with a fitted line whose
+    slope is the published beta (src/pipeline/finding_charts.py).
     """
-    return _HYPOTHESIS_RESULTS
+    panel = _load_panel()
+    if panel is None:
+        return _HYPOTHESIS_RESULTS
+    charts = finding_charts(panel)
+    # H7's dots are countries: name them for the hover, in place of the ISO3 code.
+    for point in charts["H7"]["points"]:
+        point["name"] = _country_name(point.pop("iso3"))
+    return [
+        result.model_copy(update={"chart": FindingChart(**charts[result.id])})
+        for result in _HYPOTHESIS_RESULTS
+    ]
 
 
 # Synthetic prediction data for CI / environments without a trained model file.

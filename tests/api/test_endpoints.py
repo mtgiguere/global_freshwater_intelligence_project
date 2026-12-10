@@ -119,6 +119,41 @@ def test_hypotheses_summary_contains_all_hypotheses():
         assert expected in ids
 
 
+def test_hypotheses_carry_no_chart_without_the_master_panel():
+    """Without the panel (CI, a fresh clone) the findings still load, just without charts."""
+    with patch("src.api.main._load_panel", return_value=None):
+        data = client.get("/api/v1/hypotheses").json()
+    assert all(h["chart"] is None for h in data)
+
+
+def _findings_panel() -> pd.DataFrame:
+    """Every column the findings use, for ten real countries over 2002-2024."""
+    rng = np.random.default_rng(3)
+    countries = ["EGY", "IND", "BRA", "KEN", "FRA", "USA", "PAK", "NGA", "PER", "VNM"]
+    rows = [
+        {"iso3": iso3, "year": year, "grace_lwe_anomaly_cm": -0.5 * c * (year - 2002)}
+        for c, iso3 in enumerate(countries)
+        for year in range(2002, 2025)
+    ]
+    panel = pd.DataFrame(rows)
+    size = len(panel)
+    panel["gdp_pc_ppp"] = rng.uniform(1_000, 50_000, size)
+    panel["renewable_freshwater_percap"] = rng.uniform(100, 20_000, size)
+    panel["refugee_outflow"] = rng.integers(0, 10_000, size)
+    panel["ucdp_conflict_binary"] = rng.integers(0, 2, size)
+    for column in ("fsi_score", "basic_water_access_pct", "life_expectancy", "u5mr", "gini"):
+        panel[column] = rng.uniform(10, 90, size)
+    return panel
+
+
+def test_hypotheses_carry_their_chart_with_country_names_on_the_groundwater_dots():
+    with patch("src.api.main._load_panel", return_value=_findings_panel()):
+        data = {h["id"]: h for h in client.get("/api/v1/hypotheses").json()}
+    assert len(data["H1"]["chart"]["points"]) == 20
+    names = {point["name"] for point in data["H7"]["chart"]["points"]}
+    assert "Egypt" in names
+
+
 # ---------------------------------------------------------------------------
 # Country prediction endpoint
 # ---------------------------------------------------------------------------

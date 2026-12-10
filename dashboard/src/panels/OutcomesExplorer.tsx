@@ -28,13 +28,15 @@
  * n_obs: the number of country-year observations used in this regression. Larger
  * samples give more power to detect small effects.
  *
- * The scatter plots showing H1–H7 pairwise relationships are planned for Phase 5
- * iteration 2 using Recharts.
+ * CHARTS: each card shows the pattern behind its result (components/FindingChart.tsx):
+ * the data the regression used, with a line whose slope is the published beta.
  */
 
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
 import type { HypothesisResult, TimeSeriesPoint } from "../api/client";
+import FindingChart, { DotTable } from "../components/FindingChart";
+import type { AxisText } from "../components/FindingChart";
 
 // ---------------------------------------------------------------------------
 // Country spotlight — maps each hypothesis to the timeseries fields it needs
@@ -128,6 +130,90 @@ function latestValue(
   }
   return null;
 }
+
+// ---------------------------------------------------------------------------
+// Chart wording — what each finding's axes measure
+// ---------------------------------------------------------------------------
+
+const WATER_PER_PERSON: AxisText = {
+  caption: "Water per person, % above or below usual",
+  name: "Water per person",
+  unit: "%",
+};
+const WATER_ACCESS: AxisText = {
+  caption: "Drinking water access, percentage points above or below usual",
+  name: "Water access",
+  unit: " percentage points",
+};
+const INCOME_HELD = "Income is held steady.";
+
+/**
+ * Axis wording for each finding's chart. The numbers arrive already in these
+ * units (src/pipeline/finding_charts.py turns log values into percent and the
+ * yes/no conflict measure into percentage points of chance).
+ */
+const CHART_TEXT: Record<string, { x: AxisText; y: AxisText; note?: string }> = {
+  H1: {
+    x: WATER_PER_PERSON,
+    y: { caption: "Income per person, % above or below usual", name: "Income per person", unit: "%" },
+  },
+  H2: {
+    x: WATER_PER_PERSON,
+    y: {
+      caption: "Fragile States Index, points above or below usual (higher is more fragile)",
+      name: "Fragility",
+      unit: " points",
+    },
+  },
+  H3: {
+    x: WATER_PER_PERSON,
+    y: {
+      caption: "Chance of armed conflict, percentage points above or below usual",
+      name: "Chance of conflict",
+      unit: " percentage points",
+    },
+  },
+  H4: {
+    x: WATER_ACCESS,
+    y: { caption: "Life expectancy, years above or below usual", name: "Life expectancy", unit: " years" },
+    note: INCOME_HELD,
+  },
+  H4b: {
+    x: WATER_ACCESS,
+    y: {
+      caption: "Deaths before age 5 per 1,000 births, above or below usual",
+      name: "Child deaths",
+      unit: " per 1,000 births",
+    },
+    note: INCOME_HELD,
+  },
+  H5: {
+    x: WATER_PER_PERSON,
+    y: { caption: "People leaving as refugees, % above or below usual", name: "Refugees leaving", unit: "%" },
+    note: INCOME_HELD,
+  },
+  H6: {
+    x: WATER_ACCESS,
+    y: {
+      caption: "Gini inequality index, points above or below usual (higher is more unequal)",
+      name: "Inequality",
+      unit: " points",
+    },
+    note: INCOME_HELD,
+  },
+  H7: {
+    x: {
+      caption: "Groundwater trend, cm of water a year (below 0: drying out)",
+      name: "Groundwater trend",
+      unit: " cm a year",
+    },
+    y: {
+      caption: "Income in 2018–2024, % above or below countries that started equally rich",
+      name: "Later income",
+      unit: "%",
+    },
+  },
+};
 
 // ---------------------------------------------------------------------------
 // Plain-language context cards
@@ -262,10 +348,10 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       up with a lower GDP in 2020 than we would have predicted? The expected sign
       is negative: faster depletion → worse economic trajectory.`,
     insight: `Statistically significant (β = -0.030, p = 0.037). Countries depleting their groundwater
-      faster end up economically worse off than their starting point would predict.
-      The small coefficient reflects the log-log scale — in absolute terms, the
-      effect is economically meaningful for countries highly dependent on aquifer
-      irrigation (e.g. northern India, the Saharan states, the US High Plains).
+      faster end up economically worse off than their starting point would predict:
+      each extra centimetre of water lost a year goes with about 3% lower income
+      per person later on. That matters most where farming depends on pumping
+      aquifers (e.g. northern India, the Saharan states, the US High Plains).
       Unlike H1–H3 and H5, this uses water storage that really does change from
       year to year. With only 156 countries (GRACE data begins in 2002) and p close
       to 0.05, it should be treated as promising rather than settled.`,
@@ -455,6 +541,12 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
                 </p>
               )}
 
+              {/* The pattern behind the result. Shown right after the finding so the
+                  reader sees the evidence before anything else. */}
+              {h.chart && CHART_TEXT[h.id] && (
+                <FindingChart chart={h.chart} {...CHART_TEXT[h.id]} />
+              )}
+
               {/* Country spotlight — shown immediately after the finding so the
                   reader can connect the global result to a specific country */}
               {countryTs.length > 0 && HYPOTHESIS_VARS[h.id] && (
@@ -481,6 +573,9 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
                     <span><strong>n</strong> = {h.n_obs.toLocaleString()} country-years</span>
                   </div>
                   <p style={{ margin: "0 0 8px", fontSize: 13, color: "#444" }}>{interpret(h)}</p>
+                  {h.chart && CHART_TEXT[h.id] && (
+                    <DotTable chart={h.chart} x={CHART_TEXT[h.id].x} y={CHART_TEXT[h.id].y} />
+                  )}
                   {h.note && (
                     <p style={{ margin: "0 0 8px", fontSize: 12, color: "#888", fontStyle: "italic" }}>
                       {h.note}
