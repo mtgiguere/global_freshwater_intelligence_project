@@ -278,6 +278,30 @@ life expectancy was pinned on its conflict with al-Qaida.
 other than COVID-19 (the Haiti earthquake, Ebola) are not yet named: ReliefWeb's
 disasters API now requires an approved app name, which GFIP has requested.
 
+## Charts on the Findings Page (December 2026)
+
+Each finding card shows the data behind its result (`src/pipeline/finding_charts.py`).
+A plain scatter of countries side by side would be the wrong picture: H1-H6 compare each
+country with itself over time, after taking out what happened worldwide each year (two-way
+fixed effects), and differences between countries are much larger and have many causes.
+
+**H1-H6.** From each country-year, both the water measure and the outcome have the
+country's usual level and the year's worldwide level removed (repeated until stable, since
+countries cover different years); for H4-H6 the part that moves with income is removed too.
+The leftovers are sorted by the water measure and grouped into 20 dots of equal size. By the
+Frisch-Waugh-Lovell theorem, the line through these leftovers has exactly the regression's
+slope. Countries seen in only one year are left out, as R's fixest does, so the dots add up
+to the published number of country-years. Log values are shown as percent above or below
+usual; H3's yes/no conflict measure as percentage points of chance.
+
+**H7.** One dot per country: its groundwater trend against its 2018-2024 income compared
+with a country of the same 2003-2007 income and an average groundwater trend (the
+regression's leftover plus the groundwater part of the fit, a "partial residual" plot).
+
+**Check (December 2026 panel):** every chart's slope and count match the published
+results: H1 0.3143 (5,716), H2 -11.059 (2,902), H3 -0.049 (10,438), H4 0.184 (4,770),
+H4b -1.796 (4,538), H5 -0.898 (3,923), H6 -0.053 (1,797), H7 -0.030 (156 countries).
+
 ## H1, H2, H3, H5 Measure Population Growth, Not Changing Water
 
 AQUASTAT's total renewable water resources is a long-term average, fixed for each

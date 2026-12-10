@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-235 countries · 1946–2026 · 238 Python tests · 68 frontend tests · 94.5% coverage
+235 countries · 1946–2026 · 251 Python tests · 70 frontend tests · 95.0% coverage
 
 ---
 
@@ -76,7 +76,7 @@ picture of a country's future.
 | Panel | What it shows |
 |-------|--------------|
 | **Global Water Atlas** | Interactive world map. Countries coloured by Compound Risk Score. Point at a country for its score, click it to open its data, or show every country as a table. |
-| **Global Outcomes Explorer** | The H1–H7 hypothesis results — global findings plus a "Country Spotlight" showing where the selected country sits on each relationship. |
+| **Global Outcomes Explorer** | The H1–H7 hypothesis results — global findings, a chart of the data behind each one (its line has the published slope), plus a "Country Spotlight" showing where the selected country sits on each relationship. |
 | **Country Deep Dive** | Historical time-series charts for the selected country: freshwater per capita, GDP, life expectancy, FSI fragility score. Sharp jumps are ringed and named with a conflict or worldwide crisis at the same time. |
 | **Risk Forecast (ML Futures)** | Water Scarcity Forecast and Political Instability Forecast (ML models), UNHCR's latest count of refugees abroad, and the combined Compound Risk Score. |
 

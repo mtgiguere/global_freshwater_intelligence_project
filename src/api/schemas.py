@@ -204,6 +204,34 @@ class CountryPrediction(BaseModel):
     )
 
 
+class ChartPoint(BaseModel):
+    """One dot on a findings-page chart (see src/pipeline/finding_charts.py).
+
+    For H1-H6 a dot groups many country-years (`n`); for H7 it is one country (`name`).
+    Both axes are in the units the page shows: percent, percentage points, years or
+    index points, each compared with the usual level.
+    """
+
+    x: float
+    y: float
+    n: int | None = Field(default=None, description="Country-years grouped in this dot (H1-H6)")
+    name: str | None = Field(default=None, description="The country this dot is (H7)")
+
+
+class LinePoint(BaseModel):
+    """A point on a chart's fitted line, whose slope is the published beta."""
+
+    x: float
+    y: float
+
+
+class FindingChart(BaseModel):
+    """The data behind one finding: dots plus the fitted line through them."""
+
+    points: list[ChartPoint]
+    line: list[LinePoint]
+
+
 class HypothesisResult(BaseModel):
     """A single statistical hypothesis test result from the Phase 3 R analysis.
 
@@ -253,7 +281,7 @@ class HypothesisResult(BaseModel):
         description=(
             "Statistical significance: the probability of observing a beta this large (or larger) "
             "purely by chance if the true relationship were zero. Lower is more confident. "
-            "p < 0.05 is the conventional threshold; we use p < 0.15 directionally."
+            "p < 0.05 is the conventional threshold, and the one used here."
         ),
     )
     n_obs: int = Field(
@@ -266,9 +294,9 @@ class HypothesisResult(BaseModel):
     confirmed: bool = Field(
         ...,
         description=(
-            "True if the hypothesis was directionally supported at p < 0.15. "
-            "Check the `note` field for borderline cases where the direction was correct "
-            "but the p-value exceeded the conventional 0.05 threshold."
+            "True only if the result is statistically significant (p < 0.05). "
+            "Check the `note` field for results whose direction fits the theory "
+            "but which miss that threshold."
         ),
     )
     note: str | None = Field(
@@ -277,4 +305,8 @@ class HypothesisResult(BaseModel):
             "Optional plain-language clarification for borderline results or methodological "
             "choices, e.g. 'Directionally confirmed; p=0.08' or data-availability caveats."
         ),
+    )
+    chart: FindingChart | None = Field(
+        default=None,
+        description="The pattern behind the result, or None when the Master Panel is absent.",
     )

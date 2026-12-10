@@ -15,7 +15,7 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 238 Python tests · 68 frontend tests · 94.5% coverage.**
+**All five phases complete and deployed. 251 Python tests · 70 frontend tests · 95.0% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
@@ -86,11 +86,11 @@ All endpoints have a synthetic CI fallback — the API works without the real pa
 | Panel | Key tech |
 |-------|---------|
 | `GlobalWaterAtlas` | Deck.gl MapView (flat Mercator) + GeoJsonLayer, CRS colour bins, hover tooltip, country click, `wrapLongitude: true`, table view (all countries, opens the forecast) |
-| `OutcomesExplorer` | H1–H7 findings-first layout, country spotlight, stats in expandable |
+| `OutcomesExplorer` | H1–H7 findings-first layout, a chart per finding (`components/FindingChart.tsx`, data from `src/pipeline/finding_charts.py`; line slope = published beta), country spotlight, stats in expandable |
 | `CountryDeepDive` | Recharts LineChart (4 metrics), cancellation pattern, sharp jumps ringed and named with an event (`src/pipeline/events.py`: UCDP conflicts + worldwide events) |
 | `MLFutures` | `/predict` endpoint or static JSON, score bars, `is_trained` warning banner |
 
-Note: `HypothesisDetail` was planned but not built — hypothesis scatter content lives in `OutcomesExplorer`.
+Note: `HypothesisDetail` was planned but not built — the findings charts live in `OutcomesExplorer`.
 
 **Static deployment:** `dashboard/public/data/` holds pre-generated JSON for all endpoints.
 `dashboard/src/api/client.ts` reads from static files when `VITE_API_URL` is not set.
@@ -296,7 +296,7 @@ gfip/
   notebooks/      # Jupyter EDA and analysis notebooks
   src/
     ingest/       # One module per data source — complete
-    pipeline/     # master_panel.py + validate.py + assemble.py + events.py — complete
+    pipeline/     # master_panel.py + validate.py + assemble.py + events.py + finding_charts.py — complete
     models/       # ML training & evaluation (Phase 4)
     api/          # FastAPI application (Phase 4)
   dashboard/      # React + TypeScript (Phase 5)
