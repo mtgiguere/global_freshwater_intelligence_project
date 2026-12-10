@@ -519,7 +519,7 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
               borderLeft: `4px solid ${h.confirmed ? "#2e7d32" : "#e65100"}`,
             }}>
               {/* Header row */}
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 12px", marginBottom: 10 }}>
                 <span style={{ fontWeight: 700, fontSize: 18, color: "#1a3a5c" }}>{h.id}</span>
                 <span style={{ fontWeight: 500 }}>{h.label}</span>
                 <span style={{

@@ -115,6 +115,16 @@ button { font: inherit; }
 .tab:hover { color: #fff; }
 .tab[aria-current="page"] { color: #fff; border-bottom-color: #7fb8e6; }
 
+/* Phones: the header scrolls away instead of staying pinned (pinned, it covered a
+   third of the screen), the four tabs share one row, and search takes the full width. */
+@media (max-width: 720px) {
+  .site-header { position: static; }
+  .site-header .container { gap: 0 12px; padding-top: 10px; padding-bottom: 10px; }
+  .tabs { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 0; }
+  .tab { padding: 12px 8px 10px; font-size: 13px; white-space: nowrap; }
+  .site-header .container > :last-child { width: 100%; }
+}
+
 .notice {
   background: var(--navy-2);
   color: rgba(255, 255, 255, 0.75);
@@ -144,6 +154,8 @@ button { font: inherit; }
 .stats { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
 .stat-value { font: 600 34px/1 var(--serif); color: #fff; }
 .stat-label { font-size: 13px; color: rgba(255, 255, 255, 0.7); margin-top: 6px; max-width: 170px; }
+/* Phones: the four headline numbers sit two by two rather than in one tall column. */
+@media (max-width: 720px) { .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; } }
 
 /* The map card rises into the hero for depth. */
 .map-card { margin-top: -88px; overflow: hidden; }
