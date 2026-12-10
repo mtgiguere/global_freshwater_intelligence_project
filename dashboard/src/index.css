@@ -191,3 +191,14 @@ button { font: inherit; }
   color: var(--muted);
 }
 .site-footer p { margin: 0 0 6px; max-width: 860px; }
+
+/* Table view of the risk map: the same scores as a list, for keyboard and
+   screen-reader users and anyone who prefers reading to a map. */
+.risk-table { width: 100%; max-width: 640px; margin-top: 14px; border-collapse: collapse; font-size: 14px; }
+.risk-table caption { text-align: left; padding-bottom: 8px; }
+.risk-table th { text-align: left; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); padding: 6px 10px; }
+.risk-table td { border-bottom: 1px solid var(--line); padding: 6px 10px; color: var(--text); }
+.risk-table td:nth-child(2), .risk-table th:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* A button that reads as a link: it acts inside the page rather than loading one. */
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--water); text-decoration: underline; cursor: pointer; text-align: left; }

@@ -86,6 +86,9 @@ export default function GlobalWaterAtlas({
   const [risks, setRisks] = useState<CountryRisk[]>([])
   const [loading, setLoading] = useState(true)
   const [selected, setSelected] = useState<SelectedCountry | null>(null)
+  // The table view: every country's score as a list, for keyboard and screen-reader
+  // users and anyone who prefers reading to a map. Closed until asked for.
+  const [showTable, setShowTable] = useState(false)
 
   useEffect(() => {
     api.globalRisk()
@@ -102,6 +105,30 @@ export default function GlobalWaterAtlas({
     for (const r of risks) m.set(r.iso3, r.country_name)
     return m
   }, [risks])
+
+  // Unscored places (e.g. Greenland) are not in the risk list; fall back to the map's
+  // own name so the card and the hover text never show a bare code.
+  const placeName = (object: { id?: string | number; properties?: GeoJsonProperties }) => {
+    const iso3 = iso3FromMapId(object.id)
+    return (iso3 && nameIndex.get(iso3)) || object.properties?.name || iso3 || ''
+  }
+
+  // Hover text: name, score and band, so readers can scan the map without clicking.
+  const tooltip = ({ object }: { object?: { id?: string | number; properties?: GeoJsonProperties } }) => {
+    if (!object) return null
+    const iso3 = iso3FromMapId(object.id)
+    const score = iso3 ? riskIndex.get(iso3) : undefined
+    const text = score === undefined
+      ? `${placeName(object)}: no forecast`
+      : `${placeName(object)}: ${score.toFixed(1)}, ${tierLabel(score)}`
+    return {
+      text,
+      style: {
+        background: 'var(--surface)', color: 'var(--ink)', font: '600 14px var(--sans)',
+        padding: '6px 10px', borderRadius: '6px', boxShadow: 'var(--shadow)',
+      },
+    }
+  }
 
   const layer = new GeoJsonLayer({
     id: 'countries',
@@ -133,10 +160,7 @@ export default function GlobalWaterAtlas({
       const iso3 = iso3FromMapId(object.id)
       if (!iso3) return
       const score = riskIndex.get(iso3)
-      // Unscored places (e.g. Greenland) are not in the risk list; fall back to the
-      // map's own name so the card never shows a bare code.
-      const name = nameIndex.get(iso3) ?? object.properties?.name ?? iso3
-      setSelected({ iso3, name, score })
+      setSelected({ iso3, name: placeName(object), score })
       onCountrySelect(iso3)
     },
     updateTriggers: { getFillColor: [riskIndex] },
@@ -185,6 +209,7 @@ export default function GlobalWaterAtlas({
               initialViewState={INITIAL_VIEW_STATE}
               controller={true}
               layers={[layer]}
+              getTooltip={tooltip}
               style={{ position: 'absolute', inset: '0' }}
             />
 
@@ -252,7 +277,7 @@ export default function GlobalWaterAtlas({
               </span>
             </div>
             <span className="caption" style={{ marginLeft: 'auto' }}>
-              Click a country · scroll to zoom · drag to pan
+              Point at a country for its score · click to open it · scroll to zoom · drag to pan
             </span>
           </div>
         </div>
@@ -264,6 +289,45 @@ export default function GlobalWaterAtlas({
           countries; they are not validated alarm thresholds. Open a country's forecast to
           see what drives its score.
         </p>
+
+        <button
+          className="btn btn-ghost"
+          aria-expanded={showTable}
+          onClick={() => setShowTable(open => !open)}
+        >
+          {showTable ? 'Hide the table' : 'Show all countries as a table'}
+        </button>
+        {showTable && (
+          <table className="risk-table">
+            <caption className="caption">
+              Compound Risk Score for every country with a forecast, highest first.
+            </caption>
+            <thead>
+              <tr><th scope="col">Country</th><th scope="col">Score</th><th scope="col">Band</th></tr>
+            </thead>
+            <tbody>
+              {[...risks]
+                .sort((a, b) => b.compound_risk_score - a.compound_risk_score)
+                .map(r => (
+                  <tr key={r.iso3}>
+                    <td>
+                      <button
+                        className="link-button"
+                        onClick={() => { onCountrySelect(r.iso3); onNavigate('futures') }}
+                      >
+                        {r.country_name}
+                      </button>
+                    </td>
+                    <td>{r.compound_risk_score.toFixed(1)}</td>
+                    <td>
+                      <span className="swatch" style={{ marginRight: 8, verticalAlign: '-2px', background: RISK_BANDS.find(b => b.label === tierLabel(r.compound_risk_score))?.hex }} />
+                      {tierLabel(r.compound_risk_score)}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
   )
