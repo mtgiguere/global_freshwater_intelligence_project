@@ -15,7 +15,7 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 238 Python tests · 66 frontend tests · 94.5% coverage.**
+**All five phases complete and deployed. 238 Python tests · 68 frontend tests · 94.5% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
@@ -85,7 +85,7 @@ All endpoints have a synthetic CI fallback — the API works without the real pa
 
 | Panel | Key tech |
 |-------|---------|
-| `GlobalWaterAtlas` | Deck.gl MapView (flat Mercator) + GeoJsonLayer, CRS colour bins, country click, `wrapLongitude: true` |
+| `GlobalWaterAtlas` | Deck.gl MapView (flat Mercator) + GeoJsonLayer, CRS colour bins, hover tooltip, country click, `wrapLongitude: true`, table view (all countries, opens the forecast) |
 | `OutcomesExplorer` | H1–H7 findings-first layout, country spotlight, stats in expandable |
 | `CountryDeepDive` | Recharts LineChart (4 metrics), cancellation pattern, sharp jumps ringed and named with an event (`src/pipeline/events.py`: UCDP conflicts + worldwide events) |
 | `MLFutures` | `/predict` endpoint or static JSON, score bars, `is_trained` warning banner |
