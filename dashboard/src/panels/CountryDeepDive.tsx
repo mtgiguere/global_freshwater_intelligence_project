@@ -141,7 +141,7 @@ export default function CountryDeepDive({ iso3 }: { iso3: string }) {
         battle deaths in a year, a war 1,000 or more (UCDP).
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))', gap: 20, marginTop: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(440px, 100%), 1fr))', gap: 20, marginTop: 24 }}>
         {CHARTS.map(({ key, heading, unit }) => {
           // Events for this line, within the charted years (the chart starts at 1990).
           const marks = (detail.events ?? [])
@@ -226,7 +226,7 @@ export default function CountryDeepDive({ iso3 }: { iso3: string }) {
       </div>
 
       <p className="caption" style={{ marginTop: 16 }}>
-        {chartData.length} years of data (1990–present). "—" indicates data not available for that year.
+        {chartData.length} years of data (1990–present).
       </p>
     </div>
   )

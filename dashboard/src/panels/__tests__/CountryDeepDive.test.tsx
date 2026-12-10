@@ -52,6 +52,13 @@ describe('CountryDeepDive', () => {
     )
   })
 
+  it('explains gaps once, in the intro, without the old table dash note', async () => {
+    vi.mocked(api.countryDetail).mockResolvedValue(MOCK_DETAIL)
+    const { container } = render(<CountryDeepDive iso3="AFG" />)
+    await waitFor(() => expect(screen.getByText(/missing years appear as gaps in the line/i)).toBeInTheDocument())
+    expect(container).not.toHaveTextContent('"—"')
+  })
+
   it('renders chart section headings after data loads', async () => {
     vi.mocked(api.countryDetail).mockResolvedValue(MOCK_DETAIL)
     render(<CountryDeepDive iso3="AFG" />)
