@@ -26,3 +26,7 @@ dist-ssr
 # Playwright output
 test-results/
 playwright-report/
+
+# Stryker (mutation testing) working files
+.stryker-tmp/
+reports/

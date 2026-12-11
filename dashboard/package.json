@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "mutate": "node tools/mutation/node_modules/@stryker-mutator/core/bin/stryker.js run"
   },
   "dependencies": {
     "@deck.gl/core": "~9.3.3",

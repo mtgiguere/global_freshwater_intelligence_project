@@ -1,0 +1,11 @@
+{
+  "name": "gfip-mutation-testing",
+  "private": true,
+  "description": "Stryker, kept apart from the dashboard's own packages. Run by hand, never shipped or run in CI. See docs/TDD_CONTRACT.md.",
+  "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}
