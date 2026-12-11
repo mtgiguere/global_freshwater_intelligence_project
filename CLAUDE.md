@@ -15,7 +15,7 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 251 Python tests · 71 frontend tests · 95.0% coverage.**
+**All five phases complete and deployed. 251 Python tests · 86 frontend tests · 95.0% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026

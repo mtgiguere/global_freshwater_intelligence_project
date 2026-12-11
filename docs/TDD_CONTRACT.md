@@ -26,6 +26,11 @@ frontend component with logic:
 **Where strict RED/GREEN doesn't fit:** ML training loops, EDA notebooks, visual UI
 layout. Say why in the PR. "It was faster" doesn't count.
 
+**Tests written after the code** were never seen RED. Run mutation testing on that
+code as the substitute (frontend: `npm run mutate -- --mutate <file>`; first time,
+`npm ci --prefix tools/mutation`). Every surviving mutant gets a test, or a line in
+the PR saying why it is equivalent (changes nothing observable). Not a CI gate.
+
 ## 2. Just-In-Time
 
 Write only the code that a currently failing test demands. If you can't point to the

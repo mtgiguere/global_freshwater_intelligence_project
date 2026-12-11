@@ -29,48 +29,13 @@ import {
   YAxis,
 } from 'recharts'
 import type { ChartPoint, FindingChart as FindingChartData } from '../api/client'
+import { dotLabel, isDot, niceTicks, signed, tickLabel } from '../utils/chartFormat'
 
 /** How one axis is described: a caption on the chart, a short name and unit for the hover. */
 export interface AxisText {
   caption: string
   name: string
   unit: string
-}
-
-/** Formats a value with an explicit sign, e.g. "+2.1%" or "−0.6 years". */
-function signed(value: number, unit: string): string {
-  const sign = value > 0 ? '+' : value < 0 ? '−' : ''
-  return `${sign}${Math.abs(value).toFixed(1)}${unit}`
-}
-
-/**
- * Round tick marks (steps of 1, 2 or 5 times a power of ten) covering the values,
- * so axes read "−2, −1, 0, +1, +2" rather than wherever the data happens to end.
- */
-function niceTicks(values: number[], target = 4): number[] {
-  const low = Math.min(...values, 0)
-  const high = Math.max(...values, 0)
-  const rough = (high - low) / target || 1
-  const power = 10 ** Math.floor(Math.log10(rough))
-  const step = [1, 2, 5, 10].map(m => m * power).find(s => s >= rough) ?? 10 * power
-  const ticks: number[] = []
-  for (let t = Math.floor(low / step) * step; t <= high + step * 1e-9; t += step) {
-    ticks.push(Number(t.toPrecision(12)))
-  }
-  if (ticks[ticks.length - 1] < high) ticks.push(Number((ticks[ticks.length - 1] + step).toPrecision(12)))
-  return ticks
-}
-
-/** A tick label: signed, with a decimal only when the steps are smaller than 1. */
-function tickLabel(value: number, ticks: number[]): string {
-  const step = ticks.length > 1 ? Math.abs(ticks[1] - ticks[0]) : 1
-  const sign = value > 0 ? '+' : value < 0 ? '−' : ''
-  return `${sign}${Math.abs(value).toFixed(step < 1 ? 1 : 0)}`
-}
-
-/** What one dot stands for, in words. */
-function dotLabel(point: ChartPoint): string {
-  return point.name ?? `About ${point.n} country-years`
 }
 
 function DotTooltip({
@@ -86,7 +51,7 @@ function DotTooltip({
 }) {
   // The fitted line has no `n` or `name`; only dots get a hover box.
   const point = payload?.[0]?.payload
-  if (!active || !point || (point.n == null && point.name == null)) return null
+  if (!active || !point || !isDot(point)) return null
   return (
     <div className="chart-tooltip">
       <strong>{dotLabel(point)}</strong>
