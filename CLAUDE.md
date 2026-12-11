@@ -276,7 +276,7 @@ Additional tests as the data shape demands (aggregation correctness, spatial wei
 | Language | Python 3.12+ |
 | Package manager | uv |
 | Linting / formatting | Ruff |
-| Testing | pytest + hypothesis (Python) · Vitest + RTL (frontend) · Playwright (2 E2E smoke tests) |
+| Testing | pytest + hypothesis (Python) · Vitest + RTL (frontend) · Playwright (3 E2E smoke tests) |
 | Dep vuln scanning | pip-audit |
 | Data | pandas, numpy |
 | Spatial / gridded | xarray, geopandas, regionmask |
