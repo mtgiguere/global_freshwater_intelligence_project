@@ -75,6 +75,11 @@ jobs:
 
       - run: npm ci
 
+      - name: Security (npm audit)
+        # The frontend's counterpart to pip-audit: fail on any known advisory of
+        # moderate severity or worse in the dashboard's packages.
+        run: npm audit --audit-level=moderate
+
       - name: Lint (ESLint)
         run: npm run lint
 

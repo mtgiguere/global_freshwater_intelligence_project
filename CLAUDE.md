@@ -128,7 +128,7 @@ helper and cannot point to a currently failing test that requires it — stop. S
 | Gate | Tool | Threshold |
 |------|------|-----------|
 | Linting | Ruff | Zero violations |
-| Security | pip-audit | No known CVEs in dependencies |
+| Security | pip-audit · npm audit (dashboard) | No known CVEs in dependencies (npm: moderate or worse) |
 | Tests | pytest + pytest-cov | ≥ 90% coverage |
 
 ### 4. No Hollow Tests

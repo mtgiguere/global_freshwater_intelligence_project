@@ -79,6 +79,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run pytest --no-header -q
 uv run pip-audit
+cd dashboard && npm audit --audit-level=moderate   # when dashboard packages changed
 cd dashboard && npm test               # when dashboard/ changed
 cd dashboard && npm run e2e            # when build, base path, client.ts or deploy changed
 # when analysis/ changed:
