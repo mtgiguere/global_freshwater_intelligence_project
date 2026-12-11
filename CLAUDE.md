@@ -97,6 +97,7 @@ Note: `HypothesisDetail` was planned but not built — the findings charts live 
 `scripts/generate_static.py` regenerates all files from the FastAPI app internally.
 
 Frontend tests: Vitest + React Testing Library (`dashboard/src/**/__tests__/`).
+E2E smoke tests: Playwright (`dashboard/e2e/`, `npm run e2e`): the production build at the Pages sub-path; CI runs them on every PR.
 
 ## Non-Negotiable Engineering Rules
 
@@ -275,7 +276,7 @@ Additional tests as the data shape demands (aggregation correctness, spatial wei
 | Language | Python 3.12+ |
 | Package manager | uv |
 | Linting / formatting | Ruff |
-| Testing | pytest + hypothesis (Python) · Vitest + RTL (frontend) |
+| Testing | pytest + hypothesis (Python) · Vitest + RTL (frontend) · Playwright (2 E2E smoke tests) |
 | Dep vuln scanning | pip-audit |
 | Data | pandas, numpy |
 | Spatial / gridded | xarray, geopandas, regionmask |
