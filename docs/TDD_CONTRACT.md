@@ -67,8 +67,10 @@ real sub-path**. Golden paths to cover:
 5. Outcomes Explorer renders H1–H7
 6. Country search selects a country and the panel updates
 
-Run them in CI on `main`, and locally before changing `vite.config.ts`, `client.ts`,
-base paths, or the deploy workflow. *(Status: planned, not yet built.)*
+Two smoke tests in `dashboard/e2e/` cover all six (`npm run e2e`; it builds first;
+`PW_CHANNEL=msedge` uses an installed Edge). CI runs them on every PR and on `main`.
+Run them locally before changing `vite.config.ts`, `client.ts`, base paths, or the
+deploy workflow.
 
 ## 5. Before Every Commit
 
@@ -78,6 +80,7 @@ uv run ruff format --check .
 uv run pytest --no-header -q
 uv run pip-audit
 cd dashboard && npm test               # when dashboard/ changed
+cd dashboard && npm run e2e            # when build, base path, client.ts or deploy changed
 # when analysis/ changed:
 cd analysis && Rscript --vanilla -e ".libPaths(c(Sys.getenv('R_LIBS_USER'), .libPaths())); lintr::lint_package()"
 ```
