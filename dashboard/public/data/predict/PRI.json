@@ -1,11 +1,11 @@
 {
   "iso3": "PRI",
   "country_name": "Puerto Rico",
-  "year": 2023,
-  "scarcity_score": 0.4345,
-  "instability_probability": 0.0096,
+  "year": 2024,
+  "scarcity_score": 0.4993,
+  "instability_probability": 0.0238,
   "migration_score": 0.0,
-  "compound_risk_score": 13.4,
+  "compound_risk_score": 15.8,
   "refugees_abroad": 0.0,
   "refugees_year": 2024,
   "typical_refugees": 752.0,
@@ -13,48 +13,34 @@
   "drivers": {
     "scarcity": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.015398127202206523,
-        "value": 100.0,
-        "typical": 97.29436480181135
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.009179905245255214,
-        "value": 42310.81397257193,
-        "typical": 18882.561069959702
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": 0.007602489146956941,
-        "value": 3220100.000000001,
-        "typical": 6916100.0
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -0.3939681376327462,
+        "value": 2216.118359448156,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.612298784807208,
-        "value": 3220100.000000001,
+        "contribution": -0.5182402551302221,
+        "value": 3203799.9999999995,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.5374608318612445,
-        "value": 42310.81397257193,
+        "contribution": -0.39224433566530936,
+        "value": 42837.87273714498,
         "typical": 18882.561069959702
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.2675036587996874,
-        "value": 2.107518961829054,
-        "typical": -1.9419215410198487
+        "contribution": -0.13876951308688149,
+        "value": 100.0,
+        "typical": 97.29436480181135
       }
     ]
   }

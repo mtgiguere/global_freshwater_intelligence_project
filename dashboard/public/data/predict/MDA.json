@@ -1,11 +1,11 @@
 {
   "iso3": "MDA",
   "country_name": "Moldova, Republic of",
-  "year": 2023,
-  "scarcity_score": 0.5302,
-  "instability_probability": 0.073,
+  "year": 2024,
+  "scarcity_score": 0.4299,
+  "instability_probability": 0.0383,
   "migration_score": 0.5511,
-  "compound_risk_score": 37.7,
+  "compound_risk_score": 33.5,
   "refugees_abroad": 5846.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -1.2916436943051668,
-        "value": 640.6570452106141,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 0.41454122158937023,
+        "value": 4992.269509317274,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.6903339426615276,
-        "value": -23.871763211663822,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.453194547824678,
-        "value": 2528700.000000002,
+        "contribution": -0.5890653765035677,
+        "value": 2457799.9999999995,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.38556264991057104,
-        "value": 640.6570452106141,
-        "typical": 2488.72708535984
+        "contribution": 0.5253281716699711,
+        "value": -22.225698765269993,
+        "typical": -1.9419215410198487
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.3597408288155566,
+        "value": 4992.269509317274,
+        "typical": 3560.110313103612
       }
     ]
   }

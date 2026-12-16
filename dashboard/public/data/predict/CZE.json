@@ -1,11 +1,11 @@
 {
   "iso3": "CZE",
   "country_name": "Czechia",
-  "year": 2023,
-  "scarcity_score": 0.4745,
-  "instability_probability": 0.1003,
+  "year": 2024,
+  "scarcity_score": 0.549,
+  "instability_probability": 0.1112,
   "migration_score": 0.4243,
-  "compound_risk_score": 32.6,
+  "compound_risk_score": 35.2,
   "refugees_abroad": 794.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.568162926481782,
-        "value": 1232.1827775892298,
-        "typical": 2488.72708535984
+        "contribution": -0.9852772178829218,
+        "value": 1210.4197349042709,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9379600404886879,
-        "value": -9.101885126222427,
+        "contribution": 0.9620863449585159,
+        "value": -6.712325749804652,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.588532703249366,
-        "value": 98.7330958150591,
-        "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.4830370347754797,
-        "value": 10672100.0,
+        "contribution": 0.6139193302381318,
+        "value": 10863999.999999981,
         "typical": 6916100.0
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.5240229613284464,
+        "value": 47558.41067633136,
+        "typical": 18882.561069959702
       }
     ]
   }

@@ -1,11 +1,11 @@
 {
   "iso3": "PHL",
   "country_name": "Philippines",
-  "year": 2023,
-  "scarcity_score": 0.3864,
-  "instability_probability": 0.1055,
+  "year": 2024,
+  "scarcity_score": 0.4468,
+  "instability_probability": 0.051,
   "migration_score": 0.4253,
-  "compound_risk_score": 30.2,
+  "compound_risk_score": 30.1,
   "refugees_abroad": 807.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,30 +15,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.6653254660774109,
-        "value": 4203.069209246841,
-        "typical": 2488.72708535984
+        "contribution": 0.23797465102830756,
+        "value": 4169.161780884872,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.8129337494284846,
-        "value": 95.070405889347,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7664661628269823,
-        "value": 113964300.00000009,
+        "contribution": 0.8415848089323845,
+        "value": 114891199.99999991,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.6486762216361239,
+        "value": 3.574680069332138,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.50730711719385,
+        "contribution": -0.5646518538668169,
         "value": 1.0,
         "typical": null
       }

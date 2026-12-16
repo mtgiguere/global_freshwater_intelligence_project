@@ -1,11 +1,11 @@
 {
   "iso3": "JAM",
   "country_name": "Jamaica",
-  "year": 2023,
-  "scarcity_score": 0.393,
-  "instability_probability": 0.0402,
+  "year": 2024,
+  "scarcity_score": 0.4527,
+  "instability_probability": 0.0499,
   "migration_score": 0.5006,
-  "compound_risk_score": 30.7,
+  "compound_risk_score": 32.8,
   "refugees_abroad": 2642.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,24 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.5734124417573913,
-        "value": 3812.0644814070724,
-        "typical": 2488.72708535984
+        "contribution": 0.16099110091987315,
+        "value": 3811.1838861891683,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.41508776507223955,
-        "value": 2839100.000000001,
+        "contribution": -0.49112366790301165,
+        "value": 2839800.0,
         "typical": 6916100.0
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.1654980060707021,
+        "value": 3811.1838861891683,
+        "typical": 3560.110313103612
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.1854648343822919,
-        "value": 11096.637708532095,
+        "contribution": 0.14900460307864705,
+        "value": 11398.812039464105,
         "typical": 18882.561069959702
       }
     ]

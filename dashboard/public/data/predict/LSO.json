@@ -1,11 +1,11 @@
 {
   "iso3": "LSO",
   "country_name": "Lesotho",
-  "year": 2023,
-  "scarcity_score": 0.441,
-  "instability_probability": 0.0476,
+  "year": 2024,
+  "scarcity_score": 0.5513,
+  "instability_probability": 0.0365,
   "migration_score": 0.2117,
-  "compound_risk_score": 22.3,
+  "compound_risk_score": 25.2,
   "refugees_abroad": 27.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -13,48 +13,34 @@
   "drivers": {
     "scarcity": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": -0.04421941286644142,
-        "value": 2577.545441277689,
-        "typical": 18882.561069959702
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": -0.032644746522128114,
-        "value": 76.8886585638557,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": 0.013970324524416357,
-        "value": 2287.72893692779,
-        "typical": 2488.72708535984
+        "effect": "raises",
+        "contribution": -0.9385275584458032,
+        "value": 1307.3761626649366,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5570473192443024,
-        "value": 11.436651013496364,
+        "contribution": -0.6804429951449856,
+        "value": 10.712321834556153,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.5309157353124465,
-        "value": 2577.545441277689,
-        "typical": 18882.561069959702
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.3709080321388319,
-        "value": 76.8886585638557,
+        "contribution": 0.3936534955573734,
+        "value": 77.481451488906,
         "typical": 97.29436480181135
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.39352010799688286,
+        "value": 2311499.999999999,
+        "typical": 6916100.0
       }
     ]
   }

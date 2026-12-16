@@ -13,7 +13,7 @@
     },
     {
       "year": 1961,
-      "renewable_freshwater_percap": null,
+      "renewable_freshwater_percap": 7090.220423047286,
       "gdp_pc_ppp": null,
       "life_expectancy": 33.291,
       "fsi_score": null,
@@ -22,7 +22,7 @@
     },
     {
       "year": 1962,
-      "renewable_freshwater_percap": 5013.60745165617,
+      "renewable_freshwater_percap": 6946.74833056867,
       "gdp_pc_ppp": null,
       "life_expectancy": 33.757,
       "fsi_score": null,
@@ -31,7 +31,7 @@
     },
     {
       "year": 1963,
-      "renewable_freshwater_percap": 4909.1638106231,
+      "renewable_freshwater_percap": 6802.019886511531,
       "gdp_pc_ppp": null,
       "life_expectancy": 34.201,
       "fsi_score": null,
@@ -40,7 +40,7 @@
     },
     {
       "year": 1964,
-      "renewable_freshwater_percap": 4804.20544759198,
+      "renewable_freshwater_percap": 6656.613309150933,
       "gdp_pc_ppp": null,
       "life_expectancy": 34.673,
       "fsi_score": null,
@@ -49,7 +49,7 @@
     },
     {
       "year": 1965,
-      "renewable_freshwater_percap": 4698.08314222149,
+      "renewable_freshwater_percap": 6509.565563969709,
       "gdp_pc_ppp": null,
       "life_expectancy": 35.124,
       "fsi_score": null,
@@ -58,7 +58,7 @@
     },
     {
       "year": 1966,
-      "renewable_freshwater_percap": 4592.65399392874,
+      "renewable_freshwater_percap": 6363.476973427882,
       "gdp_pc_ppp": null,
       "life_expectancy": 35.583,
       "fsi_score": null,
@@ -67,7 +67,7 @@
     },
     {
       "year": 1967,
-      "renewable_freshwater_percap": 4487.92918380892,
+      "renewable_freshwater_percap": 6218.351418237198,
       "gdp_pc_ppp": null,
       "life_expectancy": 36.042,
       "fsi_score": null,
@@ -76,7 +76,7 @@
     },
     {
       "year": 1968,
-      "renewable_freshwater_percap": 4383.22412303445,
+      "renewable_freshwater_percap": 6073.311084048379,
       "gdp_pc_ppp": null,
       "life_expectancy": 36.51,
       "fsi_score": null,
@@ -85,7 +85,7 @@
     },
     {
       "year": 1969,
-      "renewable_freshwater_percap": 4279.59060065756,
+      "renewable_freshwater_percap": 5929.711184126926,
       "gdp_pc_ppp": null,
       "life_expectancy": 36.979,
       "fsi_score": null,
@@ -94,7 +94,7 @@
     },
     {
       "year": 1970,
-      "renewable_freshwater_percap": 4176.21483122246,
+      "renewable_freshwater_percap": 5786.485504999956,
       "gdp_pc_ppp": null,
       "life_expectancy": 37.46,
       "fsi_score": null,
@@ -103,7 +103,7 @@
     },
     {
       "year": 1971,
-      "renewable_freshwater_percap": 4076.01636527054,
+      "renewable_freshwater_percap": 5647.622258530218,
       "gdp_pc_ppp": null,
       "life_expectancy": 37.932,
       "fsi_score": null,
@@ -112,7 +112,7 @@
     },
     {
       "year": 1972,
-      "renewable_freshwater_percap": 3977.66232574211,
+      "renewable_freshwater_percap": 5511.359322405662,
       "gdp_pc_ppp": null,
       "life_expectancy": 38.423,
       "fsi_score": null,
@@ -121,7 +121,7 @@
     },
     {
       "year": 1973,
-      "renewable_freshwater_percap": 3878.10527044788,
+      "renewable_freshwater_percap": 5373.416680375061,
       "gdp_pc_ppp": null,
       "life_expectancy": 38.951,
       "fsi_score": null,
@@ -130,7 +130,7 @@
     },
     {
       "year": 1974,
-      "renewable_freshwater_percap": 3781.33930306428,
+      "renewable_freshwater_percap": 5239.351677346401,
       "gdp_pc_ppp": null,
       "life_expectancy": 39.469,
       "fsi_score": null,
@@ -139,7 +139,7 @@
     },
     {
       "year": 1975,
-      "renewable_freshwater_percap": 3691.10457106703,
+      "renewable_freshwater_percap": 5114.294661030218,
       "gdp_pc_ppp": null,
       "life_expectancy": 39.994,
       "fsi_score": null,
@@ -148,7 +148,7 @@
     },
     {
       "year": 1976,
-      "renewable_freshwater_percap": 3610.30152641098,
+      "renewable_freshwater_percap": 5002.335393073454,
       "gdp_pc_ppp": null,
       "life_expectancy": 40.518,
       "fsi_score": null,
@@ -157,7 +157,7 @@
     },
     {
       "year": 1977,
-      "renewable_freshwater_percap": 3534.28246495176,
+      "renewable_freshwater_percap": 4897.007675701607,
       "gdp_pc_ppp": null,
       "life_expectancy": 41.082,
       "fsi_score": null,
@@ -166,7 +166,7 @@
     },
     {
       "year": 1978,
-      "renewable_freshwater_percap": 3463.99767666039,
+      "renewable_freshwater_percap": 4799.653231849773,
       "gdp_pc_ppp": null,
       "life_expectancy": 40.086,
       "fsi_score": null,
@@ -175,7 +175,7 @@
     },
     {
       "year": 1979,
-      "renewable_freshwater_percap": 3452.80426656762,
+      "renewable_freshwater_percap": 4784.117871056563,
       "gdp_pc_ppp": null,
       "life_expectancy": 38.844,
       "fsi_score": null,
@@ -184,7 +184,7 @@
     },
     {
       "year": 1980,
-      "renewable_freshwater_percap": 3580.2936083748,
+      "renewable_freshwater_percap": 4960.779995899555,
       "gdp_pc_ppp": null,
       "life_expectancy": 39.258,
       "fsi_score": null,
@@ -193,7 +193,7 @@
     },
     {
       "year": 1981,
-      "renewable_freshwater_percap": 3949.71141975916,
+      "renewable_freshwater_percap": 5472.62431309476,
       "gdp_pc_ppp": null,
       "life_expectancy": 39.406,
       "fsi_score": null,
@@ -202,7 +202,7 @@
     },
     {
       "year": 1982,
-      "renewable_freshwater_percap": 4289.72600159871,
+      "renewable_freshwater_percap": 5943.737831395455,
       "gdp_pc_ppp": null,
       "life_expectancy": 36.058,
       "fsi_score": null,
@@ -211,7 +211,7 @@
     },
     {
       "year": 1983,
-      "renewable_freshwater_percap": 4318.5636319972,
+      "renewable_freshwater_percap": 5983.696647737681,
       "gdp_pc_ppp": null,
       "life_expectancy": 36.517,
       "fsi_score": null,
@@ -220,7 +220,7 @@
     },
     {
       "year": 1984,
-      "renewable_freshwater_percap": 4213.50034105671,
+      "renewable_freshwater_percap": 5838.144090364784,
       "gdp_pc_ppp": null,
       "life_expectancy": 31.473,
       "fsi_score": null,
@@ -229,7 +229,7 @@
     },
     {
       "year": 1985,
-      "renewable_freshwater_percap": 4126.24579367966,
+      "renewable_freshwater_percap": 5717.211142129537,
       "gdp_pc_ppp": null,
       "life_expectancy": 32.132,
       "fsi_score": null,
@@ -238,7 +238,7 @@
     },
     {
       "year": 1986,
-      "renewable_freshwater_percap": 4128.69478779209,
+      "renewable_freshwater_percap": 5720.6154061698235,
       "gdp_pc_ppp": null,
       "life_expectancy": 38.4,
       "fsi_score": null,
@@ -247,7 +247,7 @@
     },
     {
       "year": 1987,
-      "renewable_freshwater_percap": 4140.389317778,
+      "renewable_freshwater_percap": 5736.841180912907,
       "gdp_pc_ppp": null,
       "life_expectancy": 38.831,
       "fsi_score": null,
@@ -256,7 +256,7 @@
     },
     {
       "year": 1988,
-      "renewable_freshwater_percap": 4091.71055022616,
+      "renewable_freshwater_percap": 5669.382902467175,
       "gdp_pc_ppp": null,
       "life_expectancy": 43.238,
       "fsi_score": null,
@@ -265,7 +265,7 @@
     },
     {
       "year": 1989,
-      "renewable_freshwater_percap": 3970.83127563144,
+      "renewable_freshwater_percap": 5501.890669608644,
       "gdp_pc_ppp": null,
       "life_expectancy": 44.496,
       "fsi_score": null,
@@ -274,7 +274,7 @@
     },
     {
       "year": 1990,
-      "renewable_freshwater_percap": 3914.2728584403,
+      "renewable_freshwater_percap": 5423.512124658592,
       "gdp_pc_ppp": null,
       "life_expectancy": 45.118,
       "fsi_score": null,
@@ -283,7 +283,7 @@
     },
     {
       "year": 1991,
-      "renewable_freshwater_percap": 3852.47701198778,
+      "renewable_freshwater_percap": 5337.898013710383,
       "gdp_pc_ppp": null,
       "life_expectancy": 45.521,
       "fsi_score": null,
@@ -292,7 +292,7 @@
     },
     {
       "year": 1992,
-      "renewable_freshwater_percap": 3550.72613290756,
+      "renewable_freshwater_percap": 4919.7981775736125,
       "gdp_pc_ppp": null,
       "life_expectancy": 46.569,
       "fsi_score": null,
@@ -301,7 +301,7 @@
     },
     {
       "year": 1993,
-      "renewable_freshwater_percap": 3155.28724423436,
+      "renewable_freshwater_percap": 4371.888216713957,
       "gdp_pc_ppp": null,
       "life_expectancy": 51.021,
       "fsi_score": null,
@@ -310,7 +310,7 @@
     },
     {
       "year": 1994,
-      "renewable_freshwater_percap": 2901.39669483226,
+      "renewable_freshwater_percap": 4020.1097792108694,
       "gdp_pc_ppp": null,
       "life_expectancy": 50.969,
       "fsi_score": null,
@@ -319,7 +319,7 @@
     },
     {
       "year": 1995,
-      "renewable_freshwater_percap": 2762.82978460592,
+      "renewable_freshwater_percap": 3828.1240844261624,
       "gdp_pc_ppp": null,
       "life_expectancy": 52.103,
       "fsi_score": null,
@@ -328,7 +328,7 @@
     },
     {
       "year": 1996,
-      "renewable_freshwater_percap": 2654.35421616723,
+      "renewable_freshwater_percap": 3677.8076145761206,
       "gdp_pc_ppp": null,
       "life_expectancy": 52.83,
       "fsi_score": null,
@@ -337,7 +337,7 @@
     },
     {
       "year": 1997,
-      "renewable_freshwater_percap": 2555.2659587469,
+      "renewable_freshwater_percap": 3540.5184233772848,
       "gdp_pc_ppp": null,
       "life_expectancy": 53.212,
       "fsi_score": null,
@@ -346,7 +346,7 @@
     },
     {
       "year": 1998,
-      "renewable_freshwater_percap": 2460.85646364436,
+      "renewable_freshwater_percap": 3409.707724425887,
       "gdp_pc_ppp": null,
       "life_expectancy": 52.487,
       "fsi_score": null,
@@ -355,7 +355,7 @@
     },
     {
       "year": 1999,
-      "renewable_freshwater_percap": 2370.80197719354,
+      "renewable_freshwater_percap": 3284.9284485966273,
       "gdp_pc_ppp": null,
       "life_expectancy": 54.532,
       "fsi_score": null,
@@ -364,7 +364,7 @@
     },
     {
       "year": 2000,
-      "renewable_freshwater_percap": 2342.23716286377,
+      "renewable_freshwater_percap": 3245.356502386949,
       "gdp_pc_ppp": 1617.82647494969,
       "life_expectancy": 55.005,
       "fsi_score": null,
@@ -373,7 +373,7 @@
     },
     {
       "year": 2001,
-      "renewable_freshwater_percap": 2324.45702976197,
+      "renewable_freshwater_percap": 3220.7175007271635,
       "gdp_pc_ppp": 1454.11078195559,
       "life_expectancy": 55.511,
       "fsi_score": null,
@@ -382,7 +382,7 @@
     },
     {
       "year": 2002,
-      "renewable_freshwater_percap": 2205.52633330616,
+      "renewable_freshwater_percap": 3055.9310696460398,
       "gdp_pc_ppp": 1774.30874287341,
       "life_expectancy": 56.225,
       "fsi_score": null,
@@ -391,7 +391,7 @@
     },
     {
       "year": 2003,
-      "renewable_freshwater_percap": 2074.0728619377,
+      "renewable_freshwater_percap": 2873.7958034575286,
       "gdp_pc_ppp": 1815.92819979586,
       "life_expectancy": 57.171,
       "fsi_score": null,
@@ -400,7 +400,7 @@
     },
     {
       "year": 2004,
-      "renewable_freshwater_percap": 2001.21779302052,
+      "renewable_freshwater_percap": 2772.837818910304,
       "gdp_pc_ppp": 1776.91820712187,
       "life_expectancy": 57.81,
       "fsi_score": null,
@@ -409,7 +409,7 @@
     },
     {
       "year": 2005,
-      "renewable_freshwater_percap": 1932.01542973493,
+      "renewable_freshwater_percap": 2676.9543446727257,
       "gdp_pc_ppp": 1908.11478234587,
       "life_expectancy": 58.247,
       "fsi_score": null,
@@ -418,7 +418,7 @@
     },
     {
       "year": 2006,
-      "renewable_freshwater_percap": 1854.5400280537,
+      "renewable_freshwater_percap": 2569.6091503730713,
       "gdp_pc_ppp": 1929.72389709372,
       "life_expectancy": 58.553,
       "fsi_score": 99.8,
@@ -427,7 +427,7 @@
     },
     {
       "year": 2007,
-      "renewable_freshwater_percap": 1819.77110482916,
+      "renewable_freshwater_percap": 2521.4300325358263,
       "gdp_pc_ppp": 2155.35306784413,
       "life_expectancy": 58.956,
       "fsi_score": 102.3,
@@ -436,7 +436,7 @@
     },
     {
       "year": 2008,
-      "renewable_freshwater_percap": 1780.41283072348,
+      "renewable_freshwater_percap": 2466.9027965532086,
       "gdp_pc_ppp": 2191.50435559062,
       "life_expectancy": 59.708,
       "fsi_score": 105.4,
@@ -445,7 +445,7 @@
     },
     {
       "year": 2009,
-      "renewable_freshwater_percap": 1716.66156765389,
+      "renewable_freshwater_percap": 2378.568489883893,
       "gdp_pc_ppp": 2565.02208584099,
       "life_expectancy": 60.248,
       "fsi_score": 108.2,
@@ -454,7 +454,7 @@
     },
     {
       "year": 2010,
-      "renewable_freshwater_percap": 1667.01497792628,
+      "renewable_freshwater_percap": 2309.778285326385,
       "gdp_pc_ppp": 2848.58606111495,
       "life_expectancy": 60.702,
       "fsi_score": 109.3,
@@ -463,7 +463,7 @@
     },
     {
       "year": 2011,
-      "renewable_freshwater_percap": 1606.59905707117,
+      "renewable_freshwater_percap": 2226.068823110499,
       "gdp_pc_ppp": 2757.05258747725,
       "life_expectancy": 61.25,
       "fsi_score": 107.5,
@@ -472,7 +472,7 @@
     },
     {
       "year": 2012,
-      "renewable_freshwater_percap": 1542.86477560856,
+      "renewable_freshwater_percap": 2137.761780104712,
       "gdp_pc_ppp": 2985.31914452845,
       "life_expectancy": 61.735,
       "fsi_score": 106.0,
@@ -481,7 +481,7 @@
     },
     {
       "year": 2013,
-      "renewable_freshwater_percap": 1491.01733994664,
+      "renewable_freshwater_percap": 2065.9209997881267,
       "gdp_pc_ppp": 3046.57993117128,
       "life_expectancy": 62.188,
       "fsi_score": 106.7,
@@ -490,7 +490,7 @@
     },
     {
       "year": 2014,
-      "renewable_freshwater_percap": 1437.82776335935,
+      "renewable_freshwater_percap": 1992.2238316688267,
       "gdp_pc_ppp": 3017.94254424696,
       "life_expectancy": 62.26,
       "fsi_score": 106.5,
@@ -499,7 +499,7 @@
     },
     {
       "year": 2015,
-      "renewable_freshwater_percap": 1393.66070300088,
+      "renewable_freshwater_percap": 1931.0234749555152,
       "gdp_pc_ppp": 2967.692067153,
       "life_expectancy": 62.27,
       "fsi_score": 107.9,
@@ -508,7 +508,7 @@
     },
     {
       "year": 2016,
-      "renewable_freshwater_percap": 1358.76566096298,
+      "renewable_freshwater_percap": 1882.6763802355003,
       "gdp_pc_ppp": 2958.7853992308,
       "life_expectancy": 62.646,
       "fsi_score": 107.9,
@@ -517,7 +517,7 @@
     },
     {
       "year": 2017,
-      "renewable_freshwater_percap": 1321.13777001191,
+      "renewable_freshwater_percap": 1830.5411486484593,
       "gdp_pc_ppp": 2952.99891598909,
       "life_expectancy": 62.406,
       "fsi_score": 107.3,
@@ -526,7 +526,7 @@
     },
     {
       "year": 2018,
-      "renewable_freshwater_percap": 1283.23626143172,
+      "renewable_freshwater_percap": 1778.025746400675,
       "gdp_pc_ppp": 2902.39211285546,
       "life_expectancy": 62.443,
       "fsi_score": 106.62076809859943,
@@ -535,7 +535,7 @@
     },
     {
       "year": 2019,
-      "renewable_freshwater_percap": 1245.50531735674,
+      "renewable_freshwater_percap": 1725.7456526160909,
       "gdp_pc_ppp": 2927.2451435353,
       "life_expectancy": 62.941,
       "fsi_score": 105.0,
@@ -544,7 +544,7 @@
     },
     {
       "year": 2020,
-      "renewable_freshwater_percap": 1206.83983064927,
+      "renewable_freshwater_percap": 1672.1697509534413,
       "gdp_pc_ppp": 2769.68574507111,
       "life_expectancy": 61.454,
       "fsi_score": 102.90118710068992,
@@ -553,7 +553,7 @@
     },
     {
       "year": 2021,
-      "renewable_freshwater_percap": 1178.73785900005,
+      "renewable_freshwater_percap": 1633.2336676633233,
       "gdp_pc_ppp": 2144.16657002819,
       "life_expectancy": 60.417,
       "fsi_score": 102.1,
@@ -562,7 +562,7 @@
     },
     {
       "year": 2022,
-      "renewable_freshwater_percap": 1161.93557223737,
+      "renewable_freshwater_percap": 1609.9539661103827,
       "gdp_pc_ppp": 1981.71016810561,
       "life_expectancy": 65.617,
       "fsi_score": 105.90000000000002,
@@ -571,7 +571,7 @@
     },
     {
       "year": 2023,
-      "renewable_freshwater_percap": null,
+      "renewable_freshwater_percap": 1575.9333056726844,
       "gdp_pc_ppp": 1983.81261992909,
       "life_expectancy": 66.035,
       "fsi_score": 106.60000000000001,

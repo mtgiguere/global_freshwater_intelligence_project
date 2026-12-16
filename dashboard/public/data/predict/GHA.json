@@ -1,11 +1,11 @@
 {
   "iso3": "GHA",
   "country_name": "Ghana",
-  "year": 2023,
-  "scarcity_score": 0.5022,
-  "instability_probability": 0.0589,
+  "year": 2024,
+  "scarcity_score": 0.5313,
+  "instability_probability": 0.0302,
   "migration_score": 0.6152,
-  "compound_risk_score": 38.7,
+  "compound_risk_score": 38.5,
   "refugees_abroad": 16030.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,24 +15,24 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.8703925102279026,
-        "value": 914.0505313680417,
-        "typical": 2488.72708535984
+        "contribution": -0.7171840262355909,
+        "value": 1663.3173414151224,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.789661490241706,
-        "value": 16.855888612258248,
+        "contribution": -1.0669397395441775,
+        "value": 22.5489406872793,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5693824332061922,
-        "value": 33149199.99999999,
+        "contribution": 0.5204677258676383,
+        "value": 33787899.999999985,
         "typical": 6916100.0
       }
     ]

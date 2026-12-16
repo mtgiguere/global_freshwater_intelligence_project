@@ -1,11 +1,11 @@
 {
   "iso3": "SVK",
   "country_name": "Slovakia",
-  "year": 2023,
-  "scarcity_score": 0.4311,
-  "instability_probability": 0.0254,
+  "year": 2024,
+  "scarcity_score": 0.3732,
+  "instability_probability": 0.0164,
   "migration_score": 0.4091,
-  "compound_risk_score": 28.1,
+  "compound_risk_score": 26.1,
   "refugees_abroad": 625.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,46 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.03457303768198472,
-        "value": 2319.6935353455,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.015288330256080371,
-        "value": 38648.98557469189,
-        "typical": 18882.561069959702
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.014767808364049416,
-        "value": 99.7871105591553,
-        "typical": 97.29436480181135
+        "contribution": 1.0821110767302706,
+        "value": 9232.130023771346,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.5996190903006936,
+        "value": 9232.130023771346,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6308062407976831,
-        "value": -13.933269518873905,
+        "contribution": 0.5040902062284295,
+        "value": -10.185652399538895,
         "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.394831669612322,
-        "value": 38648.98557469189,
+        "contribution": -0.399599748734181,
+        "value": 39501.947423196216,
         "typical": 18882.561069959702
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.3838946097902954,
-        "value": 99.7871105591553,
-        "typical": 97.29436480181135
       }
     ]
   }

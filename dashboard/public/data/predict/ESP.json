@@ -1,11 +1,11 @@
 {
   "iso3": "ESP",
   "country_name": "Spain",
-  "year": 2023,
-  "scarcity_score": 0.4268,
-  "instability_probability": 0.0612,
+  "year": 2024,
+  "scarcity_score": 0.4964,
+  "instability_probability": 0.0791,
   "migration_score": 0.3324,
-  "compound_risk_score": 26.6,
+  "compound_risk_score": 29.3,
   "refugees_abroad": 186.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,32 +14,32 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": 0.09767345082349493,
-        "value": 2327.03642577919,
-        "typical": 2488.72708535984
+        "effect": "raises",
+        "contribution": -0.3589534399100193,
+        "value": 2305.982110542371,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7318079524004133,
-        "value": 47786099.999999955,
+        "contribution": 0.5413223693391774,
+        "value": 48352499.99999993,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5276999823286315,
-        "value": -7.689015184998234,
+        "contribution": 0.48994733521831224,
+        "value": -5.488696615827731,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.4069180916150799,
-        "value": 99.9251513451199,
+        "contribution": -0.3824595408560708,
+        "value": 99.9249297229504,
         "typical": 97.29436480181135
       }
     ]

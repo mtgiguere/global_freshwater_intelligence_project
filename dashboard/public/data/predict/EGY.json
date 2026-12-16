@@ -1,11 +1,11 @@
 {
   "iso3": "EGY",
   "country_name": "Egypt",
-  "year": 2023,
-  "scarcity_score": 0.8281,
-  "instability_probability": 0.2755,
+  "year": 2024,
+  "scarcity_score": 0.635,
+  "instability_probability": 0.1972,
   "migration_score": 0.6402,
-  "compound_risk_score": 56.9,
+  "compound_risk_score": 48.4,
   "refugees_abroad": 23763.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -5.363624969711381,
-        "value": 8.879555489452198,
-        "typical": 2488.72708535984
+        "contribution": -1.9868470387148591,
+        "value": 502.02644064126684,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.0556646586189162,
-        "value": 112618199.99999984,
+        "contribution": 1.0223993393339332,
+        "value": 114535800.00000018,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.8510885619360488,
-        "value": 8.879555489452198,
-        "typical": 2488.72708535984
+        "contribution": 0.4057376693974947,
+        "value": 502.02644064126684,
+        "typical": 3560.110313103612
       },
       {
-        "variable": "ucdp_conflict_binary",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.6307399081077892,
-        "value": 1.0,
-        "typical": null
+        "contribution": -0.3893539448748925,
+        "value": 97.3651944677444,
+        "typical": 97.29436480181135
       }
     ]
   }

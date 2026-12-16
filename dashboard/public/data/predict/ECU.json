@@ -1,11 +1,11 @@
 {
   "iso3": "ECU",
   "country_name": "Ecuador",
-  "year": 2023,
-  "scarcity_score": 0.261,
-  "instability_probability": 0.0931,
+  "year": 2024,
+  "scarcity_score": 0.295,
+  "instability_probability": 0.0879,
   "migration_score": 0.5497,
-  "compound_risk_score": 30.3,
+  "compound_risk_score": 31.2,
   "refugees_abroad": 5723.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,18 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.3687312295836453,
-        "value": 24820.610217844103,
-        "typical": 2488.72708535984
+        "contribution": 2.021770474036166,
+        "value": 24604.97995005588,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8246390184032498,
-        "value": 17823900.000000015,
+        "contribution": 0.7623808914714028,
+        "value": 17980100.000000026,
         "typical": 6916100.0
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.27317036608408674,
+        "value": 24604.97995005588,
+        "typical": 3560.110313103612
       }
     ]
   }

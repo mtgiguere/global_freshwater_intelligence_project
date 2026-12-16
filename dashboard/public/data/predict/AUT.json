@@ -1,11 +1,11 @@
 {
   "iso3": "AUT",
   "country_name": "Austria",
-  "year": 2023,
-  "scarcity_score": 0.3588,
-  "instability_probability": 0.0338,
+  "year": 2024,
+  "scarcity_score": 0.3831,
+  "instability_probability": 0.03,
   "migration_score": 0.224,
-  "compound_risk_score": 19.8,
+  "compound_risk_score": 20.4,
   "refugees_abroad": 33.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.0153600485178866,
-        "value": 6082.825297607764,
-        "typical": 2488.72708535984
+        "contribution": 0.9900242062448342,
+        "value": 8508.727742613723,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.5578040669867187,
-        "value": -12.581520937902939,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.5549198970489669,
-        "value": 6082.825297607764,
-        "typical": 2488.72708535984
+        "contribution": -0.7420562716174754,
+        "value": 8508.727742613723,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.5157142994052265,
+        "value": -8.694498871519512,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.38681750575080515,
-        "value": 65694.45915014684,
+        "contribution": -0.38579178572268574,
+        "value": 64536.20763075467,
         "typical": 18882.561069959702
       }
     ]

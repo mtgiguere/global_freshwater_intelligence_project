@@ -1,11 +1,11 @@
 {
   "iso3": "TTO",
   "country_name": "Trinidad and Tobago",
-  "year": 2023,
-  "scarcity_score": 0.4139,
-  "instability_probability": 0.0016,
+  "year": 2024,
+  "scarcity_score": 0.4787,
+  "instability_probability": 0.0023,
   "migration_score": 0.4039,
-  "compound_risk_score": 26.6,
+  "compound_risk_score": 28.6,
   "refugees_abroad": 576.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": 0.2859036787768855,
-        "value": 2811.5287321396486,
-        "typical": 2488.72708535984
+        "effect": "raises",
+        "contribution": -0.14170034782178847,
+        "value": 2808.043875685557,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.805860073598451,
-        "value": 1365800.0000000007,
+        "contribution": -1.3602603793292656,
+        "value": 1367499.9999999993,
         "typical": 6916100.0
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.6093549427512335,
-        "value": 98.9906054804652,
-        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5634650049282937,
-        "value": 11.448377489862057,
+        "contribution": -0.8556694439356215,
+        "value": 9.353358785343438,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.4869247837824514,
+        "value": 99.1203415064723,
+        "typical": 97.29436480181135
       }
     ]
   }

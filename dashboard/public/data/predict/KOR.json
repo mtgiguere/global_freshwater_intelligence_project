@@ -1,11 +1,11 @@
 {
   "iso3": "KOR",
   "country_name": "Korea, Republic of",
-  "year": 2023,
-  "scarcity_score": 0.4757,
-  "instability_probability": 0.0488,
+  "year": 2024,
+  "scarcity_score": 0.5462,
+  "instability_probability": 0.0564,
   "migration_score": 0.3031,
-  "compound_risk_score": 26.6,
+  "compound_risk_score": 29.0,
   "refugees_abroad": 117.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5688250043567677,
-        "value": 1255.0179186949301,
-        "typical": 2488.72708535984
+        "contribution": -0.9329515530694152,
+        "value": 1347.8339901687407,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.6951668500591768,
-        "value": 51672599.999999985,
+        "contribution": 0.43208133803098464,
+        "value": 51712600.000000015,
         "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.42473487080365885,
-        "value": 99.9085387997134,
+        "contribution": -0.2605306148395175,
+        "value": 99.979971635449,
         "typical": 97.29436480181135
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.21248045178857866,
-        "value": -1.4010632369745342,
-        "typical": -1.9419215410198487
       }
     ]
   }

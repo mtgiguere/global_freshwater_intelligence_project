@@ -1,11 +1,11 @@
 {
   "iso3": "MDV",
   "country_name": "Maldives",
-  "year": 2023,
-  "scarcity_score": 0.7267,
-  "instability_probability": 0.0063,
+  "year": 2024,
+  "scarcity_score": 0.8508,
+  "instability_probability": 0.0102,
   "migration_score": 0.2632,
-  "compound_risk_score": 31.2,
+  "compound_risk_score": 35.1,
   "refugees_abroad": 62.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.97812917548792,
-        "value": 57.240329246373776,
-        "typical": 2488.72708535984
+        "contribution": -4.550950596933162,
+        "value": 57.034220532319395,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.3719525048084324,
-        "value": 524099.9999999998,
+        "contribution": -1.3932537005387713,
+        "value": 526000.0000000001,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.546126398225897,
+        "contribution": -0.6295929069549311,
         "value": null,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.4170684983645333,
+        "value": 57.034220532319395,
+        "typical": 3560.110313103612
       }
     ]
   }

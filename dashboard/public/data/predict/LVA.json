@@ -1,11 +1,11 @@
 {
   "iso3": "LVA",
   "country_name": "Latvia",
-  "year": 2023,
-  "scarcity_score": 0.3258,
-  "instability_probability": 0.0057,
+  "year": 2024,
+  "scarcity_score": 0.3213,
+  "instability_probability": 0.0031,
   "migration_score": 0.3334,
-  "compound_risk_score": 21.6,
+  "compound_risk_score": 21.4,
   "refugees_abroad": 189.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.4629304321476957,
-        "value": 9013.596483526788,
-        "typical": 2488.72708535984
+        "contribution": 1.6993984931496742,
+        "value": 18548.6011572968,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.1157574100626517,
-        "value": 1879399.9999999986,
+        "contribution": -1.4274332786057493,
+        "value": 1883699.9999999995,
         "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.6737634898541728,
-        "value": 98.7019358387321,
+        "contribution": -0.6986098023958038,
+        "value": 98.7373706487975,
         "typical": 97.29436480181135
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.37850696563837116,
-        "value": 37718.709795836694,
-        "typical": 18882.561069959702
+        "contribution": -0.6290129994865856,
+        "value": 18548.6011572968,
+        "typical": 3560.110313103612
       }
     ]
   }

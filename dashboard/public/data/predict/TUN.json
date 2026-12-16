@@ -1,11 +1,11 @@
 {
   "iso3": "TUN",
   "country_name": "Tunisia",
-  "year": 2023,
-  "scarcity_score": 0.5731,
-  "instability_probability": 0.4255,
+  "year": 2024,
+  "scarcity_score": 0.6583,
+  "instability_probability": 0.5279,
   "migration_score": 0.5222,
-  "compound_risk_score": 50.4,
+  "compound_risk_score": 56.5,
   "refugees_abroad": 3711.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.9022769791746394,
-        "value": 346.1411328378281,
-        "typical": 2488.72708535984
+        "contribution": -2.271412603362496,
+        "value": 378.2662863512672,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 1.1627513426938094,
-        "value": -18.534278829103226,
+        "contribution": 1.3090668519039173,
+        "value": -19.601435715703804,
         "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.7898122488625814,
-        "value": 346.1411328378281,
-        "typical": 2488.72708535984
+        "contribution": 0.932217185794143,
+        "value": 378.2662863512672,
+        "typical": 3560.110313103612
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5223146259965142,
-        "value": 12119299.999999996,
+        "contribution": 0.7173674869386013,
+        "value": 12200400.00000002,
         "typical": 6916100.0
       }
     ]

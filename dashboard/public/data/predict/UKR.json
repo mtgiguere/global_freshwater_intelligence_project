@@ -1,11 +1,11 @@
 {
   "iso3": "UKR",
   "country_name": "Ukraine",
-  "year": 2023,
-  "scarcity_score": 0.4706,
-  "instability_probability": 0.1224,
+  "year": 2024,
+  "scarcity_score": 0.438,
+  "instability_probability": 0.0721,
   "migration_score": 0.9828,
-  "compound_risk_score": 52.8,
+  "compound_risk_score": 50.1,
   "refugees_abroad": 5224131.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,32 +14,32 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.5014104320361367,
-        "value": 1342.3058807663106,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 0.33079992754153864,
+        "value": 4645.295339863456,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.751429208876798,
-        "value": -18.98080256519722,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.6670713095396058,
+        "contribution": -0.718739019058412,
         "value": 1.0,
         "typical": null
       },
       {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.5648625036119483,
+        "value": -16.245561981481327,
+        "typical": -1.9419215410198487
+      },
+      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.46273515381559266,
-        "value": 41048800.00000005,
+        "contribution": 0.5166983634280041,
+        "value": 37732800.00000003,
         "typical": 6916100.0
       }
     ]

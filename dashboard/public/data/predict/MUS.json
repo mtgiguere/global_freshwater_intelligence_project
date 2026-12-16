@@ -1,11 +1,11 @@
 {
   "iso3": "MUS",
   "country_name": "Mauritius",
-  "year": 2023,
-  "scarcity_score": 0.4349,
-  "instability_probability": 0.0024,
+  "year": 2024,
+  "scarcity_score": 0.5009,
+  "instability_probability": 0.0048,
   "migration_score": 0.3589,
-  "compound_risk_score": 25.7,
+  "compound_risk_score": 27.8,
   "refugees_abroad": 283.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -13,41 +13,34 @@
   "drivers": {
     "scarcity": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.021576994157330772,
-        "value": 25005.066614572283,
-        "typical": 18882.561069959702
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.015403138223482528,
-        "value": 99.8780672728138,
-        "typical": 97.29436480181135
-      },
-      {
-        "variable": "population",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.006640820012726181,
-        "value": 1262500.0,
-        "typical": 6916100.0
+        "contribution": -0.4082680536737098,
+        "value": 2203.2676597789527,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.786051733941422,
-        "value": 1262500.0,
+        "contribution": -1.223076450189983,
+        "value": 1248600.0000000007,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5389497781143291,
-        "value": 4.247028919899282,
+        "contribution": -0.6973320177476853,
+        "value": 4.011672811256987,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.40828679094236575,
+        "value": 26471.035142289184,
+        "typical": 18882.561069959702
       }
     ]
   }

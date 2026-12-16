@@ -1,11 +1,11 @@
 {
   "iso3": "ROU",
   "country_name": "Romania",
-  "year": 2023,
-  "scarcity_score": 0.4317,
-  "instability_probability": 0.0589,
+  "year": 2024,
+  "scarcity_score": 0.3628,
+  "instability_probability": 0.049,
   "migration_score": 0.5114,
-  "compound_risk_score": 32.9,
+  "compound_risk_score": 30.5,
   "refugees_abroad": 3130.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,46 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.024655637537653097,
-        "value": 2224.8468672234694,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.01672659053339885,
-        "value": 39256.826085497676,
-        "typical": 18882.561069959702
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.01571863943921926,
-        "value": 100.0,
-        "typical": 97.29436480181135
+        "contribution": 1.218541674796961,
+        "value": 11122.65294238004,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5937995917879744,
-        "value": 19048500.000000022,
+        "contribution": 0.559215704962844,
+        "value": 19061100.000000007,
         "typical": 6916100.0
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.5173070664741681,
-        "value": -17.647852379188407,
-        "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.3467535542411497,
-        "value": 2224.8468672234694,
-        "typical": 2488.72708535984
+        "contribution": -0.4356022734724683,
+        "value": 11122.65294238004,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.434943018212216,
+        "value": -15.316143987405496,
+        "typical": -1.9419215410198487
       }
     ]
   }

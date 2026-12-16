@@ -1,11 +1,11 @@
 {
   "iso3": "TKM",
   "country_name": "Turkmenistan",
-  "year": 2023,
-  "scarcity_score": 0.6134,
-  "instability_probability": 0.2787,
+  "year": 2024,
+  "scarcity_score": 0.459,
+  "instability_probability": 0.1664,
   "migration_score": 0.4785,
-  "compound_risk_score": 44.9,
+  "compound_risk_score": 36.3,
   "refugees_abroad": 1864.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,32 +14,46 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -2.4570825714129025,
-        "value": 194.32399660700594,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 0.06629404686789712,
+        "value": 3362.7994133941684,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.020433854730654274,
+        "value": 99.9281577562761,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.01807197798290872,
+        "value": 17685.858592928213,
+        "typical": 18882.561069959702
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 1.1721060116621083,
-        "value": -7.465183219889677,
+        "contribution": 0.7798377892142162,
+        "value": -9.583475937737894,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.6839870964642614,
-        "value": 194.32399660700594,
-        "typical": 2488.72708535984
+        "contribution": 0.4835468776908238,
+        "value": 7364400.000000003,
+        "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5065119713544846,
-        "value": 99.8205720859417,
+        "contribution": -0.38022779566468673,
+        "value": 99.9281577562761,
         "typical": 97.29436480181135
       }
     ]

@@ -1,11 +1,11 @@
 {
   "iso3": "ARG",
   "country_name": "Argentina",
-  "year": 2023,
-  "scarcity_score": 0.3536,
-  "instability_probability": 0.0853,
+  "year": 2024,
+  "scarcity_score": 0.3198,
+  "instability_probability": 0.04,
   "migration_score": 0.4001,
-  "compound_risk_score": 27.6,
+  "compound_risk_score": 25.0,
   "refugees_abroad": 542.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.1091408297882297,
-        "value": 6430.598514302715,
-        "typical": 2488.72708535984
+        "contribution": 1.7365091987070445,
+        "value": 19241.782759165897,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9018645311013097,
-        "value": 45407899.99999997,
+        "contribution": 0.6331848117150366,
+        "value": 45538399.99999999,
         "typical": 6916100.0
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.4642628468881594,
-        "value": -8.277643291454133,
-        "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.3751629027974559,
-        "value": 6430.598514302715,
-        "typical": 2488.72708535984
+        "contribution": -0.5866953735478455,
+        "value": 19241.782759165897,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.4748253378058143,
+        "value": 27230.39684966819,
+        "typical": 18882.561069959702
       }
     ]
   }

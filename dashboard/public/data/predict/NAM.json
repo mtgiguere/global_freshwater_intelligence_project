@@ -1,11 +1,11 @@
 {
   "iso3": "NAM",
   "country_name": "Namibia",
-  "year": 2023,
-  "scarcity_score": 0.4379,
-  "instability_probability": 0.0244,
+  "year": 2024,
+  "scarcity_score": 0.347,
+  "instability_probability": 0.0457,
   "migration_score": 0.4149,
-  "compound_risk_score": 28.5,
+  "compound_risk_score": 26.5,
   "refugees_abroad": 685.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -13,48 +13,27 @@
   "drivers": {
     "scarcity": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": -0.023595884259411833,
-        "value": 85.7619951593707,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.02242106861289358,
-        "value": 2131.73720663524,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": 0.01973870527865074,
-        "value": 9953.097524034903,
-        "typical": 18882.561069959702
+        "contribution": 1.4137450084758165,
+        "value": 13469.002058654798,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.5627242885227315,
-        "value": 4.777196251352024,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.3186301393265603,
-        "value": 2889700.0000000005,
+        "contribution": -0.41989075832068923,
+        "value": 2963100.0000000023,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.16172731866594403,
-        "value": 9953.097524034903,
-        "typical": 18882.561069959702
+        "contribution": 0.21971324459649622,
+        "value": 1.2667258934014465,
+        "typical": -1.9419215410198487
       }
     ]
   }

@@ -1,11 +1,11 @@
 {
   "iso3": "CHE",
   "country_name": "Switzerland",
-  "year": 2023,
-  "scarcity_score": 0.3799,
-  "instability_probability": 0.0391,
+  "year": 2024,
+  "scarcity_score": 0.4155,
+  "instability_probability": 0.0466,
   "migration_score": 0.1236,
-  "compound_risk_score": 17.1,
+  "compound_risk_score": 18.4,
   "refugees_abroad": 6.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.7339820999124277,
-        "value": 4602.893351416781,
-        "typical": 2488.72708535984
+        "contribution": 0.6051707589813851,
+        "value": 6018.810188101878,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5633020904494334,
-        "value": -17.834510161721013,
+        "contribution": 0.5424982132727746,
+        "value": -15.64765297012831,
         "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.414522445842158,
-        "value": 85762.28291743035,
+        "contribution": -0.449326036915736,
+        "value": 85383.35645040081,
         "typical": 18882.561069959702
       },
       {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.29750229143712204,
-        "value": 100.0,
-        "typical": 97.29436480181135
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.41977782324887813,
+        "value": 8888800.000000007,
+        "typical": 6916100.0
       }
     ]
   }

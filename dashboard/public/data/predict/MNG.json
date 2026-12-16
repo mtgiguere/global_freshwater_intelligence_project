@@ -1,11 +1,11 @@
 {
   "iso3": "MNG",
   "country_name": "Mongolia",
-  "year": 2023,
-  "scarcity_score": 0.3239,
-  "instability_probability": 0.0508,
+  "year": 2024,
+  "scarcity_score": 0.3691,
+  "instability_probability": 0.0402,
   "migration_score": 0.4946,
-  "compound_risk_score": 28.8,
+  "compound_risk_score": 29.8,
   "refugees_abroad": 2403.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.508947713210364,
-        "value": 10134.698294691405,
-        "typical": 2488.72708535984
+        "contribution": 1.1573080190055043,
+        "value": 9996.840079285292,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.6783279111469165,
-        "value": 84.5344346158514,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.5803677437675652,
-        "value": 3433699.999999998,
+        "contribution": -0.3382034065507469,
+        "value": 3481100.000000003,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.2573117131832987,
+        "value": 0.6598813564633935,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.23115335322159808,
-        "value": 10134.698294691405,
-        "typical": 2488.72708535984
+        "contribution": -0.1459704266450717,
+        "value": 9996.840079285292,
+        "typical": 3560.110313103612
       }
     ]
   }

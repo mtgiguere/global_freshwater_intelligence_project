@@ -1,11 +1,11 @@
 {
   "iso3": "SAU",
   "country_name": "Saudi Arabia",
-  "year": 2023,
-  "scarcity_score": 0.6985,
-  "instability_probability": 0.1498,
+  "year": 2024,
+  "scarcity_score": 0.8253,
+  "instability_probability": 0.1865,
   "migration_score": 0.4937,
-  "compound_risk_score": 43.5,
+  "compound_risk_score": 48.6,
   "refugees_abroad": 2368.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.5808179904822466,
-        "value": 74.5915552911147,
-        "typical": 2488.72708535984
+        "contribution": -4.2232218151901,
+        "value": 71.2109118853979,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 1.0461926899242098,
-        "value": -12.003070377307964,
+        "contribution": 1.0942800540325697,
+        "value": -11.97031657231697,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "population",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.7019729387300322,
-        "value": 32175200.00000001,
-        "typical": 6916100.0
+        "contribution": 1.0178014604188501,
+        "value": 71.2109118853979,
+        "typical": 3560.110313103612
       },
       {
-        "variable": "basic_water_access_pct",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.6215300035243854,
-        "value": 99.043936969943,
-        "typical": 97.29436480181135
+        "contribution": -0.730664077338297,
+        "value": 64481.844192728844,
+        "typical": 18882.561069959702
       }
     ]
   }

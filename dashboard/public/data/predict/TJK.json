@@ -1,11 +1,11 @@
 {
   "iso3": "TJK",
   "country_name": "Tajikistan",
-  "year": 2023,
-  "scarcity_score": 0.3639,
-  "instability_probability": 0.08,
+  "year": 2024,
+  "scarcity_score": 0.5103,
+  "instability_probability": 0.2194,
   "migration_score": 0.5295,
-  "compound_risk_score": 32.3,
+  "compound_risk_score": 41.5,
   "refugees_abroad": 4163.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": 1.0152570596278565,
-        "value": 6232.431388747955,
-        "typical": 2488.72708535984
+        "effect": "raises",
+        "contribution": -0.4538713788357017,
+        "value": 2108.799014417987,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.5188835132480016,
-        "value": 10182199.999999989,
-        "typical": 6916100.0
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.41941845900582847,
-        "value": -23.89664840382042,
+        "contribution": 0.727596574604977,
+        "value": -26.420030020886614,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.41882716097810774,
-        "value": 6232.431388747955,
-        "typical": 2488.72708535984
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.6771562184358482,
+        "value": 10389800.000000002,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "raises",
+        "contribution": 0.23538347591180353,
+        "value": 0.0,
+        "typical": null
       }
     ]
   }

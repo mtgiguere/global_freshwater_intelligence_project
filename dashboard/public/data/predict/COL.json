@@ -1,11 +1,11 @@
 {
   "iso3": "COL",
   "country_name": "Colombia",
-  "year": 2023,
-  "scarcity_score": 0.224,
-  "instability_probability": 0.026,
+  "year": 2024,
+  "scarcity_score": 0.2483,
+  "instability_probability": 0.0489,
   "migration_score": 0.717,
-  "compound_risk_score": 32.7,
+  "compound_risk_score": 34.3,
   "refugees_abroad": 79669.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.861664276800293,
-        "value": 41458.93389192269,
-        "typical": 2488.72708535984
+        "contribution": 2.56765401426941,
+        "value": 45105.99909787998,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.8107872217899421,
-        "value": 51737899.99999999,
-        "typical": 6916100.0
-      },
-      {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.6344485674957104,
+        "contribution": -0.7882028297759824,
         "value": 1.0,
         "typical": null
       },
       {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.4203819766751258,
-        "value": 96.7380353192518,
-        "typical": 97.29436480181135
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.5509897328331135,
+        "value": 52321200.00000005,
+        "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.4011479287303519,
+        "value": -2.8217476882475623,
+        "typical": -1.9419215410198487
       }
     ]
   }

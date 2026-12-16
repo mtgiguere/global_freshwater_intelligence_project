@@ -1,11 +1,11 @@
 {
   "iso3": "KWT",
   "country_name": "Kuwait",
-  "year": 2023,
-  "scarcity_score": 0.9913,
-  "instability_probability": 0.013,
+  "year": 2024,
+  "scarcity_score": 0.9709,
+  "instability_probability": 0.0097,
   "migration_score": 0.5161,
-  "compound_risk_score": 48.3,
+  "compound_risk_score": 47.5,
   "refugees_abroad": 3369.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -7.5349435004536645,
-        "value": 0.0,
-        "typical": 2488.72708535984
+        "contribution": -5.826018629832561,
+        "value": 4.120822516174228,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.657159628107911,
-        "value": 1.7525500348647587,
+        "contribution": -0.9514539370988495,
+        "value": 2.849528267601846,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.5066368502855767,
-        "value": 0.0,
-        "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.503252528544981,
-        "value": 51379.88331941187,
+        "contribution": -0.6030288770337938,
+        "value": 47790.19332391442,
         "typical": 18882.561069959702
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.48621631383080965,
+        "value": 4853399.999999997,
+        "typical": 6916100.0
       }
     ]
   }

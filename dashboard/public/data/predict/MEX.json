@@ -1,9 +1,9 @@
 {
   "iso3": "MEX",
   "country_name": "Mexico",
-  "year": 2023,
-  "scarcity_score": 0.4068,
-  "instability_probability": 0.305,
+  "year": 2024,
+  "scarcity_score": 0.4578,
+  "instability_probability": 0.2595,
   "migration_score": 0.6753,
   "compound_risk_score": 46.5,
   "refugees_abroad": 41307.0,
@@ -15,24 +15,24 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.3781278008819209,
-        "value": 3180.079991374438,
-        "typical": 2488.72708535984
+        "contribution": 0.09007452314928742,
+        "value": 3560.11031310361,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.9593551920325263,
-        "value": 128613100.00000009,
+        "contribution": 1.2822229453234468,
+        "value": 129739799.99999978,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5712126909667858,
-        "value": -8.81896108216991,
+        "contribution": 0.79818516164436,
+        "value": -13.032386900683731,
         "typical": -1.9419215410198487
       }
     ]

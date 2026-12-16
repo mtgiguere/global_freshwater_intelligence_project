@@ -1,11 +1,11 @@
 {
   "iso3": "DEU",
   "country_name": "Germany",
-  "year": 2023,
-  "scarcity_score": 0.4718,
-  "instability_probability": 0.1166,
+  "year": 2024,
+  "scarcity_score": 0.5138,
+  "instability_probability": 0.0838,
   "migration_score": 0.3681,
-  "compound_risk_score": 31.1,
+  "compound_risk_score": 31.2,
   "refugees_abroad": 327.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5051534898398677,
-        "value": 1286.4007376582504,
-        "typical": 2488.72708535984
+        "contribution": -0.5569840385904717,
+        "value": 1849.0213994210399,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.8389137367106742,
-        "value": 83177800.00000006,
+        "contribution": 0.5725873807654716,
+        "value": 83287299.99999988,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6774458171066362,
-        "value": -11.25193378415654,
+        "contribution": 0.5721534069953487,
+        "value": -9.231924240933385,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.3375430482433876,
-        "value": 99.9999971569363,
+        "contribution": -0.38705641355074477,
+        "value": 99.9999970615884,
         "typical": 97.29436480181135
       }
     ]

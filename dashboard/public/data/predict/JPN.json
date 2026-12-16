@@ -1,11 +1,11 @@
 {
   "iso3": "JPN",
   "country_name": "Japan",
-  "year": 2023,
-  "scarcity_score": 0.3998,
-  "instability_probability": 0.0579,
+  "year": 2024,
+  "scarcity_score": 0.4597,
+  "instability_probability": 0.092,
   "migration_score": 0.2569,
-  "compound_risk_score": 23.0,
+  "compound_risk_score": 26.0,
   "refugees_abroad": 56.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.47174411351188605,
-        "value": 3436.5637386789276,
-        "typical": 2488.72708535984
+        "contribution": 0.08120009802811183,
+        "value": 3453.354813735678,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.2915461457057973,
-        "value": 125125000.0,
+        "contribution": 1.2369125136022923,
+        "value": 124516600.00000007,
         "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5095752819586779,
-        "value": 99.1482440697849,
+        "contribution": -0.4283529645268572,
+        "value": 99.1831679675454,
         "typical": 97.29436480181135
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.4189683102589334,
-        "value": 3436.5637386789276,
-        "typical": 2488.72708535984
       }
     ]
   }

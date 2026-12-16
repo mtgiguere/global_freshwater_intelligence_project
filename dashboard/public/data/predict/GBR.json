@@ -1,11 +1,11 @@
 {
   "iso3": "GBR",
   "country_name": "United Kingdom",
-  "year": 2023,
-  "scarcity_score": 0.4363,
-  "instability_probability": 0.097,
+  "year": 2024,
+  "scarcity_score": 0.5027,
+  "instability_probability": 0.1316,
   "migration_score": 0.3971,
-  "compound_risk_score": 30.4,
+  "compound_risk_score": 33.6,
   "refugees_abroad": 517.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,44 +15,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.02411728436025442,
-        "value": 2144.8435003845902,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.016195090823384817,
-        "value": 100.0,
-        "typical": 97.29436480181135
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.0080014925929936,
-        "value": 53979.76791162337,
-        "typical": 18882.561069959702
+        "contribution": -0.4258460924874999,
+        "value": 2146.2360567657533,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.981774096810841,
-        "value": 67603999.99999991,
+        "contribution": 0.6292085978318938,
+        "value": 68492000.00000009,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.4659758467267966,
-        "value": -8.164849969220837,
+        "contribution": 0.5713250720826909,
+        "value": -7.7635031236718355,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.3836759078578325,
+        "contribution": -0.3596126657538116,
         "value": 100.0,
         "typical": 97.29436480181135
       }

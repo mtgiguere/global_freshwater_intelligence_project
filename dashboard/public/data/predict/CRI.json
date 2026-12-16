@@ -1,11 +1,11 @@
 {
   "iso3": "CRI",
   "country_name": "Costa Rica",
-  "year": 2023,
-  "scarcity_score": 0.2661,
-  "instability_probability": 0.0223,
+  "year": 2024,
+  "scarcity_score": 0.3018,
+  "instability_probability": 0.0151,
   "migration_score": 0.3754,
-  "compound_risk_score": 21.9,
+  "compound_risk_score": 22.7,
   "refugees_abroad": 367.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.278879691892944,
-        "value": 22236.368663249905,
-        "typical": 2488.72708535984
+        "contribution": 1.9197028556464648,
+        "value": 22132.99383018313,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.7184051131640444,
+        "value": 22132.99383018313,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5206734763388522,
-        "value": -2.7366347761057734,
+        "contribution": 0.4995552870805841,
+        "value": -6.931742107917091,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.37312359708070286,
-        "value": 22236.368663249905,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.3689861832791939,
-        "value": 99.8131236656386,
-        "typical": 97.29436480181135
+        "contribution": -0.4127253828474204,
+        "value": 26378.54099419262,
+        "typical": 18882.561069959702
       }
     ]
   }

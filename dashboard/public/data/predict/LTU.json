@@ -1,11 +1,11 @@
 {
   "iso3": "LTU",
   "country_name": "Lithuania",
-  "year": 2023,
-  "scarcity_score": 0.3671,
-  "instability_probability": 0.0075,
+  "year": 2024,
+  "scarcity_score": 0.382,
+  "instability_probability": 0.0142,
   "migration_score": 0.2938,
-  "compound_risk_score": 21.6,
+  "compound_risk_score": 22.2,
   "refugees_abroad": 101.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.8974653739671339,
-        "value": 5459.735510070317,
-        "typical": 2488.72708535984
+        "contribution": 0.9792214457090995,
+        "value": 8531.828945535595,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.7444012373499572,
-        "value": 99.5802232857586,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.6599986280009034,
-        "value": 2831600.0000000005,
+        "contribution": -0.4808168321603443,
+        "value": 2871599.999999999,
         "typical": 6916100.0
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.44800431567098714,
+        "value": 8531.828945535595,
+        "typical": 3560.110313103612
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.45545213045901617,
-        "value": 46642.59472510859,
+        "contribution": -0.41567312043465793,
+        "value": 46333.900696520606,
         "typical": 18882.561069959702
       }
     ]

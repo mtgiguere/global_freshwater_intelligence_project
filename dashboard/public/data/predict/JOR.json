@@ -1,11 +1,11 @@
 {
   "iso3": "JOR",
   "country_name": "Jordan",
-  "year": 2023,
-  "scarcity_score": 0.7108,
-  "instability_probability": 0.3383,
+  "year": 2024,
+  "scarcity_score": 0.8085,
+  "instability_probability": 0.6926,
   "migration_score": 0.5469,
-  "compound_risk_score": 52.3,
+  "compound_risk_score": 67.6,
   "refugees_abroad": 5471.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.7743476724030187,
-        "value": 60.588491935556206,
-        "typical": 2488.72708535984
+        "contribution": -4.052145619886378,
+        "value": 81.91132247010279,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 1.6775225148757453,
+        "value": 81.91132247010279,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 1.1323573408945231,
-        "value": -15.35280136360728,
+        "contribution": 1.3193129364924971,
+        "value": -16.001665515745895,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.9112495256704278,
-        "value": 60.588491935556206,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.5682343064734596,
-        "value": 99.229144722644,
-        "typical": 97.29436480181135
+        "contribution": 0.7591592656204011,
+        "value": 11439200.000000006,
+        "typical": 6916100.0
       }
     ]
   }

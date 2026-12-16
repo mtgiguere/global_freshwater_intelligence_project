@@ -1,11 +1,11 @@
 {
   "iso3": "CUB",
   "country_name": "Cuba",
-  "year": 2023,
-  "scarcity_score": 0.404,
-  "instability_probability": 0.2593,
+  "year": 2024,
+  "scarcity_score": 0.4651,
+  "instability_probability": 0.3557,
   "migration_score": 0.6537,
-  "compound_risk_score": 44.1,
+  "compound_risk_score": 49.3,
   "refugees_abroad": 29395.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,38 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.4742680314452809,
-        "value": 3446.7107059608597,
-        "typical": 2488.72708535984
+        "contribution": 0.0744452991824437,
+        "value": 3459.196544433255,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.04641800592598884,
+        "value": null,
+        "typical": 18882.561069959702
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.84942135454854,
-        "value": 94.9002231685934,
+        "contribution": 0.9282809715799522,
+        "value": 95.0236345510277,
         "typical": 97.29436480181135
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.775777974507946,
+        "contribution": 0.7911456479615299,
         "value": null,
         "typical": 18882.561069959702
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.3514400701771956,
-        "value": 11059799.999999994,
+        "contribution": 0.5067977226187941,
+        "value": 11019900.000000013,
         "typical": 6916100.0
       }
     ]

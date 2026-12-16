@@ -1,11 +1,11 @@
 {
   "iso3": "URY",
   "country_name": "Uruguay",
-  "year": 2023,
-  "scarcity_score": 0.251,
-  "instability_probability": 0.0105,
+  "year": 2024,
+  "scarcity_score": 0.2378,
+  "instability_probability": 0.0194,
   "migration_score": 0.3078,
-  "compound_risk_score": 18.7,
+  "compound_risk_score": 18.6,
   "refugees_abroad": 126.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.4803756204684757,
-        "value": 27190.31718006332,
-        "typical": 2488.72708535984
+        "contribution": 2.6735171282684314,
+        "value": 50824.94613500189,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.6520545985014178,
-        "value": 99.6016579773198,
-        "typical": 97.29436480181135
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.6193078076196252,
-        "value": 3390899.9999999977,
-        "typical": 6916100.0
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.5998733052250463,
+        "value": -10.259442899679774,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.434491715785116,
-        "value": 30840.070982767604,
+        "contribution": -0.5790044001137722,
+        "value": 31100.969688988174,
         "typical": 18882.561069959702
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.4991359217255376,
+        "value": 99.6172068539544,
+        "typical": 97.29436480181135
       }
     ]
   }

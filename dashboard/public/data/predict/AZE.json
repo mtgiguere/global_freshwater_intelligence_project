@@ -1,11 +1,11 @@
 {
   "iso3": "AZE",
   "country_name": "Azerbaijan",
-  "year": 2023,
-  "scarcity_score": 0.5062,
-  "instability_probability": 0.2347,
+  "year": 2024,
+  "scarcity_score": 0.4583,
+  "instability_probability": 0.1779,
   "migration_score": 0.7486,
-  "compound_risk_score": 49.6,
+  "compound_risk_score": 46.2,
   "refugees_abroad": 130983.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,40 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -1.0046006870349085,
-        "value": 800.1572903154054,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 0.07656517556692051,
+        "value": 3414.910380145758,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.019935969739672144,
+        "value": 96.8490385896936,
+        "typical": 97.29436480181135
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 1.0728206147800665,
-        "value": -55.757670379638725,
+        "contribution": 0.8842124827834777,
+        "value": -64.40011875520291,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5839795889129163,
-        "value": 10141800.000000007,
+        "contribution": 0.8341601867985446,
+        "value": 10154000.0,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.45463836239883676,
-        "value": 800.1572903154054,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": -0.3806611798345694,
+        "value": 3414.910380145758,
+        "typical": 3560.110313103612
       }
     ]
   }

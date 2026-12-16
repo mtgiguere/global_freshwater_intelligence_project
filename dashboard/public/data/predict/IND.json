@@ -1,11 +1,11 @@
 {
   "iso3": "IND",
   "country_name": "India",
-  "year": 2023,
-  "scarcity_score": 0.4899,
-  "instability_probability": 0.2443,
+  "year": 2024,
+  "scarcity_score": 0.5456,
+  "instability_probability": 0.4281,
   "migration_score": 0.6773,
-  "compound_risk_score": 47.0,
+  "compound_risk_score": 55.1,
   "refugees_abroad": 42610.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.7656161899713334,
-        "value": 1014.4355639972596,
-        "typical": 2488.72708535984
+        "contribution": -0.9511354644416679,
+        "value": 1328.795212693461,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.8999268663153634,
-        "value": 1425423200.0000024,
-        "typical": 6916100.0
+        "contribution": 0.8545338962378446,
+        "value": -8.206719209411457,
+        "typical": -1.9419215410198487
       },
       {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.8348977675428614,
-        "value": 1.0,
-        "typical": null
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.760528231660719,
+        "value": 1438069600.0000014,
+        "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.8057401817408391,
-        "value": 94.4191311935781,
+        "contribution": 0.711621628026478,
+        "value": 95.0740565981493,
         "typical": 97.29436480181135
       }
     ]

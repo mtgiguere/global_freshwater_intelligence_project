@@ -1,11 +1,11 @@
 {
   "iso3": "PNG",
   "country_name": "Papua New Guinea",
-  "year": 2023,
-  "scarcity_score": 0.1823,
-  "instability_probability": 0.2632,
+  "year": 2024,
+  "scarcity_score": 0.2076,
+  "instability_probability": 0.1592,
   "migration_score": 0.411,
-  "compound_risk_score": 29.1,
+  "compound_risk_score": 26.2,
   "refugees_abroad": 644.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.5062434148360078,
-        "value": 78505.02133209792,
-        "typical": 2488.72708535984
+        "contribution": 3.1215908042609226,
+        "value": 77096.32709632706,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 1.0037300128181232,
-        "value": 51.3531330085785,
+        "contribution": 0.9889694165979744,
+        "value": 52.3359168793014,
         "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5887738967261975,
-        "value": 10203200.000000013,
+        "contribution": 0.5414285159792053,
+        "value": 10389600.000000006,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.35196495437703557,
-        "value": 78505.02133209792,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": -0.4184693869379408,
+        "value": 77096.32709632706,
+        "typical": 3560.110313103612
       }
     ]
   }

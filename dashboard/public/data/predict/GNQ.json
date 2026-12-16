@@ -1,11 +1,11 @@
 {
   "iso3": "GNQ",
   "country_name": "Equatorial Guinea",
-  "year": 2023,
-  "scarcity_score": 0.2995,
-  "instability_probability": 0.0063,
+  "year": 2024,
+  "scarcity_score": 0.3421,
+  "instability_probability": 0.0077,
   "migration_score": 0.3845,
-  "compound_risk_score": 22.7,
+  "compound_risk_score": 24.0,
   "refugees_abroad": 424.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,17 +15,17 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.8574179464585905,
-        "value": 14416.052829289007,
-        "typical": 2488.72708535984
+        "contribution": 1.4772959059763162,
+        "value": 14073.071718538571,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.6789163477229885,
-        "value": 1803500.000000001,
+        "contribution": -1.472677539307042,
+        "value": 1847499.9999999986,
         "typical": 6916100.0
       }
     ]

@@ -1,11 +1,11 @@
 {
   "iso3": "CYP",
   "country_name": "Cyprus",
-  "year": 2023,
-  "scarcity_score": 0.532,
-  "instability_probability": 0.004,
+  "year": 2024,
+  "scarcity_score": 0.6193,
+  "instability_probability": 0.0152,
   "migration_score": 0.1762,
-  "compound_risk_score": 22.3,
+  "compound_risk_score": 25.3,
   "refugees_abroad": 15.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,18 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.301228427049864,
-        "value": 585.862682800424,
-        "typical": 2488.72708535984
+        "contribution": -1.7593978363534006,
+        "value": 579.9256505576207,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.975183287410764,
-        "value": 1331399.9999999988,
+        "contribution": -1.250087014316523,
+        "value": 1345000.0000000007,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.46342772734351456,
+        "value": 1.7272840662229922,
+        "typical": -1.9419215410198487
       }
     ]
   }

@@ -1,11 +1,11 @@
 {
   "iso3": "ARM",
   "country_name": "Armenia",
-  "year": 2023,
-  "scarcity_score": 0.4307,
-  "instability_probability": 0.0358,
+  "year": 2024,
+  "scarcity_score": 0.481,
+  "instability_probability": 0.0571,
   "migration_score": 0.6133,
-  "compound_risk_score": 35.6,
+  "compound_risk_score": 37.9,
   "refugees_abroad": 15578.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,46 +14,32 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": 0.023610214632062705,
-        "value": 2310.0498450761092,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.021695800150991998,
-        "value": 17886.178387716798,
-        "typical": 18882.561069959702
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": 0.015705325502349297,
-        "value": 99.9128544293373,
-        "typical": 97.29436480181135
+        "effect": "raises",
+        "contribution": -0.20114693976467607,
+        "value": 2620.8548392537878,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5395024013810326,
-        "value": -16.209926052370285,
+        "contribution": 0.7694025496172253,
+        "value": -18.610347209123912,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.42329662352974995,
-        "value": 2969200.0000000005,
+        "contribution": -0.4632970346172806,
+        "value": 2964300.0,
         "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.3586975300649647,
-        "value": 99.9128544293373,
+        "contribution": -0.31194256388582287,
+        "value": 99.9222036184019,
         "typical": 97.29436480181135
       }
     ]

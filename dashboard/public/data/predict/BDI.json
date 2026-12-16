@@ -1,11 +1,11 @@
 {
   "iso3": "BDI",
   "country_name": "Burundi",
-  "year": 2023,
-  "scarcity_score": 0.5256,
-  "instability_probability": 0.0548,
+  "year": 2024,
+  "scarcity_score": 0.586,
+  "instability_probability": 0.0492,
   "migration_score": 0.805,
-  "compound_risk_score": 45.9,
+  "compound_risk_score": 47.5,
   "refugees_abroad": 318291.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,30 +15,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.1073554844348472,
-        "value": 755.1930595505759,
-        "typical": 2488.72708535984
+        "contribution": -1.3078250846837,
+        "value": 915.7383396033459,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.7043407706019934,
-        "value": 65.6975597350143,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.699451883994625,
-        "value": 33.32601540104262,
+        "contribution": -0.7786908007704187,
+        "value": 36.38287892422513,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.6783949444117024,
+        "value": 65.8069881708757,
+        "typical": 97.29436480181135
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5564147939499526,
+        "contribution": -0.4490229587320937,
         "value": 1.0,
         "typical": null
       }

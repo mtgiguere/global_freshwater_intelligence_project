@@ -1,11 +1,11 @@
 {
   "iso3": "COM",
   "country_name": "Comoros",
-  "year": 2023,
-  "scarcity_score": 0.4752,
-  "instability_probability": 0.0123,
+  "year": 2024,
+  "scarcity_score": 0.5471,
+  "instability_probability": 0.0058,
   "migration_score": 0.4929,
-  "compound_risk_score": 31.9,
+  "compound_risk_score": 33.9,
   "refugees_abroad": 2338.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.46463861811862445,
-        "value": 1438.5246491198607,
-        "typical": 2488.72708535984
+        "contribution": -0.8902379139743062,
+        "value": 1411.1006585136408,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.5935083031462272,
-        "value": 834200.0,
+        "contribution": -1.7473860590552794,
+        "value": 850399.9999999998,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5681485854877973,
-        "value": 3.1469937065049884,
+        "contribution": -0.7158387395192404,
+        "value": 3.090482086606153,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.5543790410587098,
-        "value": 3465.8402271704977,
-        "typical": 18882.561069959702
       }
     ]
   }

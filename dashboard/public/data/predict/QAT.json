@@ -1,11 +1,11 @@
 {
   "iso3": "QAT",
   "country_name": "Qatar",
-  "year": 2023,
-  "scarcity_score": 0.7792,
-  "instability_probability": 0.0486,
+  "year": 2024,
+  "scarcity_score": 0.9173,
+  "instability_probability": 0.0854,
   "migration_score": 0.2735,
-  "compound_risk_score": 34.6,
+  "compound_risk_score": 40.1,
   "refugees_abroad": 73.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -4.659892291454234,
-        "value": 21.073760797009605,
-        "typical": 2488.72708535984
+        "contribution": -5.202109035680933,
+        "value": 21.837349397590366,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9374235218821559,
-        "value": -10.878385855486234,
+        "contribution": 0.9768157725816127,
+        "value": -10.819426486097742,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.846587142086064,
+        "value": 21.837349397590366,
+        "typical": 3560.110313103612
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.6046149966411758,
-        "value": 114740.12361422996,
+        "contribution": -0.5966864045488183,
+        "value": 116159.14256408805,
         "typical": 18882.561069959702
-      },
-      {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.5969099652866134,
-        "value": 2657300.0000000014,
-        "typical": 6916100.0
       }
     ]
   }

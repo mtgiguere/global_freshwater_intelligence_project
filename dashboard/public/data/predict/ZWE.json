@@ -1,11 +1,11 @@
 {
   "iso3": "ZWE",
   "country_name": "Zimbabwe",
-  "year": 2023,
-  "scarcity_score": 0.5194,
-  "instability_probability": 0.3926,
+  "year": 2024,
+  "scarcity_score": 0.5552,
+  "instability_probability": 0.1882,
   "migration_score": 0.5591,
-  "compound_risk_score": 48.9,
+  "compound_risk_score": 42.8,
   "refugees_abroad": 6632.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.0846171776897973,
-        "value": 762.9570772545687,
-        "typical": 2488.72708535984
+        "contribution": -0.9908972159612495,
+        "value": 1223.9302849309702,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.7779485165164806,
-        "value": 16069099.999999983,
-        "typical": 6916100.0
-      },
-      {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.7672364061232656,
-        "value": 67.1689083918982,
+        "contribution": 0.9459447935863864,
+        "value": 67.1849190325683,
         "typical": 97.29436480181135
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "population",
         "effect": "raises",
-        "contribution": 0.625169327435724,
-        "value": -3.6388433433408114,
-        "typical": -1.9419215410198487
+        "contribution": 0.6717579893150832,
+        "value": 16340799.99999997,
+        "typical": 6916100.0
       }
     ]
   }

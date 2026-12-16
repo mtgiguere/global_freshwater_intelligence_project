@@ -1,11 +1,11 @@
 {
   "iso3": "NZL",
   "country_name": "New Zealand",
-  "year": 2023,
-  "scarcity_score": 0.1929,
-  "instability_probability": 0.0191,
+  "year": 2024,
+  "scarcity_score": 0.2203,
+  "instability_probability": 0.0204,
   "migration_score": 0.2591,
-  "compound_risk_score": 15.5,
+  "compound_risk_score": 16.4,
   "refugees_abroad": 58.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.2865293641418063,
-        "value": 64348.54477832215,
-        "typical": 2488.72708535984
+        "contribution": 2.914251143863221,
+        "value": 62884.61538461541,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.4560924940614495,
-        "value": 5081699.999999996,
+        "contribution": -0.493833786387695,
+        "value": 5199999.999999999,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.4145711753179785,
-        "value": 49842.9845334162,
+        "contribution": -0.35037499809259315,
+        "value": 49592.587551209785,
         "typical": 18882.561069959702
       },
       {
-        "variable": "basic_water_access_pct",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.20171278959605843,
-        "value": 100.0,
-        "typical": 97.29436480181135
+        "contribution": -0.28232156167388894,
+        "value": 1.7531680450393832,
+        "typical": -1.9419215410198487
       }
     ]
   }

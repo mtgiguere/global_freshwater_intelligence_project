@@ -1,11 +1,11 @@
 {
   "iso3": "SYR",
   "country_name": "Syrian Arab Republic",
-  "year": 2023,
-  "scarcity_score": 0.5745,
-  "instability_probability": 0.522,
+  "year": 2024,
+  "scarcity_score": 0.6091,
+  "instability_probability": 0.5979,
   "migration_score": 0.9783,
-  "compound_risk_score": 69.7,
+  "compound_risk_score": 73.4,
   "refugees_abroad": 4865764.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.890315777529904,
-        "value": 317.51157824312,
-        "typical": 2488.72708535984
+        "contribution": -1.6410847134375581,
+        "value": 712.11209344511,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
+        "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.9594457737822085,
-        "value": 94.077936305752,
-        "typical": 97.29436480181135
+        "contribution": 1.20303765960678,
+        "value": 712.11209344511,
+        "typical": 3560.110313103612
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9173996322180028,
-        "value": -17.922302500547577,
+        "contribution": 1.1022978183615486,
+        "value": -20.805221519937387,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.7362405419442802,
-        "value": 317.51157824312,
-        "typical": 2488.72708535984
+        "contribution": 0.6555067096318816,
+        "value": 94.1020342428863,
+        "typical": 97.29436480181135
       }
     ]
   }

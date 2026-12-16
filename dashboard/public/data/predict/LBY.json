@@ -1,11 +1,11 @@
 {
   "iso3": "LBY",
   "country_name": "Libya",
-  "year": 2023,
-  "scarcity_score": 0.6674,
-  "instability_probability": 0.2698,
+  "year": 2024,
+  "scarcity_score": 0.7851,
+  "instability_probability": 0.5105,
   "migration_score": 0.6195,
-  "compound_risk_score": 51.1,
+  "compound_risk_score": 63.1,
   "refugees_abroad": 17161.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.1760780001521924,
-        "value": 96.9018405120293,
-        "typical": 2488.72708535984
+        "contribution": -3.7723431318970144,
+        "value": 95.81559604144705,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.8757558894297108,
-        "value": 96.9018405120293,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.5596729738591238,
-        "value": -4.572401285410975,
-        "typical": -1.9419215410198487
+        "contribution": 1.5805212726285391,
+        "value": 95.81559604144705,
+        "typical": 3560.110313103612
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.49568941569828895,
-        "value": 7223799.999999999,
+        "contribution": 0.6704607039957773,
+        "value": 7305699.999999996,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.6664889501070138,
+        "value": -4.429947623260877,
+        "typical": -1.9419215410198487
       }
     ]
   }

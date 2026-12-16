@@ -1,11 +1,11 @@
 {
   "iso3": "BRN",
   "country_name": "Brunei Darussalam",
-  "year": 2023,
-  "scarcity_score": 0.2803,
-  "instability_probability": 0.0089,
+  "year": 2024,
+  "scarcity_score": 0.3242,
+  "instability_probability": 0.0179,
   "migration_score": 0.1138,
-  "compound_risk_score": 12.7,
+  "compound_risk_score": 14.3,
   "refugees_abroad": 5.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.1120704865740847,
-        "value": 18666.139622724393,
-        "typical": 2488.72708535984
+        "contribution": 1.7091665636372273,
+        "value": 18522.553933318806,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.0182354900700739,
-        "value": 455400.00000000023,
+        "contribution": -0.6373327017226257,
+        "value": 458899.99999999965,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.30503168459632435,
-        "value": 76357.829114996,
-        "typical": 18882.561069959702
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.2724196942686103,
-        "value": 18666.139622724393,
-        "typical": 2488.72708535984
+        "contribution": -0.33352815443009604,
+        "value": 18522.553933318806,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.2633048890740611,
+        "value": null,
+        "typical": -1.9419215410198487
       }
     ]
   }

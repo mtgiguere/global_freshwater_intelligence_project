@@ -1,11 +1,11 @@
 {
   "iso3": "BFA",
   "country_name": "Burkina Faso",
-  "year": 2023,
-  "scarcity_score": 0.5428,
-  "instability_probability": 0.0768,
+  "year": 2024,
+  "scarcity_score": 0.6203,
+  "instability_probability": 0.0723,
   "migration_score": 0.8113,
-  "compound_risk_score": 47.4,
+  "compound_risk_score": 49.5,
   "refugees_abroad": 351209.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.3616226549110797,
-        "value": 555.3324846668261,
-        "typical": 2488.72708535984
+        "contribution": -1.7107767694401628,
+        "value": 586.2988473798958,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 1.1703824176307536,
-        "value": 49.7662606215165,
+        "contribution": 1.215679780927021,
+        "value": 49.4606606678806,
         "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5192719724038034,
-        "value": 19.349562038249147,
+        "contribution": -0.8771173110912787,
+        "value": 20.59353765436727,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.4820534302947635,
-        "value": 1.0,
-        "typical": null
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.4708514479000587,
+        "value": 586.2988473798958,
+        "typical": 3560.110313103612
       }
     ]
   }

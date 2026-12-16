@@ -1,11 +1,11 @@
 {
   "iso3": "HTI",
   "country_name": "Haiti",
-  "year": 2023,
-  "scarcity_score": 0.4904,
-  "instability_probability": 0.1363,
+  "year": 2024,
+  "scarcity_score": 0.5567,
+  "instability_probability": 0.1702,
   "migration_score": 0.7691,
-  "compound_risk_score": 46.4,
+  "compound_risk_score": 49.6,
   "refugees_abroad": 180702.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.6625881820086216,
-        "value": 1130.6889335396195,
-        "typical": 2488.72708535984
+        "contribution": -0.9877991908189506,
+        "value": 1204.9083128533862,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.659006027415744,
-        "value": 71.9372349296848,
+        "contribution": 0.6615950243826956,
+        "value": 72.6351234532977,
         "typical": 97.29436480181135
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.5809622476264485,
-        "value": 3.0833444590811094,
-        "typical": -1.9419215410198487
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.4696568671928253,
+        "value": 11637399.999999989,
+        "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.5459172127518105,
-        "value": 3029.778663817022,
+        "contribution": 0.3663678280185559,
+        "value": 2939.1237948198986,
         "typical": 18882.561069959702
       }
     ]
