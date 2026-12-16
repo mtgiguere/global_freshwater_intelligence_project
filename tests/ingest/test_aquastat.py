@@ -9,9 +9,9 @@ from src.ingest.aquastat import load_aquastat
 
 _VALID_CSV = (
     "Area,Variable Name,Year,Value,Symbol,Md\n"
-    "Afghanistan,Renewable internal freshwater resources per capita,2010,1.5,,\n"
+    "Afghanistan,Total renewable water resources,2010,1.5,,\n"
     "Afghanistan,Total freshwater withdrawal,2010,20.3,,\n"
-    "France,Renewable internal freshwater resources per capita,2010,3.2,,\n"
+    "France,Total renewable water resources,2010,3.2,,\n"
     "France,Total freshwater withdrawal,2010,31.1,,\n"
 )
 
@@ -38,9 +38,19 @@ def test_load_aquastat_is_one_row_per_country_year():
 def test_load_aquastat_water_columns_use_canonical_names():
     """Variable columns must be snake_case canonical names, not raw AQUASTAT strings."""
     result = load_aquastat(io.StringIO(_VALID_CSV))
-    assert "renewable_freshwater_percap" in result.columns
+    assert "total_renewable_water_km3" in result.columns
     assert "total_withdrawal_km3" in result.columns
-    assert "Renewable internal freshwater resources per capita" not in result.columns
+    assert "Total renewable water resources" not in result.columns
+
+
+def test_load_aquastat_reads_total_renewable_water_including_rivers_from_abroad():
+    """The water measure is FAO's TOTAL renewable water: rain inside the country plus
+    rivers flowing in. Internal water alone gave Egypt 1.0 km³ and left out the Nile."""
+    csv = (
+        "Area,Variable Name,Year,Value,Symbol,Md\nEGY,Total renewable water resources,2022,57.5,,\n"
+    )
+    result = load_aquastat(io.StringIO(csv))
+    assert result["total_renewable_water_km3"].tolist() == [57.5]
 
 
 def test_load_aquastat_raises_on_missing_required_columns():
@@ -67,8 +77,8 @@ def test_load_aquastat_raises_if_any_country_cannot_be_mapped():
     """Unmapped countries must cause a loud failure, not silently produce NaN iso3 rows."""
     csv = (
         "Area,Variable Name,Year,Value,Symbol,Md\n"
-        "Afghanistan,Renewable internal freshwater resources per capita,2010,1.5,,\n"
-        "NotARealCountry,Renewable internal freshwater resources per capita,2010,0.5,,\n"
+        "Afghanistan,Total renewable water resources,2010,1.5,,\n"
+        "NotARealCountry,Total renewable water resources,2010,0.5,,\n"
     )
     with pytest.raises(ValueError, match="unmapped"):
         load_aquastat(io.StringIO(csv))
