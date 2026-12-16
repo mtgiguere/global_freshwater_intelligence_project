@@ -8,13 +8,13 @@ What this API does
 ------------------
 It serves three categories of data:
 
-1. Master Panel data — the 17,070-row x 35-column dataset built in Phase 1,
-   covering 274 countries from 1946-2025. If the parquet file is not present
+1. Master Panel data — the 14,931-row x 36-column dataset built in Phase 1,
+   covering 235 countries from 1946-2026. If the parquet file is not present
    (it is gitignored; it only exists after running the Phase 1 pipeline locally
    or downloading from S3), all endpoints fall back gracefully to hardcoded
    synthetic data so that the dashboard still renders in CI and on fresh clones.
 
-2. Phase 3 hypothesis results — the confirmed statistical findings from the R
+2. Phase 3 hypothesis results — the statistical findings, supported or not, from the R
    analysis in analysis/. Results are hardcoded here because Phase 5 does not
    yet have a database layer; a future version will load these from a database
    populated by the R pipeline.
@@ -193,14 +193,14 @@ _HYPOTHESIS_RESULTS = [
     ),
     HypothesisResult(
         id="H5",
-        label="Less water per person (population growth) → Refugee outflow",
+        label="Less water per person (population growth) → Refugees living abroad",
         exposure="log_freshwater_percap",
         outcome="log_refugee_outflow",
         beta=-0.898,
         p_value=0.135,
         n_obs=3923,
         confirmed=False,
-        note="Directional; data-limited (UNHCR 2000-2023)",
+        note="Right direction but not significant (p=0.14); covers 2000-2022 only",
     ),
     HypothesisResult(
         id="H6",
@@ -213,16 +213,21 @@ _HYPOTHESIS_RESULTS = [
         confirmed=False,
         note="Right direction but not significant (p=0.44)",
     ),
+    # H7 is NOT supported. The exposure is each country's groundwater TREND in cm a year:
+    # negative means drying out. The hypothesis (drying countries end up poorer) needs a
+    # POSITIVE beta: less negative trend, higher income. The beta is negative, so drying
+    # countries ended up richer. Until December 2026 the variable was called a "depletion
+    # rate", its sign was read backwards, and H7 was published as confirmed.
     HypothesisResult(
         id="H7",
-        label="Groundwater depletion → GDP trajectory",
-        exposure="grace_depletion_rate_cm_yr",
+        label="Groundwater loss → Later income",
+        exposure="grace_trend_cm_yr",
         outcome="log_gdp_pc_ppp",
         beta=-0.030,
         p_value=0.037,
         n_obs=156,
-        confirmed=True,
-        note="Conditional growth regression; fragility channel deferred",
+        confirmed=False,
+        note="One row per country, comparing countries with the same 2003-2007 income",
     ),
 ]
 

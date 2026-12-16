@@ -287,14 +287,16 @@ class HypothesisResult(BaseModel):
     n_obs: int = Field(
         ...,
         description=(
-            "Number of country-year observations included in the regression. Varies by hypothesis "
+            "Number of observations in the regression: country-years for H1-H6, countries for "
+            "H7. Varies by hypothesis "
             "because data availability differs across sources and time periods."
         ),
     )
     confirmed: bool = Field(
         ...,
         description=(
-            "True only if the result is statistically significant (p < 0.05). "
+            "True only if the result is statistically significant (p < 0.05) AND its sign "
+            "matches the hypothesis. A significant result pointing the other way is False (H7). "
             "Check the `note` field for results whose direction fits the theory "
             "but which miss that threshold."
         ),

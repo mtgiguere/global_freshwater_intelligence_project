@@ -2,7 +2,7 @@
  * Panel 2 — Global Outcomes Explorer
  *
  * This panel visualises the Phase 3 hypothesis testing results. These are GLOBAL
- * findings — derived from two-way fixed effects panel regression across all 274
+ * findings — derived from two-way fixed effects panel regression across about 180
  * countries and up to 10,000 country-year observations. They answer the question:
  * "Across the entire world, does water availability predict human welfare?"
  *
@@ -189,7 +189,7 @@ const CHART_TEXT: Record<string, { x: AxisText; y: AxisText; note?: string }> = 
   },
   H5: {
     x: WATER_PER_PERSON,
-    y: { caption: "People leaving as refugees, % above or below usual", name: "Refugees leaving", unit: "%" },
+    y: { caption: "Refugees living abroad, % above or below usual", name: "Refugees abroad", unit: "%" },
     note: INCOME_HELD,
   },
   H6: {
@@ -277,9 +277,9 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       a fixed water supply, not changes in water itself.`,
   },
   H4: {
-    why: `Safe drinking water and sanitation directly prevent waterborne disease — the
-      leading cause of death in low-income countries. Cholera, typhoid, and diarrhoeal
-      illness are transmitted almost exclusively through contaminated water. Extending
+    why: `Safe drinking water and sanitation help prevent cholera, typhoid and
+      diarrhoeal illness, which spread through contaminated water and food and poor
+      hygiene. Diarrhoeal disease is a leading cause of death in young children. Extending
       drinking water access should therefore increase life expectancy directly (fewer
       deaths from waterborne disease) and indirectly (healthier workers, higher
       productivity, more investment in children's education).`,
@@ -296,8 +296,8 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
     why: `Children under 5 are the most vulnerable to waterborne disease. Their immune
       systems are still developing, they are more susceptible to dehydration from
       diarrhoeal illness, and they receive a higher dose of pathogens relative to
-      body weight. The under-5 mortality rate (U5MR) is therefore the single most
-      sensitive indicator of water and sanitation quality in a population. This
+      body weight. The under-5 mortality rate (U5MR) is therefore sensitive to
+      water and sanitation quality. This
       hypothesis tests whether expanding drinking water access visibly reduces child deaths.`,
     insight: `Each percentage-point improvement in drinking water access is associated
       with 1.8 fewer deaths per 1,000 live births. The result is highly significant
@@ -310,18 +310,19 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
     why: `Water scarcity can force people to flee through several channels: drought and
       crop failure destroy rural livelihoods; water-driven resource conflicts produce
       direct displacement; and economic collapse pushes people toward countries with
-      better opportunities. This hypothesis asks whether, within a country, more
-      refugees leave as water per person falls.`,
+      better opportunities. This hypothesis asks whether, within a country, more of
+      its people live abroad as refugees as water per person falls.`,
     insight: `Not statistically significant (p=0.135). The direction fits the theory
-      (β = -0.898: less water per person, more refugees), but the result could
+      (β = -0.898: less water per person, more refugees abroad), but the result could
       plausibly be chance. Most variation in refugee flows follows political violence,
       and many water-scarce countries see displacement inside their borders rather
       than across them, which this data does not count.`,
     limitation: `AQUASTAT's renewable freshwater figure is a long-term average:
       fixed for each country. So within a country, water per person falls only
       because the population grows. This test therefore measures population growth on
-      a fixed water supply, not changes in water itself. UNHCR outflow data also covers only 2000–2023 and is
-      often missing for the countries most likely to be affected.`,
+      a fixed water supply, not changes in water itself. The refugee figure is UNHCR's
+      year-end total living abroad, not the number who left that year, and this test
+      covers only 2000–2022.`,
   },
   H6: {
     why: `Access to drinking water is a basic service. When governments extend that service
@@ -342,24 +343,40 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
   H7: {
     why: `Unlike annual rainfall, groundwater depletion is a slow, largely invisible
       process — aquifers that took millennia to fill are being emptied in decades.
-      NASA's GRACE satellites are the only way to observe this globally. This
-      hypothesis uses a "conditional growth regression": controlling for where a
-      country started in 2005, do countries that depleted their aquifers faster end
-      up with a lower GDP in 2020 than we would have predicted? The expected sign
-      is negative: faster depletion → worse economic trajectory.`,
-    insight: `Statistically significant (β = -0.030, p = 0.037). Countries depleting their groundwater
-      faster end up economically worse off than their starting point would predict:
-      each extra centimetre of water lost a year goes with about 3% lower income
-      per person later on. That matters most where farming depends on pumping
-      aquifers (e.g. northern India, the Saharan states, the US High Plains).
-      Unlike H1–H3 and H5, this uses water storage that really does change from
-      year to year. With only 156 countries (GRACE data begins in 2002) and p close
-      to 0.05, it should be treated as promising rather than settled.`,
+      NASA's GRACE satellites observe it worldwide. This hypothesis compares countries
+      that started equally rich (average income in 2003–2007) and asks: did those losing
+      water faster end up with lower income in 2018–2024? We expected yes. The water
+      measure is a trend, where below zero means drying out, so support would need a
+      positive β.`,
+    insight: `Not supported. We expected countries losing groundwater faster to end up
+      poorer than countries that started equally rich. The data leans the other way: each
+      extra centimetre of water lost a year goes with about 3% higher income later on
+      (p = 0.037, 156 countries). That is not evidence that draining aquifers pays off.
+      The three countries losing water fastest are Greenland, Iceland and Norway, where
+      the satellites are probably seeing ice melt, and the strength of the pattern
+      changes a lot with which countries are included.`,
     limitation: `GRACE cannot distinguish groundwater loss from soil moisture or
-      ice-sheet changes at the country level. The depletion rate estimate captures
+      ice-sheet changes at the country level. The trend captures
       total terrestrial water storage change, not groundwater exclusively.`,
   },
 };
+
+/**
+ * True when the result clears the 5% threshold but its sign points away from the
+ * hypothesis (H7). The API marks such a result confirmed=false, so a small p-value
+ * never reads as support for a claim the data contradicts.
+ */
+const contradictsHypothesis = (h: HypothesisResult): boolean => !h.confirmed && h.p_value < 0.05;
+
+/** The badge on a finding's card. */
+const badgeText = (h: HypothesisResult): string => {
+  if (h.confirmed) return "Statistically significant";
+  return contradictsHypothesis(h) ? "Opposite of expected" : "Not significant";
+};
+
+/** The sample in words. H7 compares countries once each; the others use country-years. */
+const sampleSize = (h: HypothesisResult): string =>
+  `${h.n_obs.toLocaleString()} ${h.id === "H7" ? "countries" : "country-years"}`;
 
 /**
  * Generate a plain-language interpretation of one hypothesis result.
@@ -370,7 +387,10 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
 const interpret = (h: HypothesisResult): string => {
   // The size of the effect is explained in plain words in the card's lead text,
   // so this line only says how much confidence the numbers support.
-  const stats = `p = ${h.p_value.toFixed(3)}, n = ${h.n_obs.toLocaleString()} country-years`;
+  const stats = `p = ${h.p_value.toFixed(3)}, n = ${sampleSize(h)}`;
+  if (contradictsHypothesis(h)) {
+    return `The data points in the opposite direction to the hypothesis (${stats}), so it is not supported.`;
+  }
   return h.p_value < 0.05
     ? `Statistically significant (${stats}): unlikely to be chance alone.`
     : `Not statistically significant (${stats}): a result this size could plausibly be chance.`;
@@ -443,7 +463,7 @@ function CountrySpotlight({
 /**
  * OutcomesExplorer component — renders the H1–H7 global hypothesis results.
  *
- * Shows worldwide regression findings for all 274 countries, plus a per-card
+ * Shows worldwide regression findings, plus a per-card
  * country spotlight that contextualises the global result for the selected country.
  *
  * @param props.iso3 - ISO3 code of the currently selected country (from App.tsx state).
@@ -515,7 +535,7 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
             <div key={h.id} className="card" style={{
               padding: "20px 22px",
               // Green border = statistically significant (p < 0.05).
-              // Amber border = right direction, but could plausibly be chance.
+              // Amber border = could plausibly be chance, or points away from the hypothesis.
               borderLeft: `4px solid ${h.confirmed ? "#2e7d32" : "#e65100"}`,
             }}>
               {/* Header row */}
@@ -528,7 +548,7 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
                   color: h.confirmed ? "#2e7d32" : "#e65100",
                   borderRadius: 4, padding: "2px 10px", fontSize: 12,
                 }}>
-                  {h.confirmed ? "Statistically significant" : "Not significant"}
+                  {badgeText(h)}
                 </span>
               </div>
 
@@ -570,7 +590,7 @@ export default function OutcomesExplorer({ iso3 }: { iso3: string }) {
                   <div style={{ display: "flex", gap: 24, marginBottom: 8, fontSize: 14, color: "#555" }}>
                     <span><strong>β</strong> = {h.beta.toFixed(3)}</span>
                     <span><strong>p</strong> = {h.p_value.toFixed(4)}</span>
-                    <span><strong>n</strong> = {h.n_obs.toLocaleString()} country-years</span>
+                    <span><strong>n</strong> = {sampleSize(h)}</span>
                   </div>
                   <p style={{ margin: "0 0 8px", fontSize: 13, color: "#444" }}>{interpret(h)}</p>
                   {h.chart && CHART_TEXT[h.id] && (

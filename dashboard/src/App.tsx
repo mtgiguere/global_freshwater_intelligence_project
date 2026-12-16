@@ -174,14 +174,13 @@ export default function App() {
           />
         </div>
       </header>
-      {/* Data currency notice — sources like FSI, UCDP, and World Bank publish
-          with a 12–18 month lag. This sets honest expectations so readers don't
-          take missing 2025–2026 events as a gap in the project. */}
+      {/* Data currency notice — sources publish one to three years late, each
+          on its own schedule, so one "data through" year would be wrong for most of them.
+          Update these years whenever the Master Panel is rebuilt. */}
       <div className="notice">
         <div className="container">
-          <strong>Data through 2024.</strong> The source datasets (FSI, UCDP, World Bank,
-          AQUASTAT) publish 12–18 months late, so 2025 and 2026 events are not yet in any
-          public dataset.
+          <strong>Latest data:</strong> freshwater 2022, state fragility 2023, conflict and
+          health 2024, income and refugees 2025. The sources publish one to three years late.
         </div>
       </div>
       <main>
@@ -209,8 +208,8 @@ export default function App() {
             <a href="https://github.com/mtgiguere/global_freshwater_intelligence_project">GitHub</a>.
           </p>
           <p>
-            Sources: FAO AQUASTAT, World Bank, NASA GRACE, Fund for Peace (FSI), UCDP, ACLED,
-            UNODC, WHO, UNHCR, UN DESA. Forecasts are risk signals for comparison, not
+            Sources: FAO AQUASTAT, World Bank, NASA GRACE, Fund for Peace (FSI), UCDP, UNODC,
+            WHO, UNHCR, UN DESA. Forecasts are risk signals for comparison, not
             predictions of events. GFIP is an independent project, not an official UN product.
           </p>
         </div>

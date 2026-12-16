@@ -1,6 +1,6 @@
 """Assembly of the GFIP Master Panel — the central data product of Phase 1.
 
-The Master Panel is a country-year panel covering 274 countries from 1946 to 2025.
+The Master Panel is a country-year panel covering 235 countries from 1946 to 2026.
 It is built by calling all 10 ingest modules, merging their outputs on the shared
 keys [iso3, year], and writing the result to data/processed/master_panel.parquet.
 

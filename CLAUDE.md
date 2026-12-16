@@ -15,12 +15,12 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 251 Python tests · 86 frontend tests · 95.0% coverage.**
+**All five phases complete and deployed. 252 Python tests · 88 frontend tests · 95.0% coverage.**
 
 ```
 Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
 Phase 2  ✓  EDA: notebooks/01_eda.ipynb
-Phase 3  ✓  H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/) — results hardcoded in API
+Phase 3  ✓  H1, H2, H4, H4b significant; H3, H5, H6 not; H7 not supported (sign opposite) (R, analysis/) — results hardcoded in API
             H1/H2/H3/H5 measure population growth on fixed water (see docs/METHODOLOGY_NOTES.md)
 Phase 4  ✓  2 ML models (XGBoost ×2) + UNHCR refugee count + Compound Risk Score + FastAPI
 Phase 5  ✓  React dashboard (4 panels, Deck.gl flat map, Recharts, search)
@@ -53,7 +53,7 @@ PowerShell before running any `src.*` script.
 | `grace` | `grace_lwe_anomaly_cm` |
 | `fsi` | `fsi_score`, `fsi_p1_legitimacy`, 10 sub-indicators |
 | `ucdp` | `ucdp_conflict_binary`, `ucdp_conflict_count` |
-| `acled` | `acled_events_count`, `acled_fatalities` |
+| `acled` | `acled_events_count`, `acled_fatalities` (module ready, data not loaded: not in the panel) |
 | `unodc` | `homicide_rate`, `homicide_count` |
 | `who` | `life_expectancy`, `u5mr`, `diarrhoeal_daly` |
 | `unhcr` | `refugee_outflow`, `idp_count`, `asylum_applications_origin` |
@@ -186,12 +186,12 @@ alternative approach considered.
 
 Example of the right approach (from test_h7_groundwater.R):
 ```r
-# The correct test: controlling for baseline income, do countries with faster
-# aquifer depletion achieve lower SUBSEQUENT economic performance?
-# This is a conditional growth regression (convergence framework):
-#   log(GDP_2020) ~ grace_depletion_rate + log(GDP_2005) + error
-# The sign on grace_depletion_rate should be NEGATIVE:
-# faster depletion -> lower GDP in 2020 than we would predict from 2005 baseline.
+# The test: among countries that started equally rich, did those losing water faster
+# end up with lower income? This is a conditional growth regression:
+#   log(income 2018-2024) ~ grace_trend + log(income 2003-2007) + error
+# READ THE SIGN WITH CARE. grace_trend is the yearly change in stored water:
+# NEGATIVE means drying out. So the hypothesis (drying -> poorer) predicts a
+# POSITIVE coefficient: a higher trend (less drying) goes with higher income.
 ```
 
 This is NOT over-commenting. This is open science.

@@ -31,8 +31,8 @@ grace_lwe_anomaly_cm: The country-level mean Liquid Water Equivalent (LWE) anoma
     (wetter year, recovering aquifer, or large snowpack).
 
     This variable feeds directly into:
-    - H7 analysis (groundwater depletion → GDP trajectory): the depletion rate
-      (slope of the anomaly time series) is the key predictor.
+    - H7 analysis (groundwater loss → later income): the trend (slope of the
+      anomaly time series; negative = drying out) is the key predictor.
     - Phase 4 ML models: grace_lwe_anomaly_cm and its lag/rolling features are
       inputs to the instability and migration models.
 

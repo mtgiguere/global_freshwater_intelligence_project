@@ -119,6 +119,18 @@ def test_hypotheses_summary_contains_all_hypotheses():
         assert expected in ids
 
 
+def test_groundwater_finding_is_not_confirmed_because_its_sign_contradicts_the_hypothesis():
+    """H7 expected drying countries to end up poorer. Its exposure is the groundwater TREND
+    (cm a year, negative = drying), so support would need a positive beta. The beta is
+    negative: drying countries ended up richer. A small p-value cannot confirm a
+    hypothesis the data points away from.
+    """
+    h7 = next(h for h in client.get("/api/v1/hypotheses").json() if h["id"] == "H7")
+    assert h7["exposure"] == "grace_trend_cm_yr"
+    assert h7["beta"] < 0
+    assert h7["confirmed"] is False
+
+
 def test_hypotheses_carry_no_chart_without_the_master_panel():
     """Without the panel (CI, a fresh clone) the findings still load, just without charts."""
     with patch("src.api.main._load_panel", return_value=None):
@@ -503,12 +515,21 @@ def test_predict_country_driver_shows_no_value_for_an_unreported_input():
     assert top["value"] is None
 
 
-def test_hypothesis_is_confirmed_only_when_statistically_significant():
-    """'Confirmed' means p < 0.05. A right-direction result that misses the threshold
-    (H3 at p=0.08, H5 at p=0.14) is suggestive, not confirmed."""
+def test_hypothesis_is_confirmed_only_when_significant_and_in_the_predicted_direction():
+    """'Confirmed' means p < 0.05 AND the sign the hypothesis predicts. A right-direction
+    result that misses the threshold (H3 at p=0.08, H5 at p=0.14) is suggestive, not
+    confirmed; a significant result in the wrong direction (H7) is evidence against.
+
+    Predicted sign of beta, if more water (or less drying) is better for people:
+    income and life expectancy rise (+); fragility, conflict, child deaths, refugees
+    and inequality fall (-).
+    """
+    predicted_sign = {
+        "H1": 1, "H2": -1, "H3": -1, "H4": 1, "H4b": -1, "H5": -1, "H6": -1, "H7": 1,
+    }  # fmt: skip
     results = client.get("/api/v1/hypotheses").json()
     assert {h["id"]: h["confirmed"] for h in results} == {
-        h["id"]: h["p_value"] < 0.05 for h in results
+        h["id"]: h["p_value"] < 0.05 and h["beta"] * predicted_sign[h["id"]] > 0 for h in results
     }
 
 

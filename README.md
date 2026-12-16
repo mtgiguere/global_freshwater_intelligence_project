@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-235 countries · 1946–2026 · 251 Python tests · 86 frontend tests · 95.0% coverage
+235 countries · 1946–2026 · 252 Python tests · 88 frontend tests · 95.0% coverage
 
 ---
 
@@ -17,7 +17,7 @@ Open the dashboard and you can:
 
 - **See the world's water risk at a glance** — an interactive map where every country is coloured by its Compound Risk Score (CRS), a 0–100 index combining water scarcity, political instability risk, and how many people already live abroad as refugees.
 - **Click any country** to see its score, then jump directly to its historical data or ML-generated forecast.
-- **Explore the science** — seven rigorously tested hypotheses (H1–H7) showing exactly how much water availability drives GDP, life expectancy, conflict, and migration. Plain-language findings plus the regression statistics for researchers.
+- **Explore the science** — seven rigorously tested hypotheses (H1–H7) testing how water relates to GDP, life expectancy, conflict, and migration, including the ones the data did not support. Plain-language findings plus the regression statistics for researchers.
 - **See forward-looking forecasts** — two ML models forecasting each country's water scarcity and political instability, next to UNHCR's latest refugee count. We tested models for displacement too; none beat "the same as last year", so the site shows the count itself.
 
 No login required. No installation. Just open the link.
@@ -37,9 +37,9 @@ Seven hypotheses tested using two-way fixed effects panel regression across up t
 | H3 | Less water per person, slightly more armed conflict — **not statistically significant** | −0.049 | 0.082 |
 | H4 | Each percentage point of people with drinking water from a protected source within a 30-minute round trip goes with **0.18 more years of life expectancy**. An association: water access arrives alongside better health care and incomes | +0.184 | <0.001 |
 | H4b | Each percentage point of drinking water access goes with **1.8 fewer child deaths per 1,000 live births** (again an association, not water alone) | −1.796 | <0.001 |
-| H5 | Less water per person, more refugees leaving — **not statistically significant**; UNHCR data is limited | −0.898 | 0.135 |
+| H5 | Less water per person, more refugees living abroad — **not statistically significant**; UNHCR data is limited | −0.898 | 0.135 |
 | H6 | More drinking water access, slightly lower inequality (Gini) — **not statistically significant**; Gini data is sparse | −0.053 | 0.438 |
-| H7 | Countries losing stored water faster (GRACE satellites) end up **economically worse off** than their starting income would predict. Small sample; promising, not settled | −0.030 | 0.037 |
+| H7 | **Not supported.** We expected countries losing stored water faster (GRACE satellites) to end up poorer than countries that started equally rich. The data leans the other way: each extra centimetre lost a year goes with about 3% higher later income. The measure includes melting ice, and the size of the pattern depends heavily on which countries are included | −0.030 | 0.037 |
 
 Full methodology and data caveats are on the dashboard's "What we found" page.
 
@@ -87,7 +87,7 @@ picture of a country's future.
 ```
 Phase 1  ✓  Data Engineering    — Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
 Phase 2  ✓  EDA                 — notebooks/01_eda.ipynb
-Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b, H7 significant; H3, H5, H6 not (R, analysis/)
+Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b significant; H3, H5, H6 not; H7 opposite of expected (R, analysis/)
 Phase 4  ✓  ML Modelling        — XGBoost (instability and scarcity) + UNHCR refugee count + Compound Risk Score
 Phase 5  ✓  Dashboard           — React 19 + Deck.gl + Recharts, deployed to GitHub Pages
 ```
@@ -231,7 +231,6 @@ is dropped for missing a single source).
 | World Bank Open Data | World Bank | Income per person (adjusted for local prices), Gini, farming share of GDP, drinking water access |
 | Fragile States Index | Fund for Peace | State fragility (12 indicators) |
 | UCDP | Uppsala University | Armed conflict (≥25 battle deaths/year) |
-| ACLED | ACLED | Conflict events and fatalities |
 | UNODC | UN | Homicide rates |
 | GHDx | IHME / WHO | Life expectancy, under-5 mortality, disease burden |
 | UNHCR | UNHCR / IOM | Refugee outflow, IDPs, asylum applications |
