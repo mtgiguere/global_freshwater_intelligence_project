@@ -175,9 +175,9 @@ export default function GlobalWaterAtlas({
           <p className="eyebrow">An open look at freshwater and human welfare</p>
           <h1>Where water runs short, what happens to people?</h1>
           <p className="lede">
-            GFIP combines ten open global datasets to study how freshwater relates to
-            stability, health and displacement, and gives every country a risk forecast
-            that shows its working.
+            GFIP combines nine open global datasets to study how freshwater relates to
+            stability, health and displacement, and gives each country with enough data a
+            risk forecast that shows its working.
           </p>
           <div className="stats">
             <div>
@@ -185,7 +185,7 @@ export default function GlobalWaterAtlas({
               <div className="stat-label">countries with a risk forecast</div>
             </div>
             <div>
-              <div className="stat-value">10</div>
+              <div className="stat-value">9</div>
               <div className="stat-label">open global datasets, 1946 to today</div>
             </div>
             <div>

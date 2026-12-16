@@ -1,7 +1,7 @@
 /**
  * CountrySearch — autocomplete country selector in the navigation header.
  *
- * Filters the global risk list (up to 274 countries) by country name or ISO3 code
+ * Filters the global risk list (183 countries) by country name or ISO3 code
  * as the user types. Selecting a country updates the global `selectedIso3` state
  * in App.tsx (via the onSelect callback), which simultaneously drives all four
  * dashboard panels. The input clears itself after selection so the user can

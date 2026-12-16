@@ -81,7 +81,7 @@ describe('MLFutures', () => {
     )
   })
 
-  it('reads the instability probability against the typical country, not fixed thresholds', async () => {
+  it('reads the instability probability against the average, not fixed thresholds', async () => {
     // In the training data about 8 in 100 country-years saw a sharp fragility jump or a
     // new conflict within 3 years. A 30% probability is high relative to that, and the
     // reader needs that baseline to judge any number.
@@ -91,7 +91,9 @@ describe('MLFutures', () => {
     })
     render(<MLFutures iso3="AFG" />)
     await waitFor(() => expect(screen.getByText(/30 in 100/)).toBeInTheDocument())
-    expect(screen.getByText(/30 in 100/)).toHaveTextContent(/about 8 in 100/)
+    // 8 in 100 is an average. The middle country is lower (about 6), because a few
+    // high-risk countries pull the average up, so it must not be called "typical".
+    expect(screen.getByText(/30 in 100/)).toHaveTextContent(/^WELL ABOVE AVERAGE.*\(average: about 8 in 100\)/)
   })
 
   it('shows scarcity and displacement as relative scores, not percentages', async () => {

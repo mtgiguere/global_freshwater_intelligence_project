@@ -1186,14 +1186,14 @@
   },
   {
     "id": "H5",
-    "label": "Less water per person (population growth) → Refugee outflow",
+    "label": "Less water per person (population growth) → Refugees living abroad",
     "exposure": "log_freshwater_percap",
     "outcome": "log_refugee_outflow",
     "beta": -0.898,
     "p_value": 0.135,
     "n_obs": 3923,
     "confirmed": false,
-    "note": "Directional; data-limited (UNHCR 2000-2023)",
+    "note": "Right direction but not significant (p=0.14); covers 2000-2022 only",
     "chart": {
       "points": [
         {
@@ -1660,14 +1660,14 @@
   },
   {
     "id": "H7",
-    "label": "Groundwater depletion → GDP trajectory",
-    "exposure": "grace_depletion_rate_cm_yr",
+    "label": "Groundwater loss → Later income",
+    "exposure": "grace_trend_cm_yr",
     "outcome": "log_gdp_pc_ppp",
     "beta": -0.03,
     "p_value": 0.037,
     "n_obs": 156,
-    "confirmed": true,
-    "note": "Conditional growth regression; fragility channel deferred",
+    "confirmed": false,
+    "note": "One row per country, comparing countries with the same 2003-2007 income",
     "chart": {
       "points": [
         {

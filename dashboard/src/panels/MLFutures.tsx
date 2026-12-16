@@ -49,9 +49,10 @@ import { api } from "../api/client";
  * How often instability onset actually happened in the training data: about 8% of
  * country-years saw an FSI jump of more than 5 points or a new armed conflict within
  * the following 3 years (printed by train_all.py as "Positive rate"). The instability
- * model is calibrated to this rate, so it is the honest yardstick for any one country.
+ * model is calibrated to this rate, so it is the honest yardstick for any one country. It is an
+ * average, not the typical (middle) country, which sits lower: about 6 in 100 today.
  */
-const TYPICAL_ONSET_RATE = 0.08;
+const AVERAGE_ONSET_RATE = 0.08;
 
 /**
  * A count of people rounded to two significant figures ("about 340", "about 22,000",
@@ -171,7 +172,7 @@ const MODELS: Array<{
     interpret: (s) => {
       const score = `scarcity score ${Math.round(s * 100)} of 100`;
       if (s >= 0.7) return `SEVERE — ${score}. In five years this country is expected to have very little renewable freshwater per person, among the lowest in the world.`;
-      if (s >= 0.4) return `TIGHT — ${score}. Freshwater per person is expected to be below the global middle in five years.`;
+      if (s >= 0.4) return `TIGHT — ${score}. Freshwater per person is expected to be close to or below the global middle in five years.`;
       return `AMPLE — ${score}. Freshwater per person is expected to remain relatively plentiful in five years.`;
     },
   },
@@ -209,13 +210,13 @@ const MODELS: Array<{
     noData: "No data — this country has too little data to forecast.",
     interpret: (s) => {
       // This is a real probability, so it is read against how often the event
-      // actually happens (TYPICAL_ONSET_RATE), not against fixed cut-offs.
-      const chance = `The model puts the chance of a sharp rise in state fragility or a new armed conflict within 3 years at about ${Math.round(s * 100)} in 100 (typical country: about ${Math.round(TYPICAL_ONSET_RATE * 100)} in 100).`;
-      const ratio = s / TYPICAL_ONSET_RATE;
-      if (ratio >= 2) return `WELL ABOVE TYPICAL — ${chance}`;
-      if (ratio >= 1.25) return `ABOVE TYPICAL — ${chance}`;
-      if (ratio >= 0.6) return `CLOSE TO TYPICAL — ${chance}`;
-      return `BELOW TYPICAL — ${chance}`;
+      // actually happens (AVERAGE_ONSET_RATE), not against fixed cut-offs.
+      const chance = `The model puts the chance of a sharp rise in state fragility or a new armed conflict within 3 years at about ${Math.round(s * 100)} in 100 (average: about ${Math.round(AVERAGE_ONSET_RATE * 100)} in 100).`;
+      const ratio = s / AVERAGE_ONSET_RATE;
+      if (ratio >= 2) return `WELL ABOVE AVERAGE — ${chance}`;
+      if (ratio >= 1.25) return `ABOVE AVERAGE — ${chance}`;
+      if (ratio >= 0.6) return `CLOSE TO AVERAGE — ${chance}`;
+      return `BELOW AVERAGE — ${chance}`;
     },
   },
   {

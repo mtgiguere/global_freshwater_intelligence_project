@@ -197,7 +197,8 @@ countries without a published figure, 1 is Puerto Rico's refugee count.
   was built. With plain lm() errors the June data gives p = 0.120 (December data: 0.089).
   H7 now uses heteroskedasticity-robust errors, which is what "clustered by country",
   the rule every other hypothesis follows, means when each country is one row: p = 0.037.
-  Read it as promising, not settled.
+  **Correction (16 December 2026): H7 is not supported; its sign had been read backwards.
+  See "H7: Not Supported" below.**
 
 **Arithmetic corrected:** two findings sentences converted β wrongly. H1 said halving water
 per person goes with "roughly 47% lower GDP per person"; with β = 0.469 it was 28%
@@ -277,6 +278,34 @@ life expectancy was pinned on its conflict with al-Qaida.
 **Coverage:** 222 labels in 108 countries from 1990. Natural disasters and epidemics
 other than COVID-19 (the Haiti earthquake, Ebola) are not yet named: ReliefWeb's
 disasters API now requires an approved app name, which GFIP has requested.
+
+## H7: Not Supported, and a Correction (December 2026)
+
+**What we got wrong.** Until 16 December 2026 GFIP said that countries losing groundwater
+faster end up with about 3% *lower* income per extra centimetre lost a year. The data says
+about 3% *higher*. The variable was called a "depletion rate", but it is the yearly change
+in stored water, so negative means drying out. Its coefficient (-0.030) was read as if
+positive meant drying. The R test expected the same wrong sign, so it passed. A review of
+the site's text against its own charts caught it: the chart's line was right all along.
+
+**What changed.** The variable is now `grace_trend_cm_yr`, the R test states which sign would
+support the hypothesis, and an API test checks that no finding is marked confirmed unless
+its sign matches its hypothesis.
+
+**How firm is the opposite pattern?** (`analysis/tests/testthat/test_h7_groundwater.R`)
+
+| Countries | n | β | p |
+|---|---|---|---|
+| All | 156 | -0.030 | 0.037 |
+| Without Greenland | 155 | -0.045 | 0.068 |
+| Without Greenland, Iceland, Norway | 153 | -0.095 | 0.002 |
+| Without glacier countries | 144 | -0.098 | 0.006 |
+| Trend under 1 cm a year either way | 135 | -0.193 | 0.002 |
+
+The sign never changes, but the size varies sixfold. With all countries and a stricter
+small-sample error (HC3) p is 0.128. We did not set out to test this direction and have no
+tested explanation for it, so it is reported as "not supported", not as a new finding.
+GRACE weighs all water, so ice melt counts as groundwater loss.
 
 ## Charts on the Findings Page (December 2026)
 

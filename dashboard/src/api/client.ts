@@ -129,7 +129,8 @@ export interface CountryDetail {
  *
  * GFIP tested seven hypotheses (H1–H7) using two-way fixed effects panel regression.
  * The key number is `beta` — the marginal effect of the exposure on the outcome,
- * holding country and year fixed. A confirmed result has p_value < 0.05.
+ * holding country and year fixed. A confirmed result has p_value < 0.05 and the
+ * sign the hypothesis predicted.
  */
 export interface HypothesisResult {
   /** Hypothesis identifier, e.g. "H1". */
@@ -149,9 +150,9 @@ export interface HypothesisResult {
   beta: number;
   /** Two-tailed p-value. Values < 0.05 are considered statistically significant. */
   p_value: number;
-  /** Number of country-year observations used in this regression. */
+  /** Sample size: country-years for H1–H6, countries for H7. */
   n_obs: number;
-  /** True only if p_value < 0.05 (statistically significant). */
+  /** True only if p_value < 0.05 and the sign matches the hypothesis. */
   confirmed: boolean;
   /** Optional plain-language note about caveats or methodological choices. */
   note?: string;

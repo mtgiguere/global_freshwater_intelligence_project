@@ -22,6 +22,38 @@ describe('OutcomesExplorer', () => {
     expect(screen.queryByText('Confirmed')).not.toBeInTheDocument()
   })
 
+  it('badges a significant result that contradicts the hypothesis as "Opposite of expected"', async () => {
+    // H7: p is below 0.05, but the sign points away from the hypothesis. Neither
+    // "Statistically significant" (reads as support) nor "Not significant" is true.
+    vi.mocked(api.hypotheses).mockResolvedValue([
+      {
+        id: 'H7', label: 'Groundwater loss → Later income',
+        exposure: 'grace_trend_cm_yr', outcome: 'log_gdp_pc_ppp',
+        beta: -0.03, p_value: 0.037, n_obs: 156, confirmed: false,
+      },
+    ])
+    vi.mocked(api.countryDetail).mockRejectedValue(new Error('offline'))
+    render(<OutcomesExplorer iso3="EGY" />)
+    await waitFor(() => expect(screen.getByText('Opposite of expected')).toBeInTheDocument())
+    expect(screen.queryByText('Not significant')).not.toBeInTheDocument()
+  })
+
+  it('counts countries, not country-years, for H7 and says its result points the other way', async () => {
+    vi.mocked(api.hypotheses).mockResolvedValue([
+      {
+        id: 'H7', label: 'Groundwater loss → Later income',
+        exposure: 'grace_trend_cm_yr', outcome: 'log_gdp_pc_ppp',
+        beta: -0.03, p_value: 0.037, n_obs: 156, confirmed: false,
+      },
+    ])
+    vi.mocked(api.countryDetail).mockRejectedValue(new Error('offline'))
+    const { container } = render(<OutcomesExplorer iso3="EGY" />)
+    await waitFor(() =>
+      expect(screen.getByText(/opposite direction to the hypothesis \(p = 0\.037, n = 156 countries\)/i)).toBeInTheDocument()
+    )
+    expect(container).not.toHaveTextContent('156 country-years')
+  })
+
   it('describes the statistics in plain words: no raw variable names, no "not yet"', async () => {
     // "not yet significant" implies more data would get there, which we cannot know.
     vi.mocked(api.hypotheses).mockResolvedValue([
@@ -63,9 +95,9 @@ describe('OutcomesExplorer charts', () => {
 
   it('lists every dot as numbers, naming the countries on the groundwater chart', async () => {
     vi.mocked(api.hypotheses).mockResolvedValue([{
-      id: 'H7', label: 'Groundwater depletion → GDP trajectory',
-      exposure: 'grace_depletion_rate_cm_yr', outcome: 'log_gdp_pc_ppp',
-      beta: -0.03, p_value: 0.037, n_obs: 156, confirmed: true,
+      id: 'H7', label: 'Groundwater loss → Later income',
+      exposure: 'grace_trend_cm_yr', outcome: 'log_gdp_pc_ppp',
+      beta: -0.03, p_value: 0.037, n_obs: 156, confirmed: false,
       chart: {
         points: [{ x: -1.25, y: 4.2, name: 'Egypt' }, { x: 0.5, y: -2.04, name: 'France' }],
         line: [{ x: -1.25, y: 2.6 }, { x: 0.5, y: -2.6 }],

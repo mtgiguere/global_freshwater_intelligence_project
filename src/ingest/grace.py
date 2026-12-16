@@ -32,7 +32,7 @@ applied this separation.
 
 Why GRACE matters for GFIP
 ----------------------------
-GRACE is the primary data source for H7 (groundwater depletion → GDP trajectory).
+GRACE is the primary data source for H7 (groundwater loss → later income).
 It provides the only systematic, globally consistent measure of aquifer depletion —
 critical because many major aquifers (the High Plains/Ogallala in the US, the
 North China Plain, the Arabian Aquifer) are being depleted at rates that threaten
