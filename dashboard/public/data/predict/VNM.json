@@ -1,11 +1,11 @@
 {
   "iso3": "VNM",
   "country_name": "Viet Nam",
-  "year": 2023,
-  "scarcity_score": 0.3973,
-  "instability_probability": 0.0668,
+  "year": 2024,
+  "scarcity_score": 0.3832,
+  "instability_probability": 0.0433,
   "migration_score": 0.6312,
-  "compound_risk_score": 36.3,
+  "compound_risk_score": 35.1,
   "refugees_abroad": 20636.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.5162003738788189,
-        "value": 3605.7146695113474,
-        "typical": 2488.72708535984
+        "contribution": 0.9828217088178645,
+        "value": 8810.17057921998,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.1117721670219907,
-        "value": 99680700.00000013,
+        "contribution": 1.2326359341596254,
+        "value": 100352199.99999982,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.7062113219185266,
-        "value": 13.434993005745229,
+        "contribution": -0.7518576915294397,
+        "value": 9.674481990426937,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.48914208549977045,
+        "value": 98.160662651459,
+        "typical": 97.29436480181135
       }
     ]
   }

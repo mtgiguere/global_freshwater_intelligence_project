@@ -1,11 +1,11 @@
 {
   "iso3": "CPV",
   "country_name": "Cabo Verde",
-  "year": 2023,
-  "scarcity_score": 0.5324,
-  "instability_probability": 0.0177,
+  "year": 2024,
+  "scarcity_score": 0.6156,
+  "instability_probability": 0.017,
   "migration_score": 0.1762,
-  "compound_risk_score": 22.8,
+  "compound_risk_score": 25.2,
   "refugees_abroad": 15.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,18 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.3006867662981678,
-        "value": 577.2105721888399,
-        "typical": 2488.72708535984
+        "contribution": -1.7419385040748057,
+        "value": 574.3825387708213,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.1041252768127015,
-        "value": 519700.0000000002,
+        "contribution": -1.035568879354978,
+        "value": 522300.00000000035,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.2645114331971854,
+        "value": 0.5479578948293947,
+        "typical": -1.9419215410198487
       }
     ]
   }

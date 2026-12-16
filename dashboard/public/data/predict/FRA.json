@@ -1,11 +1,11 @@
 {
   "iso3": "FRA",
   "country_name": "France",
-  "year": 2023,
-  "scarcity_score": 0.4123,
-  "instability_probability": 0.0996,
+  "year": 2024,
+  "scarcity_score": 0.4726,
+  "instability_probability": 0.1365,
   "migration_score": 0.3252,
-  "compound_risk_score": 27.2,
+  "compound_risk_score": 30.3,
   "refugees_abroad": 166.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": 0.30641732045696696,
-        "value": 2933.219809904769,
-        "typical": 2488.72708535984
+        "effect": "raises",
+        "contribution": -0.07082604827215618,
+        "value": 3086.045079659455,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9840843001805478,
-        "value": 68184500.00000004,
+        "contribution": 0.646908795654308,
+        "value": 68372300.0000001,
         "typical": 6916100.0
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.4027134379913332,
-        "value": 100.0,
-        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3366029166645603,
-        "value": -5.946635710451045,
+        "contribution": 0.5785693653160706,
+        "value": -6.733643845394623,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.3374366244347766,
+        "value": 100.0,
+        "typical": 97.29436480181135
       }
     ]
   }

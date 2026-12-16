@@ -1,11 +1,11 @@
 {
   "iso3": "VEN",
   "country_name": "Venezuela, Bolivarian Republic of",
-  "year": 2023,
-  "scarcity_score": 0.2504,
-  "instability_probability": 0.1529,
+  "year": 2024,
+  "scarcity_score": 0.248,
+  "instability_probability": 0.1342,
   "migration_score": 0.8222,
-  "compound_risk_score": 41.6,
+  "compound_risk_score": 40.9,
   "refugees_abroad": 417010.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.5590294434585665,
-        "value": 28532.928612349384,
-        "typical": 2488.72708535984
+        "contribution": 2.6217309995135656,
+        "value": 46818.29906469407,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.7382516620311071,
+        "contribution": 0.6775064808891329,
         "value": null,
         "typical": 18882.561069959702
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7324286980222677,
-        "value": 28212999.999999955,
+        "contribution": 0.5246494941931451,
+        "value": 28300899.99999995,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5174478408368305,
-        "value": 11.461180296690646,
+        "contribution": -0.5095262815599563,
+        "value": 5.418879751724038,
         "typical": -1.9419215410198487
       }
     ]

@@ -1,11 +1,11 @@
 {
   "iso3": "PER",
   "country_name": "Peru",
-  "year": 2023,
-  "scarcity_score": 0.2123,
-  "instability_probability": 0.3038,
+  "year": 2024,
+  "scarcity_score": 0.23,
+  "instability_probability": 0.315,
   "migration_score": 0.5701,
-  "compound_risk_score": 37.0,
+  "compound_risk_score": 37.9,
   "refugees_abroad": 7885.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.021254627371818,
-        "value": 49021.01654353257,
-        "typical": 2488.72708535984
+        "contribution": 2.78860301932471,
+        "value": 55540.45429834307,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.8944428832450648,
-        "value": 33475399.999999944,
-        "typical": 6916100.0
-      },
-      {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.7309881376056001,
-        "value": 94.5023037650654,
+        "contribution": 0.7889705690543632,
+        "value": 95.0719233240551,
         "typical": 97.29436480181135
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.7297826288294164,
+        "value": 33845599.999999955,
+        "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.4778449840794201,
-        "value": -2.3317834951199337,
+        "contribution": 0.4902491950860713,
+        "value": -3.1100503857523276,
         "typical": -1.9419215410198487
       }
     ]

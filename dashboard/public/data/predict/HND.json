@@ -1,11 +1,11 @@
 {
   "iso3": "HND",
   "country_name": "Honduras",
-  "year": 2023,
-  "scarcity_score": 0.3347,
-  "instability_probability": 0.1567,
+  "year": 2024,
+  "scarcity_score": 0.3863,
+  "instability_probability": 0.1296,
   "migration_score": 0.7278,
-  "compound_risk_score": 41.0,
+  "compound_risk_score": 41.6,
   "refugees_abroad": 94449.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.3816358738783492,
-        "value": 8664.096808523655,
-        "typical": 2488.72708535984
+        "contribution": 0.9603449523885319,
+        "value": 8658.042818626765,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": 0.886480099170003,
-        "value": 95.0903952846631,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.4866789316717768,
-        "value": 10463899.999999996,
+        "contribution": 0.6242201135522919,
+        "value": 10644900.000000006,
         "typical": 6916100.0
       },
       {
-        "variable": "gdp_pc_ppp",
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.4870303889772913,
+        "value": 8658.042818626765,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3734186729125213,
-        "value": 6352.587101777319,
-        "typical": 18882.561069959702
+        "contribution": 0.36051434702356344,
+        "value": -4.383100792610161,
+        "typical": -1.9419215410198487
       }
     ]
   }

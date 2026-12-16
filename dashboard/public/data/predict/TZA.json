@@ -1,11 +1,11 @@
 {
   "iso3": "TZA",
   "country_name": "Tanzania, United Republic of",
-  "year": 2023,
-  "scarcity_score": 0.4794,
-  "instability_probability": 0.1249,
+  "year": 2024,
+  "scarcity_score": 0.5458,
+  "instability_probability": 0.0883,
   "migration_score": 0.4685,
-  "compound_risk_score": 35.1,
+  "compound_risk_score": 35.9,
   "refugees_abroad": 1592.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.5120633170165092,
-        "value": 1298.0626831688096,
-        "typical": 2488.72708535984
+        "contribution": -0.8574671495467919,
+        "value": 1445.1136036122589,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.8513974442874315,
-        "value": 64711799.99999992,
-        "typical": 6916100.0
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.697156539352436,
-        "value": 21.201314637804924,
+        "contribution": -0.9418475555919577,
+        "value": 24.136355313290533,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.6551394630229334,
-        "value": 61.5231007781577,
+        "contribution": 0.8573548217886128,
+        "value": 63.0660884066509,
         "typical": 97.29436480181135
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.8145222581620328,
+        "value": 66617600.0000001,
+        "typical": 6916100.0
       }
     ]
   }

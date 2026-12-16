@@ -1,11 +1,11 @@
 {
   "iso3": "YEM",
   "country_name": "Yemen",
-  "year": 2023,
-  "scarcity_score": 0.7306,
-  "instability_probability": 0.1677,
+  "year": 2024,
+  "scarcity_score": 0.85,
+  "instability_probability": 0.3642,
   "migration_score": 0.6961,
-  "compound_risk_score": 52.2,
+  "compound_risk_score": 62.6,
   "refugees_abroad": 57327.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.952128014156333,
-        "value": 54.94092071983281,
-        "typical": 2488.72708535984
+        "contribution": -4.500863072344363,
+        "value": 53.31194085928695,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 1.0770669140666724,
+        "value": 53.31194085928695,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.8464692581666168,
-        "value": 71.6243517846075,
+        "contribution": 0.9130140143481549,
+        "value": 73.3277642149443,
         "typical": 97.29436480181135
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.671524462911766,
+        "contribution": -0.5547394045768306,
         "value": 1.0,
         "typical": null
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.5412521400628612,
-        "value": null,
-        "typical": 18882.561069959702
       }
     ]
   }

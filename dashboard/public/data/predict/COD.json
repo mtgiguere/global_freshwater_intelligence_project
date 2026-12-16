@@ -1,11 +1,11 @@
 {
   "iso3": "COD",
   "country_name": "Congo, The Democratic Republic of the",
-  "year": 2023,
-  "scarcity_score": 0.3396,
-  "instability_probability": 0.0421,
+  "year": 2024,
+  "scarcity_score": 0.3707,
+  "instability_probability": 0.047,
   "migration_score": 0.8881,
-  "compound_risk_score": 42.7,
+  "compound_risk_score": 43.8,
   "refugees_abroad": 1176489.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,30 +15,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.413466437342231,
-        "value": 8789.322746353191,
-        "typical": 2488.72708535984
+        "contribution": 1.2547762612505537,
+        "value": 12127.834751398295,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.3986205338628497,
-        "value": 102396999.99999994,
-        "typical": 6916100.0
-      },
-      {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.37566899082332383,
+        "contribution": -0.5844410123926355,
         "value": 1.0,
         "typical": null
       },
       {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.43726836903195365,
+        "value": 105789699.99999994,
+        "typical": 6916100.0
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.28607787388733413,
+        "contribution": -0.3065002823184477,
         "value": null,
         "typical": -1.9419215410198487
       }

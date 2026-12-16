@@ -1,9 +1,9 @@
 {
   "iso3": "MMR",
   "country_name": "Myanmar",
-  "year": 2023,
-  "scarcity_score": 0.2833,
-  "instability_probability": 0.0518,
+  "year": 2024,
+  "scarcity_score": 0.311,
+  "instability_probability": 0.0286,
   "migration_score": 0.9045,
   "compound_risk_score": 42.0,
   "refugees_abroad": 1524378.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.110963346145309,
-        "value": 18654.388700723513,
-        "typical": 2488.72708535984
+        "contribution": 1.8716459323363053,
+        "value": 21572.47412891759,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.8742329889180838,
+        "value": 21572.47412891759,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.6795284955942771,
+        "contribution": -0.7522142932761926,
         "value": 1.0,
         "typical": null
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.6448945920012192,
-        "value": 53756800.0,
+        "contribution": 0.534057375593693,
+        "value": 54133799.99999992,
         "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.29847690254740883,
-        "value": 18654.388700723513,
-        "typical": 2488.72708535984
       }
     ]
   }

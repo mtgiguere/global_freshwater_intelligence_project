@@ -1,11 +1,11 @@
 {
   "iso3": "ZAF",
   "country_name": "South Africa",
-  "year": 2023,
-  "scarcity_score": 0.5209,
-  "instability_probability": 0.0927,
+  "year": 2024,
+  "scarcity_score": 0.5906,
+  "instability_probability": 0.0723,
   "migration_score": 0.4565,
-  "compound_risk_score": 34.8,
+  "compound_risk_score": 36.2,
   "refugees_abroad": 1319.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.1508056512782785,
-        "value": 718.1972095794038,
-        "typical": 2488.72708535984
+        "contribution": -1.4406646632472622,
+        "value": 812.3406167144423,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -1.0848840676574036,
+        "value": 6.091660222024004,
+        "typical": -1.9419215410198487
+      },
+      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.2079174160346156,
-        "value": 62378399.999999925,
+        "contribution": 0.9411449527833611,
+        "value": 63212399.99999992,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.7411381045373855,
-        "value": 6.683783444640161,
-        "typical": -1.9419215410198487
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.33811778722505553,
+        "value": 812.3406167144423,
+        "typical": 3560.110313103612
       }
     ]
   }

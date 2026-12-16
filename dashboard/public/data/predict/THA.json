@@ -1,11 +1,11 @@
 {
   "iso3": "THA",
   "country_name": "Thailand",
-  "year": 2023,
-  "scarcity_score": 0.4091,
-  "instability_probability": 0.0402,
+  "year": 2024,
+  "scarcity_score": 0.4122,
+  "instability_probability": 0.0404,
   "migration_score": 0.3681,
-  "compound_risk_score": 26.6,
+  "compound_risk_score": 26.7,
   "refugees_abroad": 327.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.34704583371545594,
-        "value": 3129.699175144232,
-        "typical": 2488.72708535984
+        "contribution": 0.6327162515144846,
+        "value": 6117.089525594675,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.657725642407604,
-        "value": 71735299.99999994,
-        "typical": 6916100.0
-      },
-      {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.6300815662159585,
+        "contribution": -0.6555116827308666,
         "value": 1.0,
         "typical": null
       },
       {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.5689938174502458,
+        "value": 71702400.00000004,
+        "typical": 6916100.0
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.47314844219072255,
-        "value": -6.608524928248576,
+        "contribution": 0.5037243206007406,
+        "value": -12.061613499028486,
         "typical": -1.9419215410198487
       }
     ]

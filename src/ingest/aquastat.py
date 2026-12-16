@@ -14,11 +14,21 @@ we are measuring.
 
 Key variables loaded by this module
 -------------------------------------
-- renewable_freshwater_percap (m³ / person / year):
-    The volume of internal river flow and groundwater recharge divided by population.
-    This is the standard international measure of freshwater availability. The
-    UN defines <1,700 m³/person/year as "water stress" and <1,000 as "water scarcity".
-    Values below 500 m³/person/year are considered "absolute scarcity".
+- total_renewable_water_km3 (km³ / year):
+    All the renewable freshwater a country can count on in an average year: rain that
+    falls inside its borders PLUS rivers and aquifers that flow in from its neighbours.
+    It is a long-term average, not a yearly measurement.
+
+    Why total and not "internal" water? Internal water stops at the border. It gives
+    Egypt 1.0 km³ a year and leaves out the Nile (total: 57.5 km³). Until December 2026
+    this project used the internal figure, so every country living on a river from
+    upstream (Egypt, Pakistan, Iraq, Sudan, Bangladesh, the Netherlands) looked far
+    drier than it is.
+
+    The pipeline divides it by population to get renewable_freshwater_percap, the
+    standard measure of water availability (src/pipeline/water.py). Below 1,700 m³ per
+    person a year is called "water stress", below 1,000 "water scarcity" and below 500
+    "absolute scarcity".
 
 - total_withdrawal_km3 (km³ / year):
     The total volume of freshwater extracted from rivers, lakes, and aquifers for all
@@ -38,7 +48,7 @@ This module pivots it to a "wide" panel with one row per (iso3, year) and one co
 per variable — the tidy format expected by the Master Panel assembler.
 
 Source: https://www.fao.org/aquastat/en/
-Download: src/ingest/download/download_aquastat.py
+Download: src/ingest/download/aquastat.py
 """
 
 import pandas as pd
@@ -49,7 +59,7 @@ import pycountry
 # Canonical names are documented in CLAUDE.md under "Phase 1 — Master Panel columns".
 # This is declared at module level so tests can import and inspect it directly.
 VARIABLE_NAMES: dict[str, str] = {
-    "Renewable internal freshwater resources per capita": "renewable_freshwater_percap",
+    "Total renewable water resources": "total_renewable_water_km3",
     "Total freshwater withdrawal": "total_withdrawal_km3",
     "Agricultural water withdrawal as % of total freshwater withdrawal": "agri_withdrawal_pct",
 }
@@ -120,7 +130,7 @@ def load_aquastat(path) -> pd.DataFrame:
         A tidy pandas DataFrame with:
         - One row per (iso3, year) combination.
         - Columns: iso3 (str), year (int), and any subset of
-          [renewable_freshwater_percap, total_withdrawal_km3, agri_withdrawal_pct]
+          [total_renewable_water_km3, total_withdrawal_km3, agri_withdrawal_pct]
           for which data is present in the source file. Columns for variables not
           present in the source will simply be absent from the output — the Master Panel
           assembler handles missing columns gracefully via outer joins.
@@ -168,10 +178,10 @@ def load_aquastat(path) -> pd.DataFrame:
 
     # Pivot from long format to wide format:
     # Before:  iso3 | year | Variable Name                          | Value
-    #          AFG  | 2010 | Renewable internal freshwater...       | 1503.0
+    #          AFG  | 2010 | Total renewable water resources        | 65.3
     #          AFG  | 2010 | Total freshwater withdrawal            | 20.3
-    # After:   iso3 | year | renewable_freshwater_percap | total_withdrawal_km3
-    #          AFG  | 2010 | 1503.0                      | 20.3
+    # After:   iso3 | year | total_renewable_water_km3 | total_withdrawal_km3
+    #          AFG  | 2010 | 65.3                      | 20.3
     #
     # aggfunc="first" resolves any duplicate (iso3, year, variable) combinations
     # (e.g. where AQUASTAT provides both a preliminary and revised estimate for the

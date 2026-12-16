@@ -1,11 +1,11 @@
 {
   "iso3": "TLS",
   "country_name": "Timor-Leste",
-  "year": 2023,
-  "scarcity_score": 0.3678,
-  "instability_probability": 0.0086,
+  "year": 2024,
+  "scarcity_score": 0.4227,
+  "instability_probability": 0.0167,
   "migration_score": 0.1762,
-  "compound_risk_score": 17.5,
+  "compound_risk_score": 19.4,
   "refugees_abroad": 15.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,17 +15,17 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.9768962029465184,
-        "value": 5999.437666828548,
-        "typical": 2488.72708535984
+        "contribution": 0.570292432787155,
+        "value": 5934.407281658597,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.1494836421869694,
-        "value": 1369300.0000000012,
+        "contribution": -1.5950452703933116,
+        "value": 1384299.9999999993,
         "typical": 6916100.0
       }
     ]

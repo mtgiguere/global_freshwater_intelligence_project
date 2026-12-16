@@ -1,11 +1,11 @@
 {
   "iso3": "FJI",
   "country_name": "Fiji",
-  "year": 2023,
-  "scarcity_score": 0.2413,
-  "instability_probability": 0.0024,
+  "year": 2024,
+  "scarcity_score": 0.2767,
+  "instability_probability": 0.0036,
   "migration_score": 0.3711,
-  "compound_risk_score": 20.3,
+  "compound_risk_score": 21.4,
   "refugees_abroad": 343.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,24 +15,24 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.633315278477821,
-        "value": 31052.1175260109,
-        "typical": 2488.72708535984
+        "contribution": 2.248373879032497,
+        "value": 30894.924791689198,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.8960699642886174,
-        "value": 919399.9999999999,
+        "contribution": -1.966755731498124,
+        "value": 924099.9999999998,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.608246275742713,
-        "value": 4.027096237857738,
+        "contribution": -0.7510405214538332,
+        "value": 4.233711476615211,
         "typical": -1.9419215410198487
       }
     ]

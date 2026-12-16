@@ -1,11 +1,11 @@
 {
   "iso3": "ISR",
   "country_name": "Israel",
-  "year": 2022,
-  "scarcity_score": 0.6846,
-  "instability_probability": 0.1314,
+  "year": 2024,
+  "scarcity_score": 0.7271,
+  "instability_probability": 0.3581,
   "migration_score": 0.4539,
-  "compound_risk_score": 41.0,
+  "compound_risk_score": 50.2,
   "refugees_abroad": 1265.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.4227800852773727,
-        "value": 80.0307318010116,
-        "typical": 2488.72708535984
+        "contribution": -3.0543199027157426,
+        "value": 180.72900802111883,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.916624135847378,
-        "value": -6.276655015329043,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": 0.6231980933167506,
-        "value": 80.0307318010116,
-        "typical": 2488.72708535984
+        "contribution": 1.2483393670918304,
+        "value": 180.72900802111883,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 1.0871238102216738,
+        "value": -7.695634237793075,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5483905170747312,
-        "value": 9371399.999999994,
+        "contribution": 0.8497241748578381,
+        "value": 9849000.00000001,
         "typical": 6916100.0
       }
     ]

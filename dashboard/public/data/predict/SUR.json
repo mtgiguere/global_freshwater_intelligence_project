@@ -1,11 +1,11 @@
 {
   "iso3": "SUR",
   "country_name": "Suriname",
-  "year": 2023,
-  "scarcity_score": 0.1273,
-  "instability_probability": 0.0029,
+  "year": 2024,
+  "scarcity_score": 0.1462,
+  "instability_probability": 0.005,
   "migration_score": 0.2569,
-  "compound_risk_score": 12.9,
+  "compound_risk_score": 13.6,
   "refugees_abroad": 56.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 4.1820219318432645,
-        "value": 158866.68677908208,
-        "typical": 2488.72708535984
+        "contribution": 3.7763614676426913,
+        "value": 157417.71346795984,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.7180948361207264,
-        "value": 623200.0000000002,
+        "contribution": -1.1272037248313427,
+        "value": 628900.0000000003,
         "typical": 6916100.0
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.6158610771544045,
-        "value": 97.9930097991992,
-        "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.4862832157139201,
-        "value": 28.197350804297027,
+        "contribution": -0.6866636360768461,
+        "value": 14.010105622212603,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.566170119032613,
+        "value": 97.9952348294942,
+        "typical": 97.29436480181135
       }
     ]
   }

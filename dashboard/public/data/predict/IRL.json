@@ -1,11 +1,11 @@
 {
   "iso3": "IRL",
   "country_name": "Ireland",
-  "year": 2023,
-  "scarcity_score": 0.3243,
-  "instability_probability": 0.0344,
+  "year": 2024,
+  "scarcity_score": 0.3704,
+  "instability_probability": 0.0654,
   "migration_score": 0.2699,
-  "compound_risk_score": 20.4,
+  "compound_risk_score": 22.8,
   "refugees_abroad": 69.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.491614764402675,
-        "value": 9399.873696390985,
-        "typical": 2488.72708535984
+        "contribution": 1.1445573936142681,
+        "value": 9790.078132354334,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.468591108743276,
-        "value": -3.303034660315793,
+        "contribution": 0.5350368162477389,
+        "value": -2.6363850869321546,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.42012530659063485,
-        "value": 5212800.000000003,
+        "contribution": -0.49708289302536285,
+        "value": 5311500.0,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.2850395153765567,
-        "value": 9399.873696390985,
-        "typical": 2488.72708535984
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.38250540575827474,
+        "value": 97.0814633122255,
+        "typical": 97.29436480181135
       }
     ]
   }

@@ -1,11 +1,11 @@
 {
   "iso3": "SWZ",
   "country_name": "Eswatini",
-  "year": 2023,
-  "scarcity_score": 0.4383,
-  "instability_probability": 0.0152,
+  "year": 2024,
+  "scarcity_score": 0.4588,
+  "instability_probability": 0.0221,
   "migration_score": 0.343,
-  "compound_risk_score": 25.7,
+  "compound_risk_score": 26.5,
   "refugees_abroad": 220.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -13,34 +13,27 @@
   "drivers": {
     "scarcity": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "raises",
-        "contribution": -0.030613797816622535,
-        "value": 77.9405822265556,
-        "typical": 97.29436480181135
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": 0.018519266462390077,
-        "value": 9927.605670081395,
-        "typical": 18882.561069959702
-      },
-      {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.009306985209332194,
-        "value": 2165.8570682007103,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 0.11628376714017577,
+        "value": 3665.1767574156843,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.4795049299520906,
-        "value": 1218900.0000000005,
+        "contribution": -1.721968142306141,
+        "value": 1230500.000000001,
         "typical": 6916100.0
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.5882897302351193,
+        "value": 79.1563791861863,
+        "typical": 97.29436480181135
       }
     ]
   }

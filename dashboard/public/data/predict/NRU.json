@@ -1,11 +1,11 @@
 {
   "iso3": "NRU",
   "country_name": "Nauru",
-  "year": 2023,
-  "scarcity_score": 0.5115,
-  "instability_probability": 0.0012,
+  "year": 2024,
+  "scarcity_score": 0.5964,
+  "instability_probability": 0.0013,
   "migration_score": 0.1138,
-  "compound_risk_score": 19.4,
+  "compound_risk_score": 21.9,
   "refugees_abroad": 5.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9551912963896757,
-        "value": 847.3858147614607,
-        "typical": 2488.72708535984
+        "contribution": -1.4155651410482641,
+        "value": 840.3361344537816,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.560343673458847,
-        "value": 11799.999999999998,
+        "contribution": -2.6524692832503933,
+        "value": 11899.999999999998,
         "typical": 6916100.0
       },
       {
-        "variable": "basic_water_access_pct",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.6827868602832313,
-        "value": 97.9013076123691,
-        "typical": 97.29436480181135
+        "contribution": -0.7145882463001181,
+        "value": null,
+        "typical": -1.9419215410198487
       }
     ]
   }

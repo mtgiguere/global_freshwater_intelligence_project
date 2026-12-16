@@ -1,11 +1,11 @@
 {
   "iso3": "GEO",
   "country_name": "Georgia",
-  "year": 2023,
-  "scarcity_score": 0.2915,
-  "instability_probability": 0.0418,
+  "year": 2024,
+  "scarcity_score": 0.324,
+  "instability_probability": 0.1865,
   "migration_score": 0.62,
-  "compound_risk_score": 31.9,
+  "compound_risk_score": 37.9,
   "refugees_abroad": 17302.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.9160058820277481,
-        "value": 15657.904022678013,
-        "typical": 2488.72708535984
+        "contribution": 1.647896196924703,
+        "value": 17044.812272910793,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.5585594961498281,
-        "value": 3712500.000000003,
-        "typical": 6916100.0
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5346787908021361,
-        "value": -16.417943470330382,
+        "contribution": 0.8127677608770318,
+        "value": -16.923477293877284,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.6238608273037244,
+        "value": 97.1538358776458,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "population",
         "effect": "lowers",
-        "contribution": -0.38751639899855944,
-        "value": 15657.904022678013,
-        "typical": 2488.72708535984
+        "contribution": -0.3511585080943769,
+        "value": 3715500.0000000005,
+        "typical": 6916100.0
       }
     ]
   }

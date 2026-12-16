@@ -1,11 +1,11 @@
 {
   "iso3": "BHR",
   "country_name": "Bahrain",
-  "year": 2023,
-  "scarcity_score": 0.8963,
-  "instability_probability": 0.0049,
+  "year": 2024,
+  "scarcity_score": 0.8222,
+  "instability_probability": 0.0101,
   "migration_score": 0.3552,
-  "compound_risk_score": 39.5,
+  "compound_risk_score": 37.5,
   "refugees_abroad": 267.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -6.246415235867025,
-        "value": 2.62347895609149,
-        "typical": 2488.72708535984
+        "contribution": -4.161364387369304,
+        "value": 73.55272335298966,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.5133623991161584,
-        "value": 1524699.9999999998,
+        "contribution": -1.1633879428962246,
+        "value": 1577100.0000000012,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.5054960845794995,
-        "value": 57572.997981017965,
-        "typical": 18882.561069959702
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5014362415060168,
+        "contribution": -0.5465982279519085,
         "value": null,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.5086986418190644,
+        "value": 73.55272335298966,
+        "typical": 3560.110313103612
       }
     ]
   }

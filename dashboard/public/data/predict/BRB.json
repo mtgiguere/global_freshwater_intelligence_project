@@ -1,11 +1,11 @@
 {
   "iso3": "BRB",
   "country_name": "Barbados",
-  "year": 2023,
-  "scarcity_score": 0.589,
+  "year": 2024,
+  "scarcity_score": 0.6761,
   "instability_probability": 0.0009,
   "migration_score": 0.404,
-  "compound_risk_score": 31.8,
+  "compound_risk_score": 34.5,
   "refugees_abroad": 577.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,18 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.111012176434524,
-        "value": 283.36840017285505,
-        "typical": 2488.72708535984
+        "contribution": -2.500197395856285,
+        "value": 283.38646829613896,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.698539179434883,
+        "contribution": -2.8751097517297604,
         "value": 282299.99999999977,
         "typical": 6916100.0
-      },
-      {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.7024300237616989,
-        "value": 99.1150666283904,
-        "typical": 97.29436480181135
       }
     ]
   }

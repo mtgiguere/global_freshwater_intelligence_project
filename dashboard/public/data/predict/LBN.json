@@ -1,11 +1,11 @@
 {
   "iso3": "LBN",
   "country_name": "Lebanon",
-  "year": 2023,
-  "scarcity_score": 0.5058,
-  "instability_probability": 0.1596,
+  "year": 2024,
+  "scarcity_score": 0.5929,
+  "instability_probability": 0.1707,
   "migration_score": 0.5824,
-  "compound_risk_score": 41.1,
+  "compound_risk_score": 44.1,
   "refugees_abroad": 9568.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9768066687989629,
-        "value": 835.5834609483982,
-        "typical": 2488.72708535984
+        "contribution": -1.495213605842382,
+        "value": 779.9428422967004,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.7737354073410097,
+        "value": 779.9428422967004,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.794981208077952,
-        "value": -3.8025203075450458,
+        "contribution": 0.6161366048909258,
+        "value": -4.256320191517803,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.36101114986115135,
-        "value": 835.5834609483982,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.2683300611528102,
-        "value": 11474.750584555804,
-        "typical": 18882.561069959702
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.3475098334474023,
+        "value": 5773500.0,
+        "typical": 6916100.0
       }
     ]
   }

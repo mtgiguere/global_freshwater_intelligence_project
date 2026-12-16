@@ -1,11 +1,11 @@
 {
   "iso3": "STP",
   "country_name": "Sao Tome and Principe",
-  "year": 2023,
-  "scarcity_score": 0.3304,
+  "year": 2024,
+  "scarcity_score": 0.3791,
   "instability_probability": 0.0017,
   "migration_score": 0.1396,
-  "compound_risk_score": 14.9,
+  "compound_risk_score": 16.3,
   "refugees_abroad": 8.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,17 +15,17 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.4912345251523949,
-        "value": 9633.017388038274,
-        "typical": 2488.72708535984
+        "contribution": 1.0898653485457361,
+        "value": 9441.316587267209,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -3.2203322497528277,
-        "value": 226300.0,
+        "contribution": -3.2805177754501345,
+        "value": 230900.0000000001,
         "typical": 6916100.0
       }
     ]

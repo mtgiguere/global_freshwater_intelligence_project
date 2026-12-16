@@ -1,11 +1,11 @@
 {
   "iso3": "AFG",
   "country_name": "Afghanistan",
-  "year": 2023,
-  "scarcity_score": 0.4885,
-  "instability_probability": 0.0747,
+  "year": 2024,
+  "scarcity_score": 0.5333,
+  "instability_probability": 0.2249,
   "migration_score": 0.9402,
-  "compound_risk_score": 50.2,
+  "compound_risk_score": 56.8,
   "refugees_abroad": 2671560.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.6282336746708461,
-        "value": 1161.9355722373696,
-        "typical": 2488.72708535984
+        "contribution": -0.7096691172748978,
+        "value": 1575.9333056726841,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.6195627578598214,
-        "value": 1.0,
-        "typical": null
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5109518152385135,
-        "value": -12.576953771580621,
+        "contribution": 0.8194599117955659,
+        "value": -13.595432019162686,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.3929998519201763,
-        "value": 76.9392075646596,
+        "contribution": 0.5668843328469666,
+        "value": 78.926564391722,
         "typical": 97.29436480181135
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": 0.474856857478153,
+        "value": 1575.9333056726841,
+        "typical": 3560.110313103612
       }
     ]
   }

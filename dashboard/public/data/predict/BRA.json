@@ -1,11 +1,11 @@
 {
   "iso3": "BRA",
   "country_name": "Brazil",
-  "year": 2023,
-  "scarcity_score": 0.2525,
-  "instability_probability": 0.1193,
+  "year": 2024,
+  "scarcity_score": 0.2555,
+  "instability_probability": 0.1393,
   "migration_score": 0.5559,
-  "compound_risk_score": 31.2,
+  "compound_risk_score": 32.0,
   "refugees_abroad": 6306.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,24 +15,24 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.468405208504264,
-        "value": 26917.866485432703,
-        "typical": 2488.72708535984
+        "contribution": 2.47522061655136,
+        "value": 40953.73369511424,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.7709913922700797,
-        "value": 210306399.99999976,
+        "contribution": 1.0688628666999285,
+        "value": 211140699.99999982,
         "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.4763121350220172,
-        "value": 99.6149419025106,
+        "contribution": -0.3631124362611445,
+        "value": 99.8980595100623,
         "typical": 97.29436480181135
       }
     ]

@@ -1,11 +1,11 @@
 {
   "iso3": "DJI",
   "country_name": "Djibouti",
-  "year": 2023,
-  "scarcity_score": 0.5989,
-  "instability_probability": 0.0125,
+  "year": 2024,
+  "scarcity_score": 0.6848,
+  "instability_probability": 0.0098,
   "migration_score": 0.4897,
-  "compound_risk_score": 35.5,
+  "compound_risk_score": 38.0,
   "refugees_abroad": 2223.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.1833005125467024,
-        "value": 263.82996686295587,
-        "typical": 2488.72708535984
+        "contribution": -2.543949264428775,
+        "value": 260.21337496747327,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.2245980467373738,
-        "value": 1137100.0000000007,
+        "contribution": -1.4044220646933536,
+        "value": 1152900.0,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.7365740121796261,
-        "value": 3.954872583936726,
+        "contribution": -0.9377173545316327,
+        "value": 5.303817369545497,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.4225100317550823,
+        "value": 79.4286344922977,
+        "typical": 97.29436480181135
       }
     ]
   }

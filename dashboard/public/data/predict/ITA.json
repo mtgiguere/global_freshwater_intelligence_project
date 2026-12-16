@@ -1,11 +1,11 @@
 {
   "iso3": "ITA",
   "country_name": "Italy",
-  "year": 2023,
-  "scarcity_score": 0.4092,
-  "instability_probability": 0.1615,
+  "year": 2024,
+  "scarcity_score": 0.4671,
+  "instability_probability": 0.1836,
   "migration_score": 0.355,
-  "compound_risk_score": 30.4,
+  "compound_risk_score": 32.9,
   "refugees_abroad": 266.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -13,32 +13,39 @@
   "drivers": {
     "scarcity": [
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": 0.3498739166241285,
-        "value": 3092.503978781729,
-        "typical": 2488.72708535984
+        "contribution": 0.018440920918510528,
+        "value": 99.9170340740928,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "raises",
+        "contribution": -0.010428431488271599,
+        "value": 3243.2414104116,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.3356759501766646,
-        "value": 59013699.99999999,
+        "contribution": 0.9304554056911729,
+        "value": 58984199.99999996,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.4605890855769394,
-        "value": -13.17912666591774,
+        "contribution": 0.5617763841385022,
+        "value": -10.193960311799456,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.35330467178777325,
+        "contribution": -0.3155670766090043,
         "value": 99.9170340740928,
         "typical": 97.29436480181135
       }

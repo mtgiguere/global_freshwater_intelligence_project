@@ -1,9 +1,9 @@
 {
   "iso3": "MLI",
   "country_name": "Mali",
-  "year": 2023,
-  "scarcity_score": 0.4275,
-  "instability_probability": 0.0539,
+  "year": 2024,
+  "scarcity_score": 0.4382,
+  "instability_probability": 0.0445,
   "migration_score": 0.8362,
   "compound_risk_score": 44.0,
   "refugees_abroad": 519738.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.1816101082906971,
-        "value": 2600.482649579761,
-        "typical": 2488.72708535984
+        "contribution": 0.40859302967521216,
+        "value": 5048.571464632652,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.6529612284727045,
+        "value": 1.0,
+        "typical": null
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.594355722188775,
-        "value": 6.9925327660744,
+        "contribution": -0.5212536211847327,
+        "value": 7.260863010091646,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "basic_water_access_pct",
+        "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.49256213182175995,
-        "value": 83.6801195841677,
-        "typical": 97.29436480181135
-      },
-      {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.4687795536046906,
-        "value": 1.0,
-        "typical": null
+        "contribution": 0.4765769524095231,
+        "value": 2861.4805806331406,
+        "typical": 18882.561069959702
       }
     ]
   }

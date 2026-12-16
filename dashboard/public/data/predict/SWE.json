@@ -1,11 +1,11 @@
 {
   "iso3": "SWE",
   "country_name": "Sweden",
-  "year": 2023,
-  "scarcity_score": 0.2931,
-  "instability_probability": 0.0693,
+  "year": 2024,
+  "scarcity_score": 0.3298,
+  "instability_probability": 0.0749,
   "migration_score": 0.3088,
-  "compound_risk_score": 22.0,
+  "compound_risk_score": 23.3,
   "refugees_abroad": 128.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.9264744470969708,
-        "value": 16305.994283747805,
-        "typical": 2488.72708535984
+        "contribution": 1.6194256789081556,
+        "value": 16513.86595296395,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.4555623582508997,
-        "value": 10486900.0,
+        "contribution": 0.5129371891310438,
+        "value": 10536599.999999985,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3450649051964865,
-        "value": -5.4999531052888155,
+        "contribution": 0.32477529350551776,
+        "value": -5.420720336432482,
         "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.2939381814119406,
-        "value": 16305.994283747805,
-        "typical": 2488.72708535984
+        "contribution": -0.2544625270031975,
+        "value": 16513.86595296395,
+        "typical": 3560.110313103612
       }
     ]
   }

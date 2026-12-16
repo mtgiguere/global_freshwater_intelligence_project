@@ -1,11 +1,11 @@
 {
   "iso3": "SRB",
   "country_name": "Serbia",
-  "year": 2023,
-  "scarcity_score": 0.4744,
-  "instability_probability": 0.118,
+  "year": 2024,
+  "scarcity_score": 0.2943,
+  "instability_probability": 0.0482,
   "migration_score": 0.6543,
-  "compound_risk_score": 41.3,
+  "compound_risk_score": 33.4,
   "refugees_abroad": 29665.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -0.5643004088100133,
-        "value": 1261.4696278717101,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 2.0143783449594777,
+        "value": 24489.672665780898,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.643029656719591,
+        "value": 24489.672665780898,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9290457602613605,
-        "value": -13.765116214666477,
+        "contribution": 0.5838619460794143,
+        "value": -9.630208561843117,
         "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.41164587656036017,
-        "value": 24651.847818352904,
+        "contribution": -0.49087938102558837,
+        "value": 25735.133477419487,
         "typical": 18882.561069959702
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.25504693283175583,
-        "value": 6664399.999999996,
-        "typical": 6916100.0
       }
     ]
   }

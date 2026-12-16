@@ -1,11 +1,11 @@
 {
   "iso3": "BGR",
   "country_name": "Bulgaria",
-  "year": 2023,
-  "scarcity_score": 0.4038,
-  "instability_probability": 0.0262,
+  "year": 2024,
+  "scarcity_score": 0.4647,
+  "instability_probability": 0.0655,
   "migration_score": 0.399,
-  "compound_risk_score": 27.0,
+  "compound_risk_score": 30.2,
   "refugees_abroad": 533.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -13,34 +13,41 @@
   "drivers": {
     "scarcity": [
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": 0.40392576314356116,
-        "value": 3248.2111250612293,
-        "typical": 2488.72708535984
+        "contribution": 0.019912664180010323,
+        "value": 99.2017331871692,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": 0.01610395170537231,
+        "value": 33073.68030934529,
+        "typical": 18882.561069959702
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.7026947203811141,
-        "value": -13.411005060738992,
+        "contribution": 0.8029003776656464,
+        "value": -13.292731845944335,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.6513112559309229,
-        "value": 99.2187440542721,
+        "contribution": -0.4625839850818738,
+        "value": 99.2017331871692,
         "typical": 97.29436480181135
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.48990616785944435,
-        "value": 3248.2111250612293,
-        "typical": 2488.72708535984
+        "contribution": -0.4594219133090519,
+        "value": 33073.68030934529,
+        "typical": 18882.561069959702
       }
     ]
   }

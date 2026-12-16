@@ -1,11 +1,11 @@
 {
   "iso3": "GMB",
   "country_name": "Gambia",
-  "year": 2023,
-  "scarcity_score": 0.4893,
-  "instability_probability": 0.0508,
+  "year": 2024,
+  "scarcity_score": 0.482,
+  "instability_probability": 0.036,
   "migration_score": 0.56,
-  "compound_risk_score": 36.1,
+  "compound_risk_score": 35.3,
   "refugees_abroad": 6728.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,38 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.6583299405100842,
-        "value": 1137.8851267035097,
-        "typical": 2488.72708535984
+        "contribution": -0.11351679928047816,
+        "value": 2965.379197864927,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": -0.03358981808898534,
+        "value": 2963.5987346743595,
+        "typical": 18882.561069959702
       }
     ],
     "instability": [
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.889037493125652,
-        "value": 2863.180498298591,
+        "contribution": 0.7644902534669381,
+        "value": 2963.5987346743595,
         "typical": 18882.561069959702
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.6163267658415134,
-        "value": 12.752012390534903,
+        "contribution": -0.7178425892605447,
+        "value": 14.645207597991657,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.2699681087298086,
-        "value": 2636500.0000000005,
+        "contribution": -0.2912723825976718,
+        "value": 2697799.9999999995,
         "typical": 6916100.0
       }
     ]

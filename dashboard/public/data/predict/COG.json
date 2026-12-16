@@ -1,11 +1,11 @@
 {
   "iso3": "COG",
   "country_name": "Congo",
-  "year": 2023,
-  "scarcity_score": 0.2339,
-  "instability_probability": 0.02,
+  "year": 2024,
+  "scarcity_score": 0.162,
+  "instability_probability": 0.0528,
   "migration_score": 0.6025,
-  "compound_risk_score": 28.8,
+  "compound_risk_score": 27.8,
   "refugees_abroad": 13134.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.7660275267273757,
-        "value": 36784.78448755812,
-        "typical": 2488.72708535984
+        "contribution": 3.628408744167555,
+        "value": 134564.68647398477,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.6680131621615146,
-        "value": 8.650717387933438,
+        "contribution": -0.562012127256603,
+        "value": 16.757987775376122,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.35137489267566707,
-        "value": 6035100.000000001,
+        "effect": "raises",
+        "contribution": 0.25529505191545465,
+        "value": 6182899.999999995,
         "typical": 6916100.0
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.25107342870905996,
-        "value": 6205.105041403398,
+        "contribution": 0.2096117295663862,
+        "value": 6172.287766506833,
         "typical": 18882.561069959702
       }
     ]

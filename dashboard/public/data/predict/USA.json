@@ -1,11 +1,11 @@
 {
   "iso3": "USA",
   "country_name": "United States",
-  "year": 2023,
-  "scarcity_score": 0.3348,
-  "instability_probability": 0.2257,
+  "year": 2024,
+  "scarcity_score": 0.3801,
+  "instability_probability": 0.0796,
   "migration_score": 0.5214,
-  "compound_risk_score": 36.2,
+  "compound_risk_score": 32.4,
   "refugees_abroad": 3667.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,18 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.3781008264753474,
-        "value": 8436.688227913783,
-        "typical": 2488.72708535984
+        "contribution": 1.039241777580155,
+        "value": 9112.065039182777,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.9102132096677087,
-        "value": 334017299.99999964,
+        "contribution": 1.1366930355748628,
+        "value": 336806200.00000006,
         "typical": 6916100.0
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.5808738437941064,
+        "value": 9112.065039182777,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.4477711050363723,
+        "value": 99.9804979047021,
+        "typical": 97.29436480181135
       }
     ]
   }

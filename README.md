@@ -7,7 +7,7 @@
 
 **Live dashboard → https://mtgiguere.github.io/global_freshwater_intelligence_project/**
 
-235 countries · 1946–2026 · 252 Python tests · 88 frontend tests · 95.0% coverage
+236 countries · 1946–2026 · 257 Python tests · 88 frontend tests · 95.0% coverage
 
 ---
 
@@ -32,12 +32,12 @@ Seven hypotheses tested using two-way fixed effects panel regression across up t
 
 | # | Finding | β | p |
 |---|---------|---|---|
-| H1 | Where water per person fell faster (population grew faster), **income per person fell behind**: halving water per person goes with roughly 20% lower income per person (adjusted for local prices, from 1990). Part of this is arithmetic, since both divide by population | +0.314 | 0.012 |
-| H2 | Halving water per person (through population growth) goes with a Fragile States Index about **8 points higher** (more fragile) | −11.06 | 0.004 |
-| H3 | Less water per person, slightly more armed conflict — **not statistically significant** | −0.049 | 0.082 |
+| H1 | Where water per person fell faster (population grew faster), **income per person fell behind**: halving water per person goes with roughly 22% lower income per person (adjusted for local prices, from 1990). Part of this is arithmetic, since both divide by population | +0.353 | 0.003 |
+| H2 | Halving water per person (through population growth) goes with a Fragile States Index about **6 points higher** (more fragile) | −8.42 | 0.022 |
+| H3 | Less water per person, slightly more armed conflict — **not statistically significant** | −0.051 | 0.074 |
 | H4 | Each percentage point of people with drinking water from a protected source within a 30-minute round trip goes with **0.18 more years of life expectancy**. An association: water access arrives alongside better health care and incomes | +0.184 | <0.001 |
 | H4b | Each percentage point of drinking water access goes with **1.8 fewer child deaths per 1,000 live births** (again an association, not water alone) | −1.796 | <0.001 |
-| H5 | Less water per person, more refugees living abroad — **not statistically significant**; UNHCR data is limited | −0.898 | 0.135 |
+| H5 | Less water per person, more refugees living abroad — **not statistically significant**; UNHCR data is limited | −0.866 | 0.143 |
 | H6 | More drinking water access, slightly lower inequality (Gini) — **not statistically significant**; Gini data is sparse | −0.053 | 0.438 |
 | H7 | **Not supported.** We expected countries losing stored water faster (GRACE satellites) to end up poorer than countries that started equally rich. The data leans the other way: each extra centimetre lost a year goes with about 3% higher later income. The measure includes melting ice, and the size of the pattern depends heavily on which countries are included | −0.030 | 0.037 |
 
@@ -85,7 +85,7 @@ picture of a country's future.
 ## Project Status
 
 ```
-Phase 1  ✓  Data Engineering    — Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
+Phase 1  ✓  Data Engineering    — Master Panel: 15,156 rows × 37 cols, 236 countries, 1946–2026
 Phase 2  ✓  EDA                 — notebooks/01_eda.ipynb
 Phase 3  ✓  Hypothesis Testing  — H1, H2, H4, H4b significant; H3, H5, H6 not; H7 opposite of expected (R, analysis/)
 Phase 4  ✓  ML Modelling        — XGBoost (instability and scarcity) + UNHCR refugee count + Compound Risk Score

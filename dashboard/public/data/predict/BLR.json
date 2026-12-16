@@ -1,11 +1,11 @@
 {
   "iso3": "BLR",
   "country_name": "Belarus",
-  "year": 2023,
-  "scarcity_score": 0.3944,
-  "instability_probability": 0.0335,
+  "year": 2024,
+  "scarcity_score": 0.4092,
+  "instability_probability": 0.0293,
   "migration_score": 0.6275,
-  "compound_risk_score": 35.0,
+  "compound_risk_score": 35.3,
   "refugees_abroad": 19462.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.521520817525161,
-        "value": 3684.4103171724614,
-        "typical": 2488.72708535984
+        "contribution": 0.6606572735090412,
+        "value": 6308.357756883084,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.44102996818721296,
-        "value": 26537.50830816742,
+        "contribution": -0.3661664466049115,
+        "value": 27782.438013996725,
         "typical": 18882.561069959702
+      },
+      {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.3552675984354573,
+        "value": 6308.357756883084,
+        "typical": 3560.110313103612
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.40470852790575007,
-        "value": 99.8584120587223,
+        "contribution": -0.33604454050480853,
+        "value": 99.8755846398108,
         "typical": 97.29436480181135
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.29193698196992046,
-        "value": -2.233367060563992,
-        "typical": -1.9419215410198487
       }
     ]
   }

@@ -1,11 +1,11 @@
 {
   "iso3": "KAZ",
   "country_name": "Kazakhstan",
-  "year": 2023,
-  "scarcity_score": 0.4046,
-  "instability_probability": 0.0954,
+  "year": 2024,
+  "scarcity_score": 0.4287,
+  "instability_probability": 0.0956,
   "migration_score": 0.5292,
-  "compound_risk_score": 34.0,
+  "compound_risk_score": 34.7,
   "refugees_abroad": 4144.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.39568081298864854,
-        "value": 3211.941895147539,
-        "typical": 2488.72708535984
+        "contribution": 0.4347193334350413,
+        "value": 5332.487297160368,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7230606342287501,
-        "value": 20034600.00000003,
+        "contribution": 0.7175999492674601,
+        "value": 20330099.99999998,
         "typical": 6916100.0
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.5919074269506381,
-        "value": 3211.941895147539,
-        "typical": 2488.72708535984
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5782019025544287,
-        "value": -7.190381928539806,
+        "contribution": 0.4983749656600412,
+        "value": -6.718024158168173,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.2815311624969763,
+        "value": 34703.23492866041,
+        "typical": 18882.561069959702
       }
     ]
   }

@@ -1,11 +1,11 @@
 {
   "iso3": "GAB",
   "country_name": "Gabon",
-  "year": 2023,
-  "scarcity_score": 0.191,
-  "instability_probability": 0.0282,
+  "year": 2024,
+  "scarcity_score": 0.2164,
+  "instability_probability": 0.0139,
   "migration_score": 0.4379,
-  "compound_risk_score": 22.0,
+  "compound_risk_score": 22.3,
   "refugees_abroad": 984.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.3402956351017927,
-        "value": 67468.97147255566,
-        "typical": 2488.72708535984
+        "contribution": 2.9596511386309614,
+        "value": 66806.18158403097,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.4800971551853581,
-        "value": 9.152076886073651,
+        "contribution": -0.7000034308043541,
+        "value": 12.361923053917783,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.3763872718956554,
-        "value": 2430700.0000000014,
+        "contribution": -0.5475422787980642,
+        "value": 2484799.999999999,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.23212318579957358,
-        "value": 67468.97147255566,
-        "typical": 2488.72708535984
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.18632327229701331,
+        "value": 18701.422776632313,
+        "typical": 18882.561069959702
       }
     ]
   }

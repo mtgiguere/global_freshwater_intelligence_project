@@ -1,11 +1,11 @@
 {
   "iso3": "HUN",
   "country_name": "Hungary",
-  "year": 2023,
-  "scarcity_score": 0.5275,
-  "instability_probability": 0.1491,
+  "year": 2024,
+  "scarcity_score": 0.3632,
+  "instability_probability": 0.0344,
   "migration_score": 0.4847,
-  "compound_risk_score": 38.0,
+  "compound_risk_score": 29.1,
   "refugees_abroad": 2055.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -1.290454167196658,
-        "value": 624.6698359637832,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 1.2074776757522339,
+        "value": 10842.142574174854,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.6873201564719784,
+        "value": 10842.142574174854,
+        "typical": 3560.110313103612
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9819439010121278,
-        "value": -13.757388523182234,
+        "contribution": 0.529926818999229,
+        "value": -9.571310376137372,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.46497143274056724,
-        "value": 624.6698359637832,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.3829329890123336,
-        "value": 9605100.00000001,
-        "typical": 6916100.0
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.3949544086425158,
+        "value": 40333.25468881182,
+        "typical": 18882.561069959702
       }
     ]
   }

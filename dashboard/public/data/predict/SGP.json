@@ -1,11 +1,11 @@
 {
   "iso3": "SGP",
   "country_name": "Singapore",
-  "year": 2023,
-  "scarcity_score": 0.6611,
-  "instability_probability": 0.0071,
+  "year": 2024,
+  "scarcity_score": 0.7902,
+  "instability_probability": 0.0148,
   "migration_score": 0.2404,
-  "compound_risk_score": 28.5,
+  "compound_risk_score": 32.6,
   "refugees_abroad": 43.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.0726912058707603,
-        "value": 106.439180120283,
-        "typical": 2488.72708535984
+        "contribution": -3.7655917983549627,
+        "value": 101.39245640124373,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.66347610314755,
+        "contribution": -0.6230589106597472,
         "value": null,
         "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.6363898058538325,
-        "value": 134828.00139261413,
+        "contribution": -0.546827409794787,
+        "value": 130296.843789261,
         "typical": 18882.561069959702
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.4564219494804274,
-        "value": 5637000.000000005,
+        "contribution": -0.5296055202640128,
+        "value": 5917600.000000003,
         "typical": 6916100.0
       }
     ]

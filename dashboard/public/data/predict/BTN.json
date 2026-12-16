@@ -1,11 +1,11 @@
 {
   "iso3": "BTN",
   "country_name": "Bhutan",
-  "year": 2023,
-  "scarcity_score": 0.1582,
-  "instability_probability": 0.0066,
+  "year": 2024,
+  "scarcity_score": 0.1825,
+  "instability_probability": 0.0062,
   "migration_score": 0.5648,
-  "compound_risk_score": 24.7,
+  "compound_risk_score": 25.5,
   "refugees_abroad": 7257.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 3.759997650128935,
-        "value": 99882.95766243151,
-        "typical": 2488.72708535984
+        "contribution": 3.350352679964235,
+        "value": 99186.16480162772,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.0270263718481876,
-        "value": 780899.9999999999,
+        "contribution": -1.7873309629189316,
+        "value": 786399.9999999993,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6314193203765899,
-        "value": -32.21342210005541,
+        "contribution": 0.7102117222477682,
+        "value": -41.706704657553686,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.4732081916887546,
+        "value": 99.4298614038042,
+        "typical": 97.29436480181135
       }
     ]
   }

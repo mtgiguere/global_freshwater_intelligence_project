@@ -1,11 +1,11 @@
 {
   "iso3": "MOZ",
   "country_name": "Mozambique",
-  "year": 2023,
-  "scarcity_score": 0.4205,
-  "instability_probability": 0.0933,
+  "year": 2024,
+  "scarcity_score": 0.4194,
+  "instability_probability": 0.0486,
   "migration_score": 0.3042,
-  "compound_risk_score": 26.5,
+  "compound_risk_score": 24.9,
   "refugees_abroad": 119.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.31826894713081855,
-        "value": 3071.387936016899,
-        "typical": 2488.72708535984
+        "contribution": 0.6631830670679528,
+        "value": 6454.547616782422,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.7977594977722038,
-        "value": 62.4237541540672,
+        "contribution": 0.7277061730687273,
+        "value": 64.5157588929919,
         "typical": 97.29436480181135
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5336565962090389,
+        "contribution": -0.6718976386831492,
         "value": 1.0,
         "typical": null
       },
       {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.35326518646790644,
-        "value": 32656199.999999996,
-        "typical": 6916100.0
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.574684972531395,
+        "value": 4.835575759369995,
+        "typical": -1.9419215410198487
       }
     ]
   }

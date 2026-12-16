@@ -8,8 +8,8 @@ What this API does
 ------------------
 It serves three categories of data:
 
-1. Master Panel data — the 14,931-row x 36-column dataset built in Phase 1,
-   covering 235 countries from 1946-2026. If the parquet file is not present
+1. Master Panel data — the 15,156-row x 37-column dataset built in Phase 1,
+   covering 236 countries from 1946-2026. If the parquet file is not present
    (it is gitignored; it only exists after running the Phase 1 pipeline locally
    or downloading from S3), all endpoints fall back gracefully to hardcoded
    synthetic data so that the dashboard still renders in CI and on fresh clones.
@@ -137,17 +137,18 @@ _MODELS_DIR = Path(__file__).parents[2] / "data" / "models"
 # Last re-run December 2026, after income switched to the series adjusted for local
 # prices (available from 1990, so H1 lost its pre-1990 years), drinking water
 # switched to the "basic" measure nearly every country reports, and H7 adopted the
-# country-robust standard errors every other hypothesis uses. Before-and-after
-# numbers: docs/METHODOLOGY_NOTES.md.
+# country-robust standard errors every other hypothesis uses. H1, H2, H3 and H5 were
+# re-run again when water switched from internal-only to FAO's total renewable water
+# (rivers flowing in now count). Before-and-after numbers: docs/METHODOLOGY_NOTES.md.
 _HYPOTHESIS_RESULTS = [
     HypothesisResult(
         id="H1",
         label="Less water per person (population growth) → GDP per capita",
         exposure="log_freshwater_percap",
         outcome="log_gdp_pc_ppp",
-        beta=0.3143,
-        p_value=0.0118,
-        n_obs=5716,
+        beta=0.3527,
+        p_value=0.0032,
+        n_obs=5894,
         confirmed=True,
     ),
     HypothesisResult(
@@ -155,9 +156,9 @@ _HYPOTHESIS_RESULTS = [
         label="Less water per person (population growth) → State fragility",
         exposure="log_freshwater_percap",
         outcome="fsi_score",
-        beta=-11.059,
-        p_value=0.00356,
-        n_obs=2902,
+        beta=-8.418,
+        p_value=0.022,
+        n_obs=3081,
         confirmed=True,
     ),
     HypothesisResult(
@@ -165,11 +166,11 @@ _HYPOTHESIS_RESULTS = [
         label="Less water per person (population growth) → Conflict probability",
         exposure="log_freshwater_percap",
         outcome="ucdp_conflict_binary",
-        beta=-0.049,
-        p_value=0.082,
-        n_obs=10438,
+        beta=-0.051,
+        p_value=0.074,
+        n_obs=10632,
         confirmed=False,
-        note="Right direction but not significant (p=0.08)",
+        note="Right direction but not significant (p=0.07)",
     ),
     HypothesisResult(
         id="H4",
@@ -196,11 +197,11 @@ _HYPOTHESIS_RESULTS = [
         label="Less water per person (population growth) → Refugees living abroad",
         exposure="log_freshwater_percap",
         outcome="log_refugee_outflow",
-        beta=-0.898,
-        p_value=0.135,
-        n_obs=3923,
+        beta=-0.866,
+        p_value=0.143,
+        n_obs=4100,
         confirmed=False,
-        note="Right direction but not significant (p=0.14); covers 2000-2022 only",
+        note="Right direction but not significant (p=0.14); covers 2000-2023 only",
     ),
     HypothesisResult(
         id="H6",
@@ -235,7 +236,7 @@ _HYPOTHESIS_RESULTS = [
 def _load_panel() -> pd.DataFrame | None:
     """Load the Master Panel parquet file if it exists; otherwise return None.
 
-    The Master Panel (data/processed/master_panel.parquet) is the 14,931-row
+    The Master Panel (data/processed/master_panel.parquet) is the 15,156-row
     dataset produced by the Phase 1 pipeline. It is gitignored because it is
     too large for version control and because it contains data from sources
     whose redistribution terms require users to download from origin.

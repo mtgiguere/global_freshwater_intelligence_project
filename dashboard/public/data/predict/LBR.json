@@ -1,11 +1,11 @@
 {
   "iso3": "LBR",
   "country_name": "Liberia",
-  "year": 2023,
-  "scarcity_score": 0.2364,
-  "instability_probability": 0.0829,
+  "year": 2024,
+  "scarcity_score": 0.2606,
+  "instability_probability": 0.0972,
   "migration_score": 0.5426,
-  "compound_risk_score": 29.0,
+  "compound_risk_score": 30.2,
   "refugees_abroad": 5117.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.7748871872816014,
-        "value": 37221.116134721095,
-        "typical": 2488.72708535984
+        "contribution": 2.504359203021722,
+        "value": 42235.57254687783,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "gdp_pc_ppp",
         "effect": "raises",
-        "contribution": 0.5226148240111069,
-        "value": 1578.9983706917503,
+        "contribution": 0.8252591051197669,
+        "value": 1616.9237335669495,
         "typical": 18882.561069959702
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.3769931705878116,
-        "value": 77.5249138658914,
+        "contribution": 0.33025060722313354,
+        "value": 78.180013925929,
         "typical": 97.29436480181135
       },
       {
-        "variable": "population",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.24301677872485017,
-        "value": 5373299.999999996,
-        "typical": 6916100.0
+        "contribution": -0.3229930624971166,
+        "value": 2.8603419357827216,
+        "typical": -1.9419215410198487
       }
     ]
   }

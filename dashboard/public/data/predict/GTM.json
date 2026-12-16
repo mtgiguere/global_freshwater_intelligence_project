@@ -1,11 +1,11 @@
 {
   "iso3": "GTM",
   "country_name": "Guatemala",
-  "year": 2023,
-  "scarcity_score": 0.3594,
-  "instability_probability": 0.1276,
+  "year": 2024,
+  "scarcity_score": 0.4034,
+  "instability_probability": 0.1374,
   "migration_score": 0.6648,
-  "compound_risk_score": 38.5,
+  "compound_risk_score": 40.2,
   "refugees_abroad": 34994.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.0124083786133997,
-        "value": 6118.374751237917,
-        "typical": 2488.72708535984
+        "contribution": 0.7474368305595818,
+        "value": 7057.181320621465,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.9263496963510989,
-        "value": 17847900.000000026,
+        "contribution": 0.7849516221124213,
+        "value": 18124800.000000015,
         "typical": 6916100.0
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.3386080940632382,
-        "value": 6118.374751237917,
-        "typical": 2488.72708535984
+        "contribution": -0.5310211960080778,
+        "value": 7057.181320621465,
+        "typical": 3560.110313103612
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.3286239793660934,
-        "value": -4.7004399384517,
+        "contribution": 0.5050603886914905,
+        "value": -11.664326589423792,
         "typical": -1.9419215410198487
       }
     ]

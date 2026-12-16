@@ -1,11 +1,11 @@
 {
   "iso3": "TUR",
   "country_name": "Türkiye",
-  "year": 2023,
-  "scarcity_score": 0.4189,
-  "instability_probability": 0.0289,
+  "year": 2024,
+  "scarcity_score": 0.4892,
+  "instability_probability": 0.0484,
   "migration_score": 0.757,
-  "compound_risk_score": 40.1,
+  "compound_risk_score": 42.9,
   "refugees_abroad": 149405.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,33 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": 0.21580062855522555,
-        "value": 2671.21949159915,
-        "typical": 2488.72708535984
+        "effect": "raises",
+        "contribution": -0.2735981466706107,
+        "value": 2479.9006164592274,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.0324995808803943,
-        "value": 84979899.9999999,
+        "contribution": 1.1915345913829514,
+        "value": 85326000.00000003,
         "typical": 6916100.0
-      },
-      {
-        "variable": "ucdp_conflict_binary",
-        "effect": "lowers",
-        "contribution": -0.5564272237021941,
-        "value": 1.0,
-        "typical": null
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.4129718058469007,
-        "value": 95.9700345956399,
+        "contribution": -0.6178803819423774,
+        "value": 95.9784417716969,
         "typical": 97.29436480181135
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.36579633130808364,
+        "value": 1.0,
+        "typical": null
       }
     ]
   }

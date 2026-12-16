@@ -1,11 +1,11 @@
 {
   "iso3": "TCD",
   "country_name": "Chad",
-  "year": 2023,
-  "scarcity_score": 0.5153,
-  "instability_probability": 0.0883,
+  "year": 2024,
+  "scarcity_score": 0.5088,
+  "instability_probability": 0.0585,
   "migration_score": 0.6121,
-  "compound_risk_score": 40.0,
+  "compound_risk_score": 38.7,
   "refugees_abroad": 15281.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,30 +15,30 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9717009686121673,
-        "value": 812.7739454583167,
-        "typical": 2488.72708535984
+        "contribution": -0.3543251495667755,
+        "value": 2365.5346263542306,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 1.1702158281340962,
-        "value": 51.9951528405103,
+        "contribution": 1.124312498726067,
+        "value": 52.0983569633172,
         "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5029212867977912,
-        "value": 9.574147951730186,
+        "contribution": -0.6538771396875381,
+        "value": 11.687077933686338,
         "typical": -1.9419215410198487
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.43104323520223264,
+        "contribution": -0.40480240343051266,
         "value": 1.0,
         "typical": null
       }

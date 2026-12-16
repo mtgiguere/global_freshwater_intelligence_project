@@ -1,11 +1,11 @@
 {
   "iso3": "PSE",
   "country_name": "Palestine, State of",
-  "year": 2022,
-  "scarcity_score": 0.6241,
-  "instability_probability": 0.012,
+  "year": 2024,
+  "scarcity_score": 0.737,
+  "instability_probability": 0.0167,
   "migration_score": 0.6853,
-  "compound_risk_score": 43.1,
+  "compound_risk_score": 46.7,
   "refugees_abroad": 48323.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -2.5764764674784963,
-        "value": 164.94848711563407,
-        "typical": 2488.72708535984
+        "contribution": -3.179628985965046,
+        "value": 162.02717875256494,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.7887204588309396,
-        "value": 98.8663957531696,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.6533503088803263,
+        "contribution": -0.7442471059015952,
         "value": null,
         "typical": -1.9419215410198487
       },
       {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.6209296929440461,
+        "value": 98.7763586678986,
+        "typical": 97.29436480181135
+      },
+      {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.2957362634246238,
-        "value": 4922699.999999998,
+        "contribution": -0.3673696527688298,
+        "value": 5165799.999999998,
         "typical": 6916100.0
       }
     ]

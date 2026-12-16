@@ -1,11 +1,11 @@
 {
   "iso3": "AGO",
   "country_name": "Angola",
-  "year": 2023,
-  "scarcity_score": 0.3926,
-  "instability_probability": 0.2205,
+  "year": 2024,
+  "scarcity_score": 0.4522,
+  "instability_probability": 0.423,
   "migration_score": 0.6039,
-  "compound_risk_score": 40.6,
+  "compound_risk_score": 49.5,
   "refugees_abroad": 13433.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,25 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.6210605720539751,
-        "value": 4153.216768814749,
-        "typical": 2488.72708535984
+        "contribution": 0.19773789893113644,
+        "value": 4038.1062261393886,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.9617862204863923,
-        "value": 66.47632731978,
+        "contribution": 1.0369763340899953,
+        "value": 67.2244252588497,
         "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5445306465559406,
-        "value": 35634999.99999998,
+        "contribution": 0.8074992417101748,
+        "value": 36749899.99999993,
         "typical": 6916100.0
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "raises",
+        "contribution": 0.30902478807140144,
+        "value": 0.0,
+        "typical": null
       }
     ]
   }

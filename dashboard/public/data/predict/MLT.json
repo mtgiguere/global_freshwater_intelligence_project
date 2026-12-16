@@ -1,11 +1,11 @@
 {
   "iso3": "MLT",
   "country_name": "Malta",
-  "year": 2023,
-  "scarcity_score": 0.677,
-  "instability_probability": 0.0086,
+  "year": 2024,
+  "scarcity_score": 0.7504,
+  "instability_probability": 0.0148,
   "migration_score": 0.1579,
-  "compound_risk_score": 26.1,
+  "compound_risk_score": 28.6,
   "refugees_abroad": 11.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -3.2613147598427896,
-        "value": 95.08334384584832,
-        "typical": 2488.72708535984
+        "contribution": -3.2828294547959196,
+        "value": 147.25891080151976,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.8719295782985864,
-        "value": 531099.9999999995,
+        "contribution": -0.768764900866663,
+        "value": 552699.9999999997,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5370030510093784,
+        "contribution": -0.5542640839389059,
         "value": null,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.35573492252617145,
-        "value": 56874.43393273684,
-        "typical": 18882.561069959702
       }
     ]
   }

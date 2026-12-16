@@ -1,11 +1,11 @@
 {
   "iso3": "SEN",
   "country_name": "Senegal",
-  "year": 2023,
-  "scarcity_score": 0.4725,
-  "instability_probability": 0.0515,
+  "year": 2024,
+  "scarcity_score": 0.5089,
+  "instability_probability": 0.041,
   "migration_score": 0.602,
-  "compound_risk_score": 37.0,
+  "compound_risk_score": 37.8,
   "refugees_abroad": 13028.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,24 +15,24 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.43316953618115805,
-        "value": 1461.6650302250202,
-        "typical": 2488.72708535984
+        "contribution": -0.43212698040548275,
+        "value": 2155.7065097136788,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.7401289422580157,
-        "value": 11.318771536113676,
+        "contribution": -0.8934535662701819,
+        "value": 12.785744420268,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5670064617908792,
-        "value": 17651099.999999996,
+        "contribution": 0.6058838384214323,
+        "value": 18077600.0,
         "typical": 6916100.0
       }
     ]

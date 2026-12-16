@@ -2,7 +2,7 @@
 
 Full workflow:
     1. Load ``data/processed/master_panel.parquet`` — the unified 15,000-row panel
-       of 235 countries from 1946 to present, produced by the Phase 1 pipeline.
+       of 236 countries from 1946 to present, produced by the Phase 1 pipeline.
     2. Add log transforms (log_freshwater_percap, log_gdp_pc_ppp, log_population)
        to prepare the features the models share.
     3. Drop rows where the primary exposure variable (log_freshwater_percap) is

@@ -1,11 +1,11 @@
 {
   "iso3": "BGD",
   "country_name": "Bangladesh",
-  "year": 2023,
-  "scarcity_score": 0.53,
-  "instability_probability": 0.1549,
+  "year": 2024,
+  "scarcity_score": 0.4032,
+  "instability_probability": 0.1578,
   "migration_score": 0.6588,
-  "compound_risk_score": 44.4,
+  "compound_risk_score": 40.7,
   "refugees_abroad": 31862.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,26 +14,33 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -1.2897677518212003,
-        "value": 619.8899775580352,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 0.7469809178965261,
+        "value": 7156.082511503667,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.7743312935496214,
-        "value": 169384899.99999982,
+        "contribution": 1.278536824300536,
+        "value": 171467000.00000027,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.4841153105316334,
-        "value": 2.4262003406307766,
+        "effect": "raises",
+        "contribution": 0.42698128589545375,
+        "value": -4.63586930831961,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": -0.36426189656165664,
+        "value": 98.6816683567859,
+        "typical": 97.29436480181135
       }
     ]
   }

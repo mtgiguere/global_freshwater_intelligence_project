@@ -1,11 +1,11 @@
 {
   "iso3": "SLV",
   "country_name": "El Salvador",
-  "year": 2023,
-  "scarcity_score": 0.4251,
-  "instability_probability": 0.0888,
+  "year": 2024,
+  "scarcity_score": 0.447,
+  "instability_probability": 0.1684,
   "migration_score": 0.7071,
-  "compound_risk_score": 40.6,
+  "compound_risk_score": 44.1,
   "refugees_abroad": 68182.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.13613646685305864,
-        "value": 2488.72708535984,
-        "typical": 2488.72708535984
+        "contribution": 0.235574702919821,
+        "value": 4163.496893622413,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.4719752963561041,
-        "value": -6.5091519808156635,
+        "contribution": 0.6501706485066098,
+        "value": -11.740512020541965,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.32933971473190465,
-        "value": 6280300.000000005,
+        "contribution": 0.4672587844496593,
+        "value": 6309600.0,
         "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.25814554356154984,
-        "value": 2488.72708535984,
-        "typical": 2488.72708535984
+        "variable": "gdp_pc_ppp",
+        "effect": "raises",
+        "contribution": 0.2280788941218634,
+        "value": 11404.3342262685,
+        "typical": 18882.561069959702
       }
     ]
   }

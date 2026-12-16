@@ -1,11 +1,11 @@
 {
   "iso3": "DNK",
   "country_name": "Denmark",
-  "year": 2023,
-  "scarcity_score": 0.4912,
-  "instability_probability": 0.0825,
+  "year": 2024,
+  "scarcity_score": 0.5709,
+  "instability_probability": 0.0408,
   "migration_score": 0.1964,
-  "compound_risk_score": 24.5,
+  "compound_risk_score": 25.4,
   "refugees_abroad": 21.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.7719928863429595,
-        "value": 1016.4259515906801,
-        "typical": 2488.72708535984
+        "contribution": -1.2219087320479776,
+        "value": 1008.9120564990753,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 1.0152662497301934,
-        "value": -6.590575043996944,
-        "typical": -1.9419215410198487
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.487860895920312,
+        "value": 5947000.000000002,
+        "typical": 6916100.0
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.5246161515149288,
-        "value": 1016.4259515906801,
-        "typical": 2488.72708535984
+        "contribution": 0.4540730609057937,
+        "value": -5.641092057882366,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.44746518772561106,
-        "value": 69089.46924922896,
+        "contribution": -0.29172993669752034,
+        "value": 68993.90311003626,
         "typical": 18882.561069959702
       }
     ]

@@ -1,11 +1,11 @@
 {
   "iso3": "BOL",
   "country_name": "Bolivia, Plurinational State of",
-  "year": 2023,
-  "scarcity_score": 0.2604,
-  "instability_probability": 0.0966,
+  "year": 2024,
+  "scarcity_score": 0.2458,
+  "instability_probability": 0.1474,
   "migration_score": 0.4172,
-  "compound_risk_score": 25.8,
+  "compound_risk_score": 27.1,
   "refugees_abroad": 710.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.3724299437164156,
-        "value": 25130.092735424318,
-        "typical": 2488.72708535984
+        "contribution": 2.605911278463827,
+        "value": 46879.338788977635,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.5965984661190304,
+        "value": 12244199.999999989,
+        "typical": 6916100.0
+      },
+      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.635398333476187,
-        "value": -3.455293763816338,
+        "contribution": 0.4852256283618044,
+        "value": -3.0518676739655417,
         "typical": -1.9419215410198487
       },
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.431949412675458,
-        "value": 25130.092735424318,
-        "typical": 2488.72708535984
-      },
-      {
-        "variable": "population",
-        "effect": "raises",
-        "contribution": 0.3289371853499324,
-        "value": 12077199.99999998,
-        "typical": 6916100.0
+        "contribution": -0.2291831596859265,
+        "value": 46879.338788977635,
+        "typical": 3560.110313103612
       }
     ]
   }

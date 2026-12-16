@@ -1,11 +1,11 @@
 {
   "iso3": "ALB",
   "country_name": "Albania",
-  "year": 2023,
-  "scarcity_score": 0.3157,
-  "instability_probability": 0.0459,
+  "year": 2024,
+  "scarcity_score": 0.3509,
+  "instability_probability": 0.0711,
   "migration_score": 0.6336,
-  "compound_risk_score": 33.3,
+  "compound_risk_score": 35.2,
   "refugees_abroad": 21447.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.588127325831956,
-        "value": 10972.265050766096,
-        "typical": 2488.72708535984
+        "contribution": 1.3303087379059435,
+        "value": 12509.838034878434,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "population",
-        "effect": "lowers",
-        "contribution": -0.5537786246984615,
-        "value": 2451600.000000001,
-        "typical": 6916100.0
-      },
-      {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.5170361782552209,
-        "value": 95.0945651327655,
+        "contribution": 0.621344129438512,
+        "value": 95.107207538325,
         "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.45801230289478556,
-        "value": -12.410809010339042,
+        "contribution": 0.5688236296619289,
+        "value": -12.132509845540822,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "population",
+        "effect": "lowers",
+        "contribution": -0.4951767703855876,
+        "value": 2414099.9999999986,
+        "typical": 6916100.0
       }
     ]
   }

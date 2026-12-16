@@ -1,11 +1,11 @@
 {
   "iso3": "MDG",
   "country_name": "Madagascar",
-  "year": 2023,
-  "scarcity_score": 0.3265,
-  "instability_probability": 0.2181,
+  "year": 2024,
+  "scarcity_score": 0.3781,
+  "instability_probability": 0.1758,
   "migration_score": 0.4103,
-  "compound_risk_score": 31.8,
+  "compound_risk_score": 31.9,
   "refugees_abroad": 637.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.579586421742988,
-        "value": 11071.955521884793,
-        "typical": 2488.72708535984
+        "contribution": 1.1695017196119808,
+        "value": 10802.701637074098,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.9025104608316906,
-        "value": 53.7386722482621,
+        "contribution": 1.027566110243788,
+        "value": 54.4969430342798,
         "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.540332832246786,
-        "value": 30437300.000000052,
+        "contribution": 0.44505010696768293,
+        "value": 31195899.999999966,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.3315596494427882,
-        "value": -9.50617058351415,
-        "typical": -1.9419215410198487
+        "variable": "freshwater_percap",
+        "effect": "lowers",
+        "contribution": -0.3001725532062119,
+        "value": 10802.701637074098,
+        "typical": 3560.110313103612
       }
     ]
   }

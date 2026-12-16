@@ -1,11 +1,11 @@
 {
   "iso3": "GNB",
   "country_name": "Guinea-Bissau",
-  "year": 2023,
-  "scarcity_score": 0.3518,
-  "instability_probability": 0.0505,
+  "year": 2024,
+  "scarcity_score": 0.3495,
+  "instability_probability": 0.0349,
   "migration_score": 0.4763,
-  "compound_risk_score": 29.0,
+  "compound_risk_score": 28.4,
   "refugees_abroad": 1800.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.23610573792801,
-        "value": 7599.0404311695565,
-        "typical": 2488.72708535984
+        "contribution": 1.488650353464891,
+        "value": 14582.269075372693,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "gdp_pc_ppp",
-        "effect": "raises",
-        "contribution": 0.6527203262093826,
-        "value": 2600.8024744830004,
-        "typical": 18882.561069959702
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.5962374981946778,
+        "value": 17.652561103140258,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.46792240436363497,
-        "value": 2105500.0,
+        "contribution": -0.4934692978987005,
+        "value": 2153300.000000002,
         "typical": 6916100.0
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.4590964340860955,
-        "value": 61.6363537721631,
+        "contribution": 0.4571930532430997,
+        "value": 61.7218282479049,
         "typical": 97.29436480181135
       }
     ]

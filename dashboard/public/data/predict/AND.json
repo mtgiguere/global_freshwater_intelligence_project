@@ -1,11 +1,11 @@
 {
   "iso3": "AND",
   "country_name": "Andorra",
-  "year": 2023,
-  "scarcity_score": 0.3916,
-  "instability_probability": 0.0107,
+  "year": 2024,
+  "scarcity_score": 0.4507,
+  "instability_probability": 0.0071,
   "migration_score": 0.1138,
-  "compound_risk_score": 16.1,
+  "compound_risk_score": 17.8,
   "refugees_abroad": 5.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,18 +15,25 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 0.5945052600024064,
-        "value": 3959.6010287936774,
-        "typical": 2488.72708535984
+        "contribution": 0.20052519317230688,
+        "value": 3901.112484548828,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.6969668864583947,
-        "value": 79699.99999999997,
+        "contribution": -1.8160563719866332,
+        "value": 80899.99999999999,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.48889585224795157,
+        "value": null,
+        "typical": -1.9419215410198487
       }
     ]
   }

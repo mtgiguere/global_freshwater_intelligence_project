@@ -1,11 +1,11 @@
 {
   "iso3": "CHL",
   "country_name": "Chile",
-  "year": 2023,
-  "scarcity_score": 0.2179,
-  "instability_probability": 0.0763,
+  "year": 2024,
+  "scarcity_score": 0.2455,
+  "instability_probability": 0.0662,
   "migration_score": 0.5455,
-  "compound_risk_score": 28.3,
+  "compound_risk_score": 28.8,
   "refugees_abroad": 5358.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.9441588480536303,
-        "value": 45261.51335270902,
-        "typical": 2488.72708535984
+        "contribution": 2.6009354060090843,
+        "value": 46954.0358516288,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.7878873898525489,
-        "value": 19552999.99999998,
+        "contribution": 0.6779132140486035,
+        "value": 19658799.99999997,
         "typical": 6916100.0
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.6098631608419237,
-        "value": -33.68680062543585,
+        "contribution": 0.5297509311954491,
+        "value": -34.18586336282039,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5942465024342528,
-        "value": 98.8839274081625,
+        "contribution": -0.4662523542379495,
+        "value": 98.9890250912798,
         "typical": 97.29436480181135
       }
     ]

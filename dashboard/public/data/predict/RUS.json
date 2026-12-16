@@ -1,11 +1,11 @@
 {
   "iso3": "RUS",
   "country_name": "Russian Federation",
-  "year": 2023,
-  "scarcity_score": 0.2427,
-  "instability_probability": 0.0957,
+  "year": 2024,
+  "scarcity_score": 0.274,
+  "instability_probability": 0.0632,
   "migration_score": 0.7311,
-  "compound_risk_score": 36.2,
+  "compound_risk_score": 36.0,
   "refugees_abroad": 99360.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,18 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.597470175949857,
-        "value": 29895.25574562791,
-        "typical": 2488.72708535984
+        "contribution": 2.2668217956416448,
+        "value": 31464.69938349159,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 1.3350001104874536,
-        "value": 144236900.0000001,
+        "contribution": 1.0598772269242909,
+        "value": 143826100.00000003,
         "typical": 6916100.0
+      },
+      {
+        "variable": "ucdp_conflict_binary",
+        "effect": "lowers",
+        "contribution": -0.7861246229219251,
+        "value": 1.0,
+        "typical": null
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.2940584731905255,
+        "value": null,
+        "typical": -1.9419215410198487
       }
     ]
   }

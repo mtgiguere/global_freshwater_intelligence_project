@@ -76,19 +76,20 @@ Fragile States Index.
 
 | Forecast as of | Countries | Onsets | Model AUC | FSI baseline AUC |
 |---|---|---|---|---|
-| 2010 | 171 | 17 | 0.665 | 0.577 |
-| 2013 | 173 | 23 | 0.783 | 0.742 |
-| 2016 | 173 | 9 | 0.742 | 0.730 |
-| 2019 | 173 | 16 | 0.738 | 0.665 |
-| **Average** | | | **0.732** | **0.679** |
+| 2010 | 171 | 17 | 0.658 | 0.577 |
+| 2013 | 173 | 23 | 0.725 | 0.742 |
+| 2016 | 173 | 9 | 0.734 | 0.730 |
+| 2019 | 173 | 16 | 0.730 | 0.665 |
+| **Average** | | | **0.712** | **0.679** |
 
-(December 2026 data: income adjusted for local prices, basic drinking water; see "Better
-Data" below. Before that change the average was 0.696.)
+(December 2026 data, with total renewable water; see "Rivers From Upstream Now Count"
+below. With internal water only, the average was 0.732.)
 
-**Reading it:** better than the obvious baseline in all 4 years. With only 9-23 onsets per
-year, differences of a few AUC points are within noise. Caught: Eritrea, Azerbaijan, Syria
-and Ukraine in the top ten from 2013, Yemen from 2010. Missed: the Arab Spring (Libya at
-0%, Tunisia 3%, Syria 6% in 2010), Myanmar 2021 (2%), Sudan 2019 (9%).
+**Reading it:** better than the obvious baseline in 3 of 4 years and on average, but with
+only 9-23 onsets per year that lead could be chance. Caught: Eritrea, Niger, Chad and Angola
+in the top ten from 2013, Yemen and Mozambique from 2010. Missed: the Arab Spring (Libya at
+0%, Tunisia 1%, Syria 7% in 2010), Syria and Ukraine in 2013 (ranked 39th and 33rd),
+Myanmar 2021 (2%), Sudan 2019 (8%).
 
 **Ablations** (average AUC, measured before the missing-values change below): without
 GRACE 0.690; without safe-water access 0.720. Both within noise of the full model (then
@@ -129,8 +130,7 @@ against 6.5 million). Resolved by retiring the model: see "Displacement: No Mode
 
 **Earlier figure corrected:** a test-AUC of 0.74 quoted before this backtest came from a
 split that trained on 2012-2014 rows whose outcome windows reached into the test years
-(slight leakage). The backtest's average (0.70, then 0.73 after the December 2026 data
-fixes) is the honest number.
+(slight leakage). The backtest's average (0.71 today) is the honest number.
 
 ## Better Data: Income Adjusted for Local Prices, Basic Drinking Water (December 2026)
 
@@ -275,7 +275,7 @@ conflict starting (25-999 deaths). Minor conflicts rank below worldwide events b
 UCDP lists some under a government fighting abroad: without this, the US's 2020 fall in
 life expectancy was pinned on its conflict with al-Qaida.
 
-**Coverage:** 222 labels in 108 countries from 1990. Natural disasters and epidemics
+**Coverage:** 267 labels in 118 countries from 1990. Natural disasters and epidemics
 other than COVID-19 (the Haiti earthquake, Ebola) are not yet named: ReliefWeb's
 disasters API now requires an approved app name, which GFIP has requested.
 
@@ -328,13 +328,83 @@ with a country of the same 2003-2007 income and an average groundwater trend (th
 regression's leftover plus the groundwater part of the fit, a "partial residual" plot).
 
 **Check (December 2026 panel):** every chart's slope and count match the published
-results: H1 0.3143 (5,716), H2 -11.059 (2,902), H3 -0.049 (10,438), H4 0.184 (4,770),
-H4b -1.796 (4,538), H5 -0.898 (3,923), H6 -0.053 (1,797), H7 -0.030 (156 countries).
+results: H1 0.3527 (5,894), H2 -8.418 (3,081), H3 -0.051 (10,632), H4 0.184 (4,770),
+H4b -1.796 (4,538), H5 -0.866 (4,100), H6 -0.053 (1,797), H7 -0.030 (156 countries).
+
+## Rivers From Upstream Now Count (December 2026)
+
+**What was wrong.** `renewable_freshwater_percap` came from the World Bank series
+ER.H2O.INTR.PC, which counts only water that falls inside a country's borders. The site
+called it FAO's total. Every country living on a river from upstream looked far drier than
+it is: Egypt had 9 m³ per person without the Nile. The panel now uses FAO AQUASTAT's
+*total* renewable water (its own API), divided by UN population.
+
+| m³ per person, 2022 | Before | After |
+|---|---|---|
+| Egypt | 9 | 511 |
+| Sudan | 81 | 765 |
+| Pakistan | 226 | 1,013 |
+| Bangladesh | 620 | 7,244 |
+| Hungary | 625 | 10,828 |
+| USA | 8,437 | 9,188 |
+
+Countries under 1,000 m³, a common scarcity line, fall from 54 to 37. When FAO revises a
+country's supply, the latest estimate is used for every year, so a revision never looks like
+drying. The data also runs one year longer, to 2023.
+
+**Total is not the same as secure.** It counts water an upstream neighbour could hold back
+(see "Known Blind Spots"), and it is an annual average.
+
+**Findings.** Same direction and verdict for all four that use this measure. Country fixed
+effects absorb a fixed supply, so only small changes were expected:
+
+| | β before | p | n | β after | p | n | β after, same country-years as before |
+|---|---|---|---|---|---|---|---|
+| H1 income | 0.314 | 0.012 | 5,716 | 0.353 | 0.003 | 5,894 | 0.344 |
+| H2 fragility | -11.06 | 0.004 | 2,902 | -8.42 | 0.022 | 3,081 | -10.25 |
+| H3 conflict | -0.049 | 0.082 | 10,438 | -0.051 | 0.074 | 10,632 | -0.048 |
+| H5 refugees | -0.898 | 0.135 | 3,923 | -0.866 | 0.143 | 4,100 | -0.855 |
+
+H2 weakened most, and about two thirds of that comes from adding 2023, not from the water
+figures. One extra year moving it this much means its size should be read loosely. Halving
+water per person now goes with about 6 points more fragility (was 8) and 22% lower income
+(was 20%).
+
+**Models.** Both became slightly less accurate:
+
+| Model | Measure | Before | After | Baseline |
+|---|---|---|---|---|
+| Scarcity | RMSE, same test rows (2015-2017) | 0.0591 | 0.0682 | about 0.10 (same as last year) |
+| Scarcity | the same, without the Gulf states, Singapore and the Maldives | 0.0544 | 0.0567 | |
+| Instability | backtest AUC, average of 4 years | 0.732 | 0.712 | 0.679 (FSI) |
+
+- **Scarcity:** Bahrain, the UAE and Singapore account for about 60% of the added error.
+  With very little water and fast-changing populations, they are the hardest to forecast.
+  On all test rows, now including 2018, the RMSE is 0.0707.
+- **Instability:** the drop is within noise (resampling countries, 95% range -0.057 to
+  +0.016). The same test shows **the model's lead over the simple FSI ranking is not
+  established either** (-0.041 to +0.110). In the 2013 replay it lost to it.
+
+**Risk scores.** 18 countries changed band on the map. Egypt (-8.5), Hungary (-8.9) and
+Uzbekistan (-11.2) fell. Jordan (+15.3), Morocco (+14.5), Libya (+12.0) and Algeria (+11.4)
+rose, though their own water figures barely changed, or improved. Forecasting from the same
+year with old and new data shows the same jump, so it is not the extra year. The model
+learned a different lesson: with river countries no longer labelled bone dry, low water goes
+more clearly with instability, and the truly dry countries score higher.
+
+**One country's instability score is loose.** Refitting the model 25 times on resampled
+countries put Jordan's chance anywhere from 15% to 75% (10th to 90th percentile) and
+Morocco's from 15% to 77%. The old data gave wide ranges too (Jordan 6% to 46%). Read the
+scores as a ranking with wide error bars, not as precise probabilities.
+
+**An outside check.** The scarcity score now agrees better with the water-availability score
+in UNU-INWEH's Global Water Security Assessment: Spearman -0.61, from -0.55 on the same 181
+countries (docs/GWSA_COMPARISON.md).
 
 ## H1, H2, H3, H5 Measure Population Growth, Not Changing Water
 
 AQUASTAT's total renewable water resources is a long-term average, fixed for each
-country (Egypt: 1.0 billion m³ in every year 1961-2022). With country fixed effects,
+country (Egypt: 57.5 billion m³ in every year 1961-2023). With country fixed effects,
 the only within-country variation left in log(freshwater per capita) is
 -log(population): across the panel the two correlate at -1.000 after demeaning.
 

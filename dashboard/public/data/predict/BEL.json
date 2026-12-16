@@ -1,11 +1,11 @@
 {
   "iso3": "BEL",
   "country_name": "Belgium",
-  "year": 2023,
-  "scarcity_score": 0.49,
-  "instability_probability": 0.1201,
+  "year": 2024,
+  "scarcity_score": 0.5311,
+  "instability_probability": 0.1239,
   "migration_score": 0.3009,
-  "compound_risk_score": 29.4,
+  "compound_risk_score": 30.8,
   "refugees_abroad": 113.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.7664125318185688,
-        "value": 1027.3787885663003,
-        "typical": 2488.72708535984
+        "contribution": -0.7602464831512225,
+        "value": 1553.4936629343206,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.8771582569307066,
-        "value": -13.953681348737906,
+        "contribution": 0.88519026709022,
+        "value": -11.996119772585502,
         "typical": -1.9419215410198487
-      },
-      {
-        "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": 0.45223662436241285,
-        "value": 1027.3787885663003,
-        "typical": 2488.72708535984
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.4075567196914926,
-        "value": 62602.92704697647,
+        "contribution": -0.40717917525325903,
+        "value": 63042.00998763087,
         "typical": 18882.561069959702
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.3923686072218697,
+        "value": 11779900.000000015,
+        "typical": 6916100.0
       }
     ]
   }

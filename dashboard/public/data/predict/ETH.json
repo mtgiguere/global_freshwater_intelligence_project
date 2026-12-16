@@ -1,11 +1,11 @@
 {
   "iso3": "ETH",
   "country_name": "Ethiopia",
-  "year": 2023,
-  "scarcity_score": 0.5043,
-  "instability_probability": 0.0892,
+  "year": 2024,
+  "scarcity_score": 0.5844,
+  "instability_probability": 0.0911,
   "migration_score": 0.763,
-  "compound_risk_score": 45.0,
+  "compound_risk_score": 47.4,
   "refugees_abroad": 164215.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.8405177715106402,
-        "value": 973.0086832969747,
-        "typical": 2488.72708535984
+        "contribution": -1.290604309706032,
+        "value": 948.0020856045885,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 1.0860419270087731,
-        "value": 52.6449341831795,
+        "contribution": 1.1951738195752841,
+        "value": 54.125600929218,
         "typical": 97.29436480181135
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.508951892691839,
-        "value": 11.478877378725262,
+        "contribution": -0.7511906790552894,
+        "value": 16.273844848421408,
         "typical": -1.9419215410198487
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.5085939730377868,
-        "value": 125384299.99999979,
+        "contribution": 0.6233076455804984,
+        "value": 128691699.99999982,
         "typical": 6916100.0
       }
     ]

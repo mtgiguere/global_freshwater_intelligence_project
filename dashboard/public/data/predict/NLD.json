@@ -1,11 +1,11 @@
 {
   "iso3": "NLD",
   "country_name": "Netherlands",
-  "year": 2023,
-  "scarcity_score": 0.5297,
-  "instability_probability": 0.1463,
+  "year": 2024,
+  "scarcity_score": 0.4307,
+  "instability_probability": 0.0486,
   "migration_score": 0.3224,
-  "compound_risk_score": 32.3,
+  "compound_risk_score": 25.9,
   "refugees_abroad": 159.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -14,32 +14,32 @@
     "scarcity": [
       {
         "variable": "freshwater_percap",
-        "effect": "raises",
-        "contribution": -1.2940378473526652,
-        "value": 621.4344492299917,
-        "typical": 2488.72708535984
+        "effect": "lowers",
+        "contribution": 0.4294414645622419,
+        "value": 5090.311068350011,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "raises",
-        "contribution": 0.9284612144398853,
-        "value": -9.161186486058849,
-        "typical": -1.9419215410198487
-      },
-      {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.547592807164765,
-        "value": 17700999.99999999,
+        "contribution": 0.5158060967526399,
+        "value": 17877100.000000026,
         "typical": 6916100.0
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "raises",
+        "contribution": 0.4245567835040856,
+        "value": -7.420789482963647,
+        "typical": -1.9419215410198487
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.38839504073839637,
-        "value": 71324.03602294251,
+        "contribution": -0.4039232207684836,
+        "value": 70198.95460223607,
         "typical": 18882.561069959702
       }
     ]

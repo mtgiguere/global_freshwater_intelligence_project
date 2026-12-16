@@ -1,11 +1,11 @@
 {
   "iso3": "KEN",
   "country_name": "Kenya",
-  "year": 2023,
-  "scarcity_score": 0.5738,
-  "instability_probability": 0.047,
+  "year": 2024,
+  "scarcity_score": 0.6217,
+  "instability_probability": 0.0921,
   "migration_score": 0.6034,
-  "compound_risk_score": 40.0,
+  "compound_risk_score": 43.0,
   "refugees_abroad": 13325.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.8241189494866556,
-        "value": 381.5495116433519,
-        "typical": 2488.72708535984
+        "contribution": -1.7887244337880839,
+        "value": 554.7624640850034,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.9011660700564971,
-        "value": 6.982093329982301,
+        "contribution": -1.0851942453591619,
+        "value": 10.272469145070723,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.6683443144371267,
-        "value": 63.96426197234,
+        "contribution": 0.935147268625442,
+        "value": 64.7820788557808,
         "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.6027127958723577,
-        "value": 54252500.00000006,
+        "contribution": 0.7272170109959553,
+        "value": 55339000.0,
         "typical": 6916100.0
       }
     ]

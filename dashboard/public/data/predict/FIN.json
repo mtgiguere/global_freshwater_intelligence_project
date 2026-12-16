@@ -1,11 +1,11 @@
 {
   "iso3": "FIN",
   "country_name": "Finland",
-  "year": 2023,
-  "scarcity_score": 0.2761,
-  "instability_probability": 0.0073,
+  "year": 2024,
+  "scarcity_score": 0.3162,
+  "instability_probability": 0.0135,
   "migration_score": 0.1138,
-  "compound_risk_score": 12.5,
+  "compound_risk_score": 13.9,
   "refugees_abroad": 5.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.1500039718064907,
-        "value": 19258.09190825372,
-        "typical": 2488.72708535984
+        "contribution": 1.7889091268177617,
+        "value": 19699.49318576622,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -0.6571013494516955,
-        "value": 5556100.000000003,
+        "contribution": -0.5658550532662775,
+        "value": 5583899.999999999,
         "typical": 6916100.0
       },
       {
-        "variable": "grace_lwe_anomaly_cm",
+        "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": -0.43072914031828985,
-        "value": 2.0375514901987617,
-        "typical": -1.9419215410198487
+        "contribution": -0.4307401534233941,
+        "value": 19699.49318576622,
+        "typical": 3560.110313103612
       },
       {
         "variable": "gdp_pc_ppp",
         "effect": "lowers",
-        "contribution": -0.3707671391661279,
-        "value": 57068.30564780742,
+        "contribution": -0.1952571750896459,
+        "value": 56051.770112950064,
         "typical": 18882.561069959702
       }
     ]

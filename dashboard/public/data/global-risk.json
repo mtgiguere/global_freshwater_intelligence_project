@@ -2,8 +2,8 @@
   {
     "iso3": "AFG",
     "country_name": "Afghanistan",
-    "year": 2023,
-    "compound_risk_score": 50.2,
+    "year": 2024,
+    "compound_risk_score": 56.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -11,8 +11,8 @@
   {
     "iso3": "AGO",
     "country_name": "Angola",
-    "year": 2023,
-    "compound_risk_score": 40.6,
+    "year": 2024,
+    "compound_risk_score": 49.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -20,8 +20,8 @@
   {
     "iso3": "ALB",
     "country_name": "Albania",
-    "year": 2023,
-    "compound_risk_score": 33.3,
+    "year": 2024,
+    "compound_risk_score": 35.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -29,8 +29,8 @@
   {
     "iso3": "AND",
     "country_name": "Andorra",
-    "year": 2023,
-    "compound_risk_score": 16.1,
+    "year": 2024,
+    "compound_risk_score": 17.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -38,8 +38,8 @@
   {
     "iso3": "ARE",
     "country_name": "United Arab Emirates",
-    "year": 2023,
-    "compound_risk_score": 38.6,
+    "year": 2024,
+    "compound_risk_score": 46.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -47,8 +47,8 @@
   {
     "iso3": "ARG",
     "country_name": "Argentina",
-    "year": 2023,
-    "compound_risk_score": 27.6,
+    "year": 2024,
+    "compound_risk_score": 25.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -56,8 +56,8 @@
   {
     "iso3": "ARM",
     "country_name": "Armenia",
-    "year": 2023,
-    "compound_risk_score": 35.6,
+    "year": 2024,
+    "compound_risk_score": 37.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -65,8 +65,8 @@
   {
     "iso3": "ATG",
     "country_name": "Antigua and Barbuda",
-    "year": 2023,
-    "compound_risk_score": 26.2,
+    "year": 2024,
+    "compound_risk_score": 28.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -74,8 +74,8 @@
   {
     "iso3": "AUS",
     "country_name": "Australia",
-    "year": 2023,
-    "compound_risk_score": 18.4,
+    "year": 2024,
+    "compound_risk_score": 19.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -83,8 +83,8 @@
   {
     "iso3": "AUT",
     "country_name": "Austria",
-    "year": 2023,
-    "compound_risk_score": 19.8,
+    "year": 2024,
+    "compound_risk_score": 20.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -92,8 +92,8 @@
   {
     "iso3": "AZE",
     "country_name": "Azerbaijan",
-    "year": 2023,
-    "compound_risk_score": 49.6,
+    "year": 2024,
+    "compound_risk_score": 46.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -101,8 +101,8 @@
   {
     "iso3": "BDI",
     "country_name": "Burundi",
-    "year": 2023,
-    "compound_risk_score": 45.9,
+    "year": 2024,
+    "compound_risk_score": 47.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -110,8 +110,8 @@
   {
     "iso3": "BEL",
     "country_name": "Belgium",
-    "year": 2023,
-    "compound_risk_score": 29.4,
+    "year": 2024,
+    "compound_risk_score": 30.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -119,8 +119,8 @@
   {
     "iso3": "BEN",
     "country_name": "Benin",
-    "year": 2023,
-    "compound_risk_score": 34.3,
+    "year": 2024,
+    "compound_risk_score": 33.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -128,8 +128,8 @@
   {
     "iso3": "BFA",
     "country_name": "Burkina Faso",
-    "year": 2023,
-    "compound_risk_score": 47.4,
+    "year": 2024,
+    "compound_risk_score": 49.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -137,8 +137,8 @@
   {
     "iso3": "BGD",
     "country_name": "Bangladesh",
-    "year": 2023,
-    "compound_risk_score": 44.4,
+    "year": 2024,
+    "compound_risk_score": 40.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -146,8 +146,8 @@
   {
     "iso3": "BGR",
     "country_name": "Bulgaria",
-    "year": 2023,
-    "compound_risk_score": 27.0,
+    "year": 2024,
+    "compound_risk_score": 30.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -155,8 +155,8 @@
   {
     "iso3": "BHR",
     "country_name": "Bahrain",
-    "year": 2023,
-    "compound_risk_score": 39.5,
+    "year": 2024,
+    "compound_risk_score": 37.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -164,8 +164,8 @@
   {
     "iso3": "BHS",
     "country_name": "Bahamas",
-    "year": 2023,
-    "compound_risk_score": 30.3,
+    "year": 2024,
+    "compound_risk_score": 32.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -173,8 +173,8 @@
   {
     "iso3": "BIH",
     "country_name": "Bosnia and Herzegovina",
-    "year": 2023,
-    "compound_risk_score": 32.3,
+    "year": 2024,
+    "compound_risk_score": 33.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -182,8 +182,8 @@
   {
     "iso3": "BLR",
     "country_name": "Belarus",
-    "year": 2023,
-    "compound_risk_score": 35.0,
+    "year": 2024,
+    "compound_risk_score": 35.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -191,8 +191,8 @@
   {
     "iso3": "BLZ",
     "country_name": "Belize",
-    "year": 2023,
-    "compound_risk_score": 17.5,
+    "year": 2024,
+    "compound_risk_score": 18.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -200,8 +200,8 @@
   {
     "iso3": "BOL",
     "country_name": "Bolivia, Plurinational State of",
-    "year": 2023,
-    "compound_risk_score": 25.8,
+    "year": 2024,
+    "compound_risk_score": 27.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -209,8 +209,8 @@
   {
     "iso3": "BRA",
     "country_name": "Brazil",
-    "year": 2023,
-    "compound_risk_score": 31.2,
+    "year": 2024,
+    "compound_risk_score": 32.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -218,8 +218,8 @@
   {
     "iso3": "BRB",
     "country_name": "Barbados",
-    "year": 2023,
-    "compound_risk_score": 31.8,
+    "year": 2024,
+    "compound_risk_score": 34.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -227,8 +227,8 @@
   {
     "iso3": "BRN",
     "country_name": "Brunei Darussalam",
-    "year": 2023,
-    "compound_risk_score": 12.7,
+    "year": 2024,
+    "compound_risk_score": 14.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -236,8 +236,8 @@
   {
     "iso3": "BTN",
     "country_name": "Bhutan",
-    "year": 2023,
-    "compound_risk_score": 24.7,
+    "year": 2024,
+    "compound_risk_score": 25.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -245,8 +245,8 @@
   {
     "iso3": "BWA",
     "country_name": "Botswana",
-    "year": 2023,
-    "compound_risk_score": 28.7,
+    "year": 2024,
+    "compound_risk_score": 27.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -254,8 +254,8 @@
   {
     "iso3": "CAF",
     "country_name": "Central African Republic",
-    "year": 2023,
-    "compound_risk_score": 42.6,
+    "year": 2024,
+    "compound_risk_score": 43.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -263,8 +263,8 @@
   {
     "iso3": "CAN",
     "country_name": "Canada",
-    "year": 2023,
-    "compound_risk_score": 21.0,
+    "year": 2024,
+    "compound_risk_score": 21.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -272,8 +272,8 @@
   {
     "iso3": "CHE",
     "country_name": "Switzerland",
-    "year": 2023,
-    "compound_risk_score": 17.1,
+    "year": 2024,
+    "compound_risk_score": 18.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -281,8 +281,8 @@
   {
     "iso3": "CHL",
     "country_name": "Chile",
-    "year": 2023,
-    "compound_risk_score": 28.3,
+    "year": 2024,
+    "compound_risk_score": 28.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -290,8 +290,8 @@
   {
     "iso3": "CHN",
     "country_name": "China",
-    "year": 2023,
-    "compound_risk_score": 44.7,
+    "year": 2024,
+    "compound_risk_score": 45.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -299,8 +299,8 @@
   {
     "iso3": "CIV",
     "country_name": "Côte d'Ivoire",
-    "year": 2023,
-    "compound_risk_score": 38.4,
+    "year": 2024,
+    "compound_risk_score": 40.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -308,8 +308,8 @@
   {
     "iso3": "CMR",
     "country_name": "Cameroon",
-    "year": 2023,
-    "compound_risk_score": 37.7,
+    "year": 2024,
+    "compound_risk_score": 38.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -317,8 +317,8 @@
   {
     "iso3": "COD",
     "country_name": "Congo, The Democratic Republic of the",
-    "year": 2023,
-    "compound_risk_score": 42.7,
+    "year": 2024,
+    "compound_risk_score": 43.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -326,8 +326,8 @@
   {
     "iso3": "COG",
     "country_name": "Congo",
-    "year": 2023,
-    "compound_risk_score": 28.8,
+    "year": 2024,
+    "compound_risk_score": 27.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -335,8 +335,8 @@
   {
     "iso3": "COL",
     "country_name": "Colombia",
-    "year": 2023,
-    "compound_risk_score": 32.7,
+    "year": 2024,
+    "compound_risk_score": 34.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -344,8 +344,8 @@
   {
     "iso3": "COM",
     "country_name": "Comoros",
-    "year": 2023,
-    "compound_risk_score": 31.9,
+    "year": 2024,
+    "compound_risk_score": 33.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -353,8 +353,8 @@
   {
     "iso3": "CPV",
     "country_name": "Cabo Verde",
-    "year": 2023,
-    "compound_risk_score": 22.8,
+    "year": 2024,
+    "compound_risk_score": 25.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -362,8 +362,8 @@
   {
     "iso3": "CRI",
     "country_name": "Costa Rica",
-    "year": 2023,
-    "compound_risk_score": 21.9,
+    "year": 2024,
+    "compound_risk_score": 22.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -371,8 +371,8 @@
   {
     "iso3": "CUB",
     "country_name": "Cuba",
-    "year": 2023,
-    "compound_risk_score": 44.1,
+    "year": 2024,
+    "compound_risk_score": 49.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -380,8 +380,8 @@
   {
     "iso3": "CYP",
     "country_name": "Cyprus",
-    "year": 2023,
-    "compound_risk_score": 22.3,
+    "year": 2024,
+    "compound_risk_score": 25.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -389,8 +389,8 @@
   {
     "iso3": "CZE",
     "country_name": "Czechia",
-    "year": 2023,
-    "compound_risk_score": 32.6,
+    "year": 2024,
+    "compound_risk_score": 35.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -398,8 +398,8 @@
   {
     "iso3": "DEU",
     "country_name": "Germany",
-    "year": 2023,
-    "compound_risk_score": 31.1,
+    "year": 2024,
+    "compound_risk_score": 31.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -407,8 +407,8 @@
   {
     "iso3": "DJI",
     "country_name": "Djibouti",
-    "year": 2023,
-    "compound_risk_score": 35.5,
+    "year": 2024,
+    "compound_risk_score": 38.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -416,8 +416,8 @@
   {
     "iso3": "DMA",
     "country_name": "Dominica",
-    "year": 2023,
-    "compound_risk_score": 22.6,
+    "year": 2024,
+    "compound_risk_score": 24.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -425,8 +425,8 @@
   {
     "iso3": "DNK",
     "country_name": "Denmark",
-    "year": 2023,
-    "compound_risk_score": 24.5,
+    "year": 2024,
+    "compound_risk_score": 25.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -434,8 +434,8 @@
   {
     "iso3": "DOM",
     "country_name": "Dominican Republic",
-    "year": 2023,
-    "compound_risk_score": 30.9,
+    "year": 2024,
+    "compound_risk_score": 32.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -443,8 +443,8 @@
   {
     "iso3": "DZA",
     "country_name": "Algeria",
-    "year": 2023,
-    "compound_risk_score": 50.5,
+    "year": 2024,
+    "compound_risk_score": 61.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -452,8 +452,8 @@
   {
     "iso3": "ECU",
     "country_name": "Ecuador",
-    "year": 2023,
-    "compound_risk_score": 30.3,
+    "year": 2024,
+    "compound_risk_score": 31.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -461,8 +461,8 @@
   {
     "iso3": "EGY",
     "country_name": "Egypt",
-    "year": 2023,
-    "compound_risk_score": 56.9,
+    "year": 2024,
+    "compound_risk_score": 48.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -470,8 +470,8 @@
   {
     "iso3": "ERI",
     "country_name": "Eritrea",
-    "year": 2023,
-    "compound_risk_score": 48.0,
+    "year": 2024,
+    "compound_risk_score": 48.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -479,8 +479,8 @@
   {
     "iso3": "ESP",
     "country_name": "Spain",
-    "year": 2023,
-    "compound_risk_score": 26.6,
+    "year": 2024,
+    "compound_risk_score": 29.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -488,8 +488,8 @@
   {
     "iso3": "EST",
     "country_name": "Estonia",
-    "year": 2023,
-    "compound_risk_score": 19.8,
+    "year": 2024,
+    "compound_risk_score": 21.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -497,8 +497,8 @@
   {
     "iso3": "ETH",
     "country_name": "Ethiopia",
-    "year": 2023,
-    "compound_risk_score": 45.0,
+    "year": 2024,
+    "compound_risk_score": 47.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -506,8 +506,8 @@
   {
     "iso3": "FIN",
     "country_name": "Finland",
-    "year": 2023,
-    "compound_risk_score": 12.5,
+    "year": 2024,
+    "compound_risk_score": 13.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -515,8 +515,8 @@
   {
     "iso3": "FJI",
     "country_name": "Fiji",
-    "year": 2023,
-    "compound_risk_score": 20.3,
+    "year": 2024,
+    "compound_risk_score": 21.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -524,8 +524,8 @@
   {
     "iso3": "FRA",
     "country_name": "France",
-    "year": 2023,
-    "compound_risk_score": 27.2,
+    "year": 2024,
+    "compound_risk_score": 30.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -533,8 +533,8 @@
   {
     "iso3": "GAB",
     "country_name": "Gabon",
-    "year": 2023,
-    "compound_risk_score": 22.0,
+    "year": 2024,
+    "compound_risk_score": 22.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -542,8 +542,8 @@
   {
     "iso3": "GBR",
     "country_name": "United Kingdom",
-    "year": 2023,
-    "compound_risk_score": 30.4,
+    "year": 2024,
+    "compound_risk_score": 33.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -551,8 +551,8 @@
   {
     "iso3": "GEO",
     "country_name": "Georgia",
-    "year": 2023,
-    "compound_risk_score": 31.9,
+    "year": 2024,
+    "compound_risk_score": 37.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -560,8 +560,8 @@
   {
     "iso3": "GHA",
     "country_name": "Ghana",
-    "year": 2023,
-    "compound_risk_score": 38.7,
+    "year": 2024,
+    "compound_risk_score": 38.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -569,8 +569,8 @@
   {
     "iso3": "GIN",
     "country_name": "Guinea",
-    "year": 2023,
-    "compound_risk_score": 35.7,
+    "year": 2024,
+    "compound_risk_score": 36.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -578,8 +578,8 @@
   {
     "iso3": "GMB",
     "country_name": "Gambia",
-    "year": 2023,
-    "compound_risk_score": 36.1,
+    "year": 2024,
+    "compound_risk_score": 35.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -587,8 +587,8 @@
   {
     "iso3": "GNB",
     "country_name": "Guinea-Bissau",
-    "year": 2023,
-    "compound_risk_score": 29.0,
+    "year": 2024,
+    "compound_risk_score": 28.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -596,8 +596,8 @@
   {
     "iso3": "GNQ",
     "country_name": "Equatorial Guinea",
-    "year": 2023,
-    "compound_risk_score": 22.7,
+    "year": 2024,
+    "compound_risk_score": 24.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -605,8 +605,8 @@
   {
     "iso3": "GRC",
     "country_name": "Greece",
-    "year": 2023,
-    "compound_risk_score": 22.8,
+    "year": 2024,
+    "compound_risk_score": 24.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -614,8 +614,8 @@
   {
     "iso3": "GRD",
     "country_name": "Grenada",
-    "year": 2023,
-    "compound_risk_score": 24.5,
+    "year": 2024,
+    "compound_risk_score": 26.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -623,8 +623,8 @@
   {
     "iso3": "GTM",
     "country_name": "Guatemala",
-    "year": 2023,
-    "compound_risk_score": 38.5,
+    "year": 2024,
+    "compound_risk_score": 40.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -632,8 +632,8 @@
   {
     "iso3": "GUY",
     "country_name": "Guyana",
-    "year": 2023,
-    "compound_risk_score": 15.5,
+    "year": 2024,
+    "compound_risk_score": 16.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -641,8 +641,8 @@
   {
     "iso3": "HND",
     "country_name": "Honduras",
-    "year": 2023,
-    "compound_risk_score": 41.0,
+    "year": 2024,
+    "compound_risk_score": 41.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -650,8 +650,8 @@
   {
     "iso3": "HRV",
     "country_name": "Croatia",
-    "year": 2023,
-    "compound_risk_score": 31.9,
+    "year": 2024,
+    "compound_risk_score": 31.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -659,8 +659,8 @@
   {
     "iso3": "HTI",
     "country_name": "Haiti",
-    "year": 2023,
-    "compound_risk_score": 46.4,
+    "year": 2024,
+    "compound_risk_score": 49.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -668,8 +668,8 @@
   {
     "iso3": "HUN",
     "country_name": "Hungary",
-    "year": 2023,
-    "compound_risk_score": 38.0,
+    "year": 2024,
+    "compound_risk_score": 29.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -677,8 +677,8 @@
   {
     "iso3": "IDN",
     "country_name": "Indonesia",
-    "year": 2023,
-    "compound_risk_score": 31.9,
+    "year": 2024,
+    "compound_risk_score": 33.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -686,8 +686,8 @@
   {
     "iso3": "IND",
     "country_name": "India",
-    "year": 2023,
-    "compound_risk_score": 47.0,
+    "year": 2024,
+    "compound_risk_score": 55.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -695,8 +695,8 @@
   {
     "iso3": "IRL",
     "country_name": "Ireland",
-    "year": 2023,
-    "compound_risk_score": 20.4,
+    "year": 2024,
+    "compound_risk_score": 22.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -704,8 +704,8 @@
   {
     "iso3": "IRN",
     "country_name": "Iran, Islamic Republic of",
-    "year": 2023,
-    "compound_risk_score": 44.7,
+    "year": 2024,
+    "compound_risk_score": 51.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -713,8 +713,8 @@
   {
     "iso3": "IRQ",
     "country_name": "Iraq",
-    "year": 2023,
-    "compound_risk_score": 46.2,
+    "year": 2024,
+    "compound_risk_score": 46.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -722,8 +722,8 @@
   {
     "iso3": "ISL",
     "country_name": "Iceland",
-    "year": 2023,
-    "compound_risk_score": 3.5,
+    "year": 2024,
+    "compound_risk_score": 6.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -731,8 +731,8 @@
   {
     "iso3": "ISR",
     "country_name": "Israel",
-    "year": 2022,
-    "compound_risk_score": 41.0,
+    "year": 2024,
+    "compound_risk_score": 50.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -740,8 +740,8 @@
   {
     "iso3": "ITA",
     "country_name": "Italy",
-    "year": 2023,
-    "compound_risk_score": 30.4,
+    "year": 2024,
+    "compound_risk_score": 32.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -749,8 +749,8 @@
   {
     "iso3": "JAM",
     "country_name": "Jamaica",
-    "year": 2023,
-    "compound_risk_score": 30.7,
+    "year": 2024,
+    "compound_risk_score": 32.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -758,8 +758,8 @@
   {
     "iso3": "JOR",
     "country_name": "Jordan",
-    "year": 2023,
-    "compound_risk_score": 52.3,
+    "year": 2024,
+    "compound_risk_score": 67.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -767,8 +767,8 @@
   {
     "iso3": "JPN",
     "country_name": "Japan",
-    "year": 2023,
-    "compound_risk_score": 23.0,
+    "year": 2024,
+    "compound_risk_score": 26.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -776,8 +776,8 @@
   {
     "iso3": "KAZ",
     "country_name": "Kazakhstan",
-    "year": 2023,
-    "compound_risk_score": 34.0,
+    "year": 2024,
+    "compound_risk_score": 34.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -785,8 +785,8 @@
   {
     "iso3": "KEN",
     "country_name": "Kenya",
-    "year": 2023,
-    "compound_risk_score": 40.0,
+    "year": 2024,
+    "compound_risk_score": 43.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -794,8 +794,8 @@
   {
     "iso3": "KGZ",
     "country_name": "Kyrgyzstan",
-    "year": 2023,
-    "compound_risk_score": 34.7,
+    "year": 2024,
+    "compound_risk_score": 45.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -803,8 +803,8 @@
   {
     "iso3": "KHM",
     "country_name": "Cambodia",
-    "year": 2023,
-    "compound_risk_score": 37.2,
+    "year": 2024,
+    "compound_risk_score": 34.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -812,8 +812,8 @@
   {
     "iso3": "KNA",
     "country_name": "Saint Kitts and Nevis",
-    "year": 2023,
-    "compound_risk_score": 24.5,
+    "year": 2024,
+    "compound_risk_score": 27.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -821,8 +821,8 @@
   {
     "iso3": "KOR",
     "country_name": "Korea, Republic of",
-    "year": 2023,
-    "compound_risk_score": 26.6,
+    "year": 2024,
+    "compound_risk_score": 29.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -830,8 +830,8 @@
   {
     "iso3": "KWT",
     "country_name": "Kuwait",
-    "year": 2023,
-    "compound_risk_score": 48.3,
+    "year": 2024,
+    "compound_risk_score": 47.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -839,8 +839,8 @@
   {
     "iso3": "LAO",
     "country_name": "Lao People's Democratic Republic",
-    "year": 2023,
-    "compound_risk_score": 28.5,
+    "year": 2024,
+    "compound_risk_score": 31.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -848,8 +848,8 @@
   {
     "iso3": "LBN",
     "country_name": "Lebanon",
-    "year": 2023,
-    "compound_risk_score": 41.1,
+    "year": 2024,
+    "compound_risk_score": 44.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -857,8 +857,8 @@
   {
     "iso3": "LBR",
     "country_name": "Liberia",
-    "year": 2023,
-    "compound_risk_score": 29.0,
+    "year": 2024,
+    "compound_risk_score": 30.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -866,8 +866,8 @@
   {
     "iso3": "LBY",
     "country_name": "Libya",
-    "year": 2023,
-    "compound_risk_score": 51.1,
+    "year": 2024,
+    "compound_risk_score": 63.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -875,8 +875,8 @@
   {
     "iso3": "LCA",
     "country_name": "Saint Lucia",
-    "year": 2023,
-    "compound_risk_score": 25.6,
+    "year": 2024,
+    "compound_risk_score": 27.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -884,8 +884,8 @@
   {
     "iso3": "LKA",
     "country_name": "Sri Lanka",
-    "year": 2023,
-    "compound_risk_score": 42.3,
+    "year": 2024,
+    "compound_risk_score": 43.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -893,8 +893,8 @@
   {
     "iso3": "LSO",
     "country_name": "Lesotho",
-    "year": 2023,
-    "compound_risk_score": 22.3,
+    "year": 2024,
+    "compound_risk_score": 25.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -902,8 +902,8 @@
   {
     "iso3": "LTU",
     "country_name": "Lithuania",
-    "year": 2023,
-    "compound_risk_score": 21.6,
+    "year": 2024,
+    "compound_risk_score": 22.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -911,8 +911,8 @@
   {
     "iso3": "LUX",
     "country_name": "Luxembourg",
-    "year": 2023,
-    "compound_risk_score": 22.4,
+    "year": 2024,
+    "compound_risk_score": 20.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -920,8 +920,8 @@
   {
     "iso3": "LVA",
     "country_name": "Latvia",
-    "year": 2023,
-    "compound_risk_score": 21.6,
+    "year": 2024,
+    "compound_risk_score": 21.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -929,8 +929,8 @@
   {
     "iso3": "MAR",
     "country_name": "Morocco",
-    "year": 2023,
-    "compound_risk_score": 45.6,
+    "year": 2024,
+    "compound_risk_score": 60.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -938,8 +938,8 @@
   {
     "iso3": "MDA",
     "country_name": "Moldova, Republic of",
-    "year": 2023,
-    "compound_risk_score": 37.7,
+    "year": 2024,
+    "compound_risk_score": 33.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -947,8 +947,8 @@
   {
     "iso3": "MDG",
     "country_name": "Madagascar",
-    "year": 2023,
-    "compound_risk_score": 31.8,
+    "year": 2024,
+    "compound_risk_score": 31.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -956,8 +956,8 @@
   {
     "iso3": "MDV",
     "country_name": "Maldives",
-    "year": 2023,
-    "compound_risk_score": 31.2,
+    "year": 2024,
+    "compound_risk_score": 35.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -965,7 +965,7 @@
   {
     "iso3": "MEX",
     "country_name": "Mexico",
-    "year": 2023,
+    "year": 2024,
     "compound_risk_score": 46.5,
     "scarcity_component": null,
     "instability_component": null,
@@ -974,8 +974,8 @@
   {
     "iso3": "MKD",
     "country_name": "North Macedonia",
-    "year": 2023,
-    "compound_risk_score": 29.2,
+    "year": 2024,
+    "compound_risk_score": 30.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -983,7 +983,7 @@
   {
     "iso3": "MLI",
     "country_name": "Mali",
-    "year": 2023,
+    "year": 2024,
     "compound_risk_score": 44.0,
     "scarcity_component": null,
     "instability_component": null,
@@ -992,8 +992,8 @@
   {
     "iso3": "MLT",
     "country_name": "Malta",
-    "year": 2023,
-    "compound_risk_score": 26.1,
+    "year": 2024,
+    "compound_risk_score": 28.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1001,7 +1001,7 @@
   {
     "iso3": "MMR",
     "country_name": "Myanmar",
-    "year": 2023,
+    "year": 2024,
     "compound_risk_score": 42.0,
     "scarcity_component": null,
     "instability_component": null,
@@ -1010,8 +1010,8 @@
   {
     "iso3": "MNG",
     "country_name": "Mongolia",
-    "year": 2023,
-    "compound_risk_score": 28.8,
+    "year": 2024,
+    "compound_risk_score": 29.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1019,8 +1019,8 @@
   {
     "iso3": "MOZ",
     "country_name": "Mozambique",
-    "year": 2023,
-    "compound_risk_score": 26.5,
+    "year": 2024,
+    "compound_risk_score": 24.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1028,8 +1028,8 @@
   {
     "iso3": "MRT",
     "country_name": "Mauritania",
-    "year": 2023,
-    "compound_risk_score": 47.2,
+    "year": 2024,
+    "compound_risk_score": 42.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1037,8 +1037,8 @@
   {
     "iso3": "MUS",
     "country_name": "Mauritius",
-    "year": 2023,
-    "compound_risk_score": 25.7,
+    "year": 2024,
+    "compound_risk_score": 27.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1046,8 +1046,8 @@
   {
     "iso3": "MWI",
     "country_name": "Malawi",
-    "year": 2023,
-    "compound_risk_score": 33.7,
+    "year": 2024,
+    "compound_risk_score": 35.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1055,7 +1055,7 @@
   {
     "iso3": "MYS",
     "country_name": "Malaysia",
-    "year": 2023,
+    "year": 2024,
     "compound_risk_score": 28.3,
     "scarcity_component": null,
     "instability_component": null,
@@ -1064,8 +1064,8 @@
   {
     "iso3": "NAM",
     "country_name": "Namibia",
-    "year": 2023,
-    "compound_risk_score": 28.5,
+    "year": 2024,
+    "compound_risk_score": 26.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1073,8 +1073,8 @@
   {
     "iso3": "NER",
     "country_name": "Niger",
-    "year": 2023,
-    "compound_risk_score": 47.2,
+    "year": 2024,
+    "compound_risk_score": 44.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1082,8 +1082,8 @@
   {
     "iso3": "NGA",
     "country_name": "Nigeria",
-    "year": 2023,
-    "compound_risk_score": 45.6,
+    "year": 2024,
+    "compound_risk_score": 48.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1091,7 +1091,7 @@
   {
     "iso3": "NIC",
     "country_name": "Nicaragua",
-    "year": 2023,
+    "year": 2024,
     "compound_risk_score": 34.2,
     "scarcity_component": null,
     "instability_component": null,
@@ -1100,8 +1100,8 @@
   {
     "iso3": "NLD",
     "country_name": "Netherlands",
-    "year": 2023,
-    "compound_risk_score": 32.3,
+    "year": 2024,
+    "compound_risk_score": 25.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1109,8 +1109,8 @@
   {
     "iso3": "NOR",
     "country_name": "Norway",
-    "year": 2023,
-    "compound_risk_score": 13.9,
+    "year": 2024,
+    "compound_risk_score": 14.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1118,8 +1118,8 @@
   {
     "iso3": "NPL",
     "country_name": "Nepal",
-    "year": 2023,
-    "compound_risk_score": 35.3,
+    "year": 2024,
+    "compound_risk_score": 37.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1127,8 +1127,8 @@
   {
     "iso3": "NRU",
     "country_name": "Nauru",
-    "year": 2023,
-    "compound_risk_score": 19.4,
+    "year": 2024,
+    "compound_risk_score": 21.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1136,8 +1136,8 @@
   {
     "iso3": "NZL",
     "country_name": "New Zealand",
-    "year": 2023,
-    "compound_risk_score": 15.5,
+    "year": 2024,
+    "compound_risk_score": 16.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1145,8 +1145,8 @@
   {
     "iso3": "OMN",
     "country_name": "Oman",
-    "year": 2023,
-    "compound_risk_score": 31.1,
+    "year": 2024,
+    "compound_risk_score": 33.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1154,8 +1154,8 @@
   {
     "iso3": "PAK",
     "country_name": "Pakistan",
-    "year": 2023,
-    "compound_risk_score": 49.8,
+    "year": 2024,
+    "compound_risk_score": 52.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1163,8 +1163,8 @@
   {
     "iso3": "PAN",
     "country_name": "Panama",
-    "year": 2023,
-    "compound_risk_score": 20.8,
+    "year": 2024,
+    "compound_risk_score": 24.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1172,8 +1172,8 @@
   {
     "iso3": "PER",
     "country_name": "Peru",
-    "year": 2023,
-    "compound_risk_score": 37.0,
+    "year": 2024,
+    "compound_risk_score": 37.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1181,8 +1181,8 @@
   {
     "iso3": "PHL",
     "country_name": "Philippines",
-    "year": 2023,
-    "compound_risk_score": 30.2,
+    "year": 2024,
+    "compound_risk_score": 30.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1190,8 +1190,8 @@
   {
     "iso3": "PNG",
     "country_name": "Papua New Guinea",
-    "year": 2023,
-    "compound_risk_score": 29.1,
+    "year": 2024,
+    "compound_risk_score": 26.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1199,8 +1199,8 @@
   {
     "iso3": "POL",
     "country_name": "Poland",
-    "year": 2023,
-    "compound_risk_score": 32.8,
+    "year": 2024,
+    "compound_risk_score": 37.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1208,8 +1208,8 @@
   {
     "iso3": "PRI",
     "country_name": "Puerto Rico",
-    "year": 2023,
-    "compound_risk_score": 13.4,
+    "year": 2024,
+    "compound_risk_score": 15.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1217,8 +1217,8 @@
   {
     "iso3": "PRK",
     "country_name": "Korea, Democratic People's Republic of",
-    "year": 2023,
-    "compound_risk_score": 35.6,
+    "year": 2024,
+    "compound_risk_score": 34.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1226,8 +1226,8 @@
   {
     "iso3": "PRT",
     "country_name": "Portugal",
-    "year": 2023,
-    "compound_risk_score": 23.5,
+    "year": 2024,
+    "compound_risk_score": 23.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1235,8 +1235,8 @@
   {
     "iso3": "PRY",
     "country_name": "Paraguay",
-    "year": 2023,
-    "compound_risk_score": 20.2,
+    "year": 2024,
+    "compound_risk_score": 18.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1244,8 +1244,8 @@
   {
     "iso3": "PSE",
     "country_name": "Palestine, State of",
-    "year": 2022,
-    "compound_risk_score": 43.1,
+    "year": 2024,
+    "compound_risk_score": 46.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1253,8 +1253,8 @@
   {
     "iso3": "QAT",
     "country_name": "Qatar",
-    "year": 2023,
-    "compound_risk_score": 34.6,
+    "year": 2024,
+    "compound_risk_score": 40.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1262,8 +1262,8 @@
   {
     "iso3": "ROU",
     "country_name": "Romania",
-    "year": 2023,
-    "compound_risk_score": 32.9,
+    "year": 2024,
+    "compound_risk_score": 30.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1271,8 +1271,8 @@
   {
     "iso3": "RUS",
     "country_name": "Russian Federation",
-    "year": 2023,
-    "compound_risk_score": 36.2,
+    "year": 2024,
+    "compound_risk_score": 36.0,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1280,8 +1280,8 @@
   {
     "iso3": "RWA",
     "country_name": "Rwanda",
-    "year": 2023,
-    "compound_risk_score": 46.1,
+    "year": 2024,
+    "compound_risk_score": 47.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1289,8 +1289,8 @@
   {
     "iso3": "SAU",
     "country_name": "Saudi Arabia",
-    "year": 2023,
-    "compound_risk_score": 43.5,
+    "year": 2024,
+    "compound_risk_score": 48.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1298,8 +1298,8 @@
   {
     "iso3": "SDN",
     "country_name": "Sudan",
-    "year": 2023,
-    "compound_risk_score": 55.9,
+    "year": 2024,
+    "compound_risk_score": 52.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1307,8 +1307,8 @@
   {
     "iso3": "SEN",
     "country_name": "Senegal",
-    "year": 2023,
-    "compound_risk_score": 37.0,
+    "year": 2024,
+    "compound_risk_score": 37.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1316,8 +1316,8 @@
   {
     "iso3": "SGP",
     "country_name": "Singapore",
-    "year": 2023,
-    "compound_risk_score": 28.5,
+    "year": 2024,
+    "compound_risk_score": 32.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1325,8 +1325,8 @@
   {
     "iso3": "SLB",
     "country_name": "Solomon Islands",
-    "year": 2023,
-    "compound_risk_score": 16.8,
+    "year": 2024,
+    "compound_risk_score": 17.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1334,8 +1334,8 @@
   {
     "iso3": "SLE",
     "country_name": "Sierra Leone",
-    "year": 2023,
-    "compound_risk_score": 33.3,
+    "year": 2024,
+    "compound_risk_score": 34.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1343,8 +1343,8 @@
   {
     "iso3": "SLV",
     "country_name": "El Salvador",
-    "year": 2023,
-    "compound_risk_score": 40.6,
+    "year": 2024,
+    "compound_risk_score": 44.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1352,8 +1352,8 @@
   {
     "iso3": "SOM",
     "country_name": "Somalia",
-    "year": 2023,
-    "compound_risk_score": 51.4,
+    "year": 2024,
+    "compound_risk_score": 50.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1361,8 +1361,8 @@
   {
     "iso3": "SRB",
     "country_name": "Serbia",
-    "year": 2023,
-    "compound_risk_score": 41.3,
+    "year": 2024,
+    "compound_risk_score": 33.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1370,8 +1370,8 @@
   {
     "iso3": "SSD",
     "country_name": "South Sudan",
-    "year": 2023,
-    "compound_risk_score": 53.7,
+    "year": 2024,
+    "compound_risk_score": 54.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1379,8 +1379,8 @@
   {
     "iso3": "STP",
     "country_name": "Sao Tome and Principe",
-    "year": 2023,
-    "compound_risk_score": 14.9,
+    "year": 2024,
+    "compound_risk_score": 16.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1388,8 +1388,8 @@
   {
     "iso3": "SUR",
     "country_name": "Suriname",
-    "year": 2023,
-    "compound_risk_score": 12.9,
+    "year": 2024,
+    "compound_risk_score": 13.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1397,8 +1397,8 @@
   {
     "iso3": "SVK",
     "country_name": "Slovakia",
-    "year": 2023,
-    "compound_risk_score": 28.1,
+    "year": 2024,
+    "compound_risk_score": 26.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1406,8 +1406,8 @@
   {
     "iso3": "SVN",
     "country_name": "Slovenia",
-    "year": 2023,
-    "compound_risk_score": 15.9,
+    "year": 2024,
+    "compound_risk_score": 16.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1415,8 +1415,8 @@
   {
     "iso3": "SWE",
     "country_name": "Sweden",
-    "year": 2023,
-    "compound_risk_score": 22.0,
+    "year": 2024,
+    "compound_risk_score": 23.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1424,8 +1424,8 @@
   {
     "iso3": "SWZ",
     "country_name": "Eswatini",
-    "year": 2023,
-    "compound_risk_score": 25.7,
+    "year": 2024,
+    "compound_risk_score": 26.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1433,8 +1433,8 @@
   {
     "iso3": "SYR",
     "country_name": "Syrian Arab Republic",
-    "year": 2023,
-    "compound_risk_score": 69.7,
+    "year": 2024,
+    "compound_risk_score": 73.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1442,8 +1442,8 @@
   {
     "iso3": "TCD",
     "country_name": "Chad",
-    "year": 2023,
-    "compound_risk_score": 40.0,
+    "year": 2024,
+    "compound_risk_score": 38.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1451,8 +1451,8 @@
   {
     "iso3": "TGO",
     "country_name": "Togo",
-    "year": 2023,
-    "compound_risk_score": 37.8,
+    "year": 2024,
+    "compound_risk_score": 41.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1460,8 +1460,8 @@
   {
     "iso3": "THA",
     "country_name": "Thailand",
-    "year": 2023,
-    "compound_risk_score": 26.6,
+    "year": 2024,
+    "compound_risk_score": 26.7,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1469,8 +1469,8 @@
   {
     "iso3": "TJK",
     "country_name": "Tajikistan",
-    "year": 2023,
-    "compound_risk_score": 32.3,
+    "year": 2024,
+    "compound_risk_score": 41.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1478,8 +1478,8 @@
   {
     "iso3": "TKM",
     "country_name": "Turkmenistan",
-    "year": 2023,
-    "compound_risk_score": 44.9,
+    "year": 2024,
+    "compound_risk_score": 36.3,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1487,8 +1487,8 @@
   {
     "iso3": "TLS",
     "country_name": "Timor-Leste",
-    "year": 2023,
-    "compound_risk_score": 17.5,
+    "year": 2024,
+    "compound_risk_score": 19.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1496,8 +1496,8 @@
   {
     "iso3": "TTO",
     "country_name": "Trinidad and Tobago",
-    "year": 2023,
-    "compound_risk_score": 26.6,
+    "year": 2024,
+    "compound_risk_score": 28.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1505,8 +1505,8 @@
   {
     "iso3": "TUN",
     "country_name": "Tunisia",
-    "year": 2023,
-    "compound_risk_score": 50.4,
+    "year": 2024,
+    "compound_risk_score": 56.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1514,8 +1514,8 @@
   {
     "iso3": "TUR",
     "country_name": "Türkiye",
-    "year": 2023,
-    "compound_risk_score": 40.1,
+    "year": 2024,
+    "compound_risk_score": 42.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1523,8 +1523,8 @@
   {
     "iso3": "TZA",
     "country_name": "Tanzania, United Republic of",
-    "year": 2023,
-    "compound_risk_score": 35.1,
+    "year": 2024,
+    "compound_risk_score": 35.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1532,8 +1532,8 @@
   {
     "iso3": "UGA",
     "country_name": "Uganda",
-    "year": 2023,
-    "compound_risk_score": 38.3,
+    "year": 2024,
+    "compound_risk_score": 41.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1541,8 +1541,8 @@
   {
     "iso3": "UKR",
     "country_name": "Ukraine",
-    "year": 2023,
-    "compound_risk_score": 52.8,
+    "year": 2024,
+    "compound_risk_score": 50.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1550,8 +1550,8 @@
   {
     "iso3": "URY",
     "country_name": "Uruguay",
-    "year": 2023,
-    "compound_risk_score": 18.7,
+    "year": 2024,
+    "compound_risk_score": 18.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1559,8 +1559,8 @@
   {
     "iso3": "USA",
     "country_name": "United States",
-    "year": 2023,
-    "compound_risk_score": 36.2,
+    "year": 2024,
+    "compound_risk_score": 32.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1568,8 +1568,8 @@
   {
     "iso3": "UZB",
     "country_name": "Uzbekistan",
-    "year": 2023,
-    "compound_risk_score": 54.6,
+    "year": 2024,
+    "compound_risk_score": 43.4,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1577,8 +1577,8 @@
   {
     "iso3": "VCT",
     "country_name": "Saint Vincent and the Grenadines",
-    "year": 2023,
-    "compound_risk_score": 26.7,
+    "year": 2024,
+    "compound_risk_score": 28.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1586,8 +1586,8 @@
   {
     "iso3": "VEN",
     "country_name": "Venezuela, Bolivarian Republic of",
-    "year": 2023,
-    "compound_risk_score": 41.6,
+    "year": 2024,
+    "compound_risk_score": 40.9,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1595,8 +1595,8 @@
   {
     "iso3": "VNM",
     "country_name": "Viet Nam",
-    "year": 2023,
-    "compound_risk_score": 36.3,
+    "year": 2024,
+    "compound_risk_score": 35.1,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1604,8 +1604,8 @@
   {
     "iso3": "VUT",
     "country_name": "Vanuatu",
-    "year": 2023,
-    "compound_risk_score": 13.5,
+    "year": 2024,
+    "compound_risk_score": 14.5,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1613,8 +1613,8 @@
   {
     "iso3": "YEM",
     "country_name": "Yemen",
-    "year": 2023,
-    "compound_risk_score": 52.2,
+    "year": 2024,
+    "compound_risk_score": 62.6,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1622,8 +1622,8 @@
   {
     "iso3": "ZAF",
     "country_name": "South Africa",
-    "year": 2023,
-    "compound_risk_score": 34.8,
+    "year": 2024,
+    "compound_risk_score": 36.2,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1631,8 +1631,8 @@
   {
     "iso3": "ZMB",
     "country_name": "Zambia",
-    "year": 2023,
-    "compound_risk_score": 29.8,
+    "year": 2024,
+    "compound_risk_score": 32.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null
@@ -1640,8 +1640,8 @@
   {
     "iso3": "ZWE",
     "country_name": "Zimbabwe",
-    "year": 2023,
-    "compound_risk_score": 48.9,
+    "year": 2024,
+    "compound_risk_score": 42.8,
     "scarcity_component": null,
     "instability_component": null,
     "migration_component": null

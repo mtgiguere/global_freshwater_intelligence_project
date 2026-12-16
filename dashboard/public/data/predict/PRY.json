@@ -1,11 +1,11 @@
 {
   "iso3": "PRY",
   "country_name": "Paraguay",
-  "year": 2023,
-  "scarcity_score": 0.2854,
-  "instability_probability": 0.0096,
+  "year": 2024,
+  "scarcity_score": 0.2274,
+  "instability_probability": 0.0194,
   "migration_score": 0.3236,
-  "compound_risk_score": 20.2,
+  "compound_risk_score": 18.8,
   "refugees_abroad": 162.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 2.01937676823356,
-        "value": 17306.504405614807,
-        "typical": 2488.72708535984
+        "contribution": 2.819404931727859,
+        "value": 56657.5590654724,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
-        "effect": "lowers",
-        "contribution": -0.7789206301723607,
-        "value": 99.5179999015782,
-        "typical": 97.29436480181135
-      },
-      {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.7472963398354477,
-        "value": 5.560824877056885,
+        "contribution": -0.748809723725426,
+        "value": 7.6588086726985045,
         "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
+        "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.2628614621603629,
-        "value": 17306.504405614807,
-        "typical": 2488.72708535984
+        "contribution": -0.5862950575459399,
+        "value": 99.6009612348131,
+        "typical": 97.29436480181135
+      },
+      {
+        "variable": "population",
+        "effect": "raises",
+        "contribution": 0.23550162536121205,
+        "value": 6844100.0,
+        "typical": 6916100.0
       }
     ]
   }

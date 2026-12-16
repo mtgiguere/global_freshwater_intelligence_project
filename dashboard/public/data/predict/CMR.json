@@ -1,11 +1,11 @@
 {
   "iso3": "CMR",
   "country_name": "Cameroon",
-  "year": 2023,
-  "scarcity_score": 0.3314,
-  "instability_probability": 0.0406,
+  "year": 2024,
+  "scarcity_score": 0.3782,
+  "instability_probability": 0.0249,
   "migration_score": 0.753,
-  "compound_risk_score": 37.7,
+  "compound_risk_score": 38.6,
   "refugees_abroad": 140366.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.4895835839946994,
-        "value": 9879.573785777759,
-        "typical": 2488.72708535984
+        "contribution": 1.1175791159632353,
+        "value": 9979.663549820785,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.7743818327976624,
-        "value": 70.2600597493354,
+        "contribution": 0.7771430446399609,
+        "value": 70.7167101481695,
         "typical": 97.29436480181135
-      },
-      {
-        "variable": "grace_lwe_anomaly_cm",
-        "effect": "lowers",
-        "contribution": -0.7191281227141735,
-        "value": 6.479704440143006,
-        "typical": -1.9419215410198487
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.5755976982136781,
+        "contribution": -0.7417058516546968,
         "value": 1.0,
         "typical": null
+      },
+      {
+        "variable": "grace_lwe_anomaly_cm",
+        "effect": "lowers",
+        "contribution": -0.7168804561952129,
+        "value": 7.726196173328407,
+        "typical": -1.9419215410198487
       }
     ]
   }

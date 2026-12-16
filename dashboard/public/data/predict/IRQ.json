@@ -1,11 +1,11 @@
 {
   "iso3": "IRQ",
   "country_name": "Iraq",
-  "year": 2023,
-  "scarcity_score": 0.5079,
-  "instability_probability": 0.0889,
+  "year": 2024,
+  "scarcity_score": 0.5089,
+  "instability_probability": 0.0919,
   "migration_score": 0.7947,
-  "compound_risk_score": 46.2,
+  "compound_risk_score": 46.3,
   "refugees_abroad": 270671.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -1.0060011469354504,
-        "value": 798.7193080476796,
-        "typical": 2488.72708535984
+        "contribution": -0.5045202624288322,
+        "value": 1993.6105071659942,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.9822013760765549,
-        "value": -11.2403978792799,
+        "contribution": 0.8634249773540068,
+        "value": -11.838225177377456,
         "typical": -1.9419215410198487
       },
       {
         "variable": "ucdp_conflict_binary",
         "effect": "lowers",
-        "contribution": -0.6566409144905628,
+        "contribution": -0.5472813679638784,
         "value": 1.0,
         "typical": null
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "lowers",
-        "contribution": -0.5880269211728592,
-        "value": 98.3828518441967,
+        "contribution": -0.49398932627053,
+        "value": 98.3950469684624,
         "typical": 97.29436480181135
       }
     ]

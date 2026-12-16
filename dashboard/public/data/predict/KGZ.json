@@ -1,11 +1,11 @@
 {
   "iso3": "KGZ",
   "country_name": "Kyrgyzstan",
-  "year": 2023,
-  "scarcity_score": 0.352,
-  "instability_probability": 0.1728,
+  "year": 2024,
+  "scarcity_score": 0.4649,
+  "instability_probability": 0.372,
   "migration_score": 0.5155,
-  "compound_risk_score": 34.7,
+  "compound_risk_score": 45.0,
   "refugees_abroad": 3337.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,38 @@
       {
         "variable": "freshwater_percap",
         "effect": "lowers",
-        "contribution": 1.1442013278961167,
-        "value": 7014.832507075052,
-        "typical": 2488.72708535984
+        "contribution": 0.022552974561240263,
+        "value": 3326.572579509285,
+        "typical": 3560.110313103612
+      },
+      {
+        "variable": "basic_water_access_pct",
+        "effect": "lowers",
+        "contribution": 0.011993962790365914,
+        "value": 94.3000416733557,
+        "typical": 97.29436480181135
       }
     ],
     "instability": [
       {
-        "variable": "basic_water_access_pct",
+        "variable": "grace_lwe_anomaly_cm",
         "effect": "raises",
-        "contribution": 0.8526475141837727,
-        "value": 93.777081084542,
-        "typical": 97.29436480181135
+        "contribution": 0.6804808296298143,
+        "value": -13.926310465559917,
+        "typical": -1.9419215410198487
       },
       {
-        "variable": "freshwater_percap",
-        "effect": "lowers",
-        "contribution": -0.5043103307107231,
-        "value": 7014.832507075052,
-        "typical": 2488.72708535984
+        "variable": "basic_water_access_pct",
+        "effect": "raises",
+        "contribution": 0.6611214148625731,
+        "value": 94.3000416733557,
+        "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.4416023612182471,
-        "value": 6975200.0,
+        "contribution": 0.5119462176575326,
+        "value": 7099800.000000005,
         "typical": 6916100.0
       }
     ]

@@ -1,11 +1,11 @@
 {
   "iso3": "BHS",
   "country_name": "Bahamas",
-  "year": 2023,
-  "scarcity_score": 0.4564,
-  "instability_probability": 0.005,
+  "year": 2024,
+  "scarcity_score": 0.5243,
+  "instability_probability": 0.0048,
   "migration_score": 0.4687,
-  "compound_risk_score": 30.3,
+  "compound_risk_score": 32.3,
   "refugees_abroad": 1598.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,32 +15,32 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.2567526162263675,
-        "value": 1760.8379576292095,
-        "typical": 2488.72708535984
+        "contribution": -0.64695265279679,
+        "value": 1752.6289434151224,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -1.147454618976917,
-        "value": 397499.99999999994,
+        "contribution": -0.8187930620182305,
+        "value": 399400.00000000006,
         "typical": 6916100.0
-      },
-      {
-        "variable": "gdp_pc_ppp",
-        "effect": "lowers",
-        "contribution": -0.5616884814016521,
-        "value": 34342.928531656915,
-        "typical": 18882.561069959702
       },
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.5592138055717806,
-        "value": 4.1279008259027306,
+        "contribution": -0.8120237161125988,
+        "value": 5.222959831452631,
         "typical": -1.9419215410198487
+      },
+      {
+        "variable": "gdp_pc_ppp",
+        "effect": "lowers",
+        "contribution": -0.5608831847636612,
+        "value": 35221.269693231305,
+        "typical": 18882.561069959702
       }
     ]
   }

@@ -1,11 +1,11 @@
 {
   "iso3": "VCT",
   "country_name": "Saint Vincent and the Grenadines",
-  "year": 2023,
-  "scarcity_score": 0.4977,
-  "instability_probability": 0.0024,
+  "year": 2024,
+  "scarcity_score": 0.5699,
+  "instability_probability": 0.0028,
   "migration_score": 0.335,
-  "compound_risk_score": 26.7,
+  "compound_risk_score": 28.9,
   "refugees_abroad": 194.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,17 +15,17 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.8270613050102839,
-        "value": 979.9502185288989,
-        "typical": 2488.72708535984
+        "contribution": -1.2040237299477121,
+        "value": 987.166831194472,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "population",
         "effect": "lowers",
-        "contribution": -2.664463929759222,
-        "value": 102000.00000000001,
+        "contribution": -2.6842635710083416,
+        "value": 101299.99999999996,
         "typical": 6916100.0
       }
     ]

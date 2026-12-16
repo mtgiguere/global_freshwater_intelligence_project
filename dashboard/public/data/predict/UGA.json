@@ -1,11 +1,11 @@
 {
   "iso3": "UGA",
   "country_name": "Uganda",
-  "year": 2023,
-  "scarcity_score": 0.5149,
-  "instability_probability": 0.0531,
+  "year": 2024,
+  "scarcity_score": 0.5584,
+  "instability_probability": 0.0966,
   "migration_score": 0.6008,
-  "compound_risk_score": 38.3,
+  "compound_risk_score": 41.2,
   "refugees_abroad": 12792.0,
   "refugees_year": 2025,
   "typical_refugees": 752.0,
@@ -15,31 +15,31 @@
       {
         "variable": "freshwater_percap",
         "effect": "raises",
-        "contribution": -0.9748422993369604,
-        "value": 824.3026573890209,
-        "typical": 2488.72708535984
+        "contribution": -0.9868822217776324,
+        "value": 1235.1870044351645,
+        "typical": 3560.110313103612
       }
     ],
     "instability": [
       {
         "variable": "grace_lwe_anomaly_cm",
         "effect": "lowers",
-        "contribution": -0.6728652360540582,
-        "value": 44.29606746772982,
+        "contribution": -0.8368561084836256,
+        "value": 49.93614909036167,
         "typical": -1.9419215410198487
       },
       {
         "variable": "basic_water_access_pct",
         "effect": "raises",
-        "contribution": 0.6600983604462818,
-        "value": 59.6243670283511,
+        "contribution": 0.8190282859094441,
+        "value": 61.3115234168033,
         "typical": 97.29436480181135
       },
       {
         "variable": "population",
         "effect": "raises",
-        "contribution": 0.37036976831033824,
-        "value": 47312700.00000004,
+        "contribution": 0.5022410776920151,
+        "value": 48656599.999999955,
         "typical": 6916100.0
       }
     ]
