@@ -158,7 +158,7 @@ const MODELS: Array<{
       access to drinking water and groundwater (from GRACE satellites), how much renewable
       freshwater will this country have per person in five years?`,
     how: `Trained on every country-year in the GFIP Master Panel with observed freshwater
-      data (about 180 countries; AQUASTAT freshwater data currently ends in 2022) using
+      data (about 180 countries; AQUASTAT freshwater data currently ends in 2023) using
       Gradient Boosting — a technique that builds hundreds of small decision trees, each
       correcting the errors of the last. Inputs: freshwater per person in each of the
       previous three years and its 5-year average (what is the trend?), population and
@@ -203,10 +203,10 @@ const MODELS: Array<{
       work? We replayed history: standing in 2010, 2013, 2016 and 2019 with only the data
       available then, the model forecast every country and was checked against what
       happened next. Given one country that went on to see an onset and one that did not,
-      it ranked the first higher about 73% of the time on average (AUC 0.67–0.78) —
-      better than simply ranking countries by their Fragile States Index (0.68).
-      It caught some crises (Syria and Ukraine from 2013) and missed others, including the
-      Arab Spring and Myanmar's 2021 coup. Treat it as one signal among several, not a prediction.`,
+      it ranked the first higher about 71% of the time on average (AUC 0.66–0.73).
+      Simply ranking countries by their Fragile States Index gets 68%, a gap small enough to
+      be chance. It caught some crises (Yemen from 2010, Eritrea and Niger from 2013) and missed
+      others, including the Arab Spring, Syria and Myanmar's 2021 coup. Treat it as one signal among several, not a prediction.`,
     noData: "No data — this country has too little data to forecast.",
     interpret: (s) => {
       // This is a real probability, so it is read against how often the event

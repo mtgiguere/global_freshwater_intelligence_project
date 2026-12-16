@@ -15,10 +15,10 @@ Full specification: `docs/GFIP_Master_Documentation_v1.0.docx`.
 
 ## Current State
 
-**All five phases complete and deployed. 252 Python tests · 88 frontend tests · 95.0% coverage.**
+**All five phases complete and deployed. 257 Python tests · 88 frontend tests · 95.0% coverage.**
 
 ```
-Phase 1  ✓  Master Panel: 14,931 rows × 36 cols, 235 countries, 1946–2026
+Phase 1  ✓  Master Panel: 15,156 rows × 37 cols, 236 countries, 1946–2026
 Phase 2  ✓  EDA: notebooks/01_eda.ipynb
 Phase 3  ✓  H1, H2, H4, H4b significant; H3, H5, H6 not; H7 not supported (sign opposite) (R, analysis/) — results hardcoded in API
             H1/H2/H3/H5 measure population growth on fixed water (see docs/METHODOLOGY_NOTES.md)
@@ -48,7 +48,7 @@ PowerShell before running any `src.*` script.
 
 | Module | Key output columns |
 |--------|--------------------|
-| `aquastat` | `renewable_freshwater_percap`, `total_withdrawal_km3`, `agri_withdrawal_pct` |
+| `aquastat` | `total_renewable_water_km3` (FAO, includes rivers flowing in; `pipeline/water.py` derives `renewable_freshwater_percap`), `total_withdrawal_km3`, `agri_withdrawal_pct` |
 | `worldbank` | `gdp_pc_ppp` (adjusted for local prices, constant 2021 $, from 1990), `hdi`, `gini`, `agri_value_added_pct_gdp`, `basic_water_access_pct` |
 | `grace` | `grace_lwe_anomaly_cm` |
 | `fsi` | `fsi_score`, `fsi_p1_legitimacy`, 10 sub-indicators |

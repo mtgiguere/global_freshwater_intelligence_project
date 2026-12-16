@@ -179,7 +179,7 @@ export default function App() {
           Update these years whenever the Master Panel is rebuilt. */}
       <div className="notice">
         <div className="container">
-          <strong>Latest data:</strong> freshwater 2022, state fragility 2023, conflict and
+          <strong>Latest data:</strong> freshwater and state fragility 2023, conflict and
           health 2024, income and refugees 2025. The sources publish one to three years late.
         </div>
       </div>

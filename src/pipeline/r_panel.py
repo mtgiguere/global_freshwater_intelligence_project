@@ -2,8 +2,8 @@
 
 The R analysis (analysis/, Phase 3) reads data/processed/master_panel_r.csv:
 the Master Panel plus log columns. Logs are used because income, water and
-population span several orders of magnitude (Kuwait has about 7 m³ of
-renewable freshwater per person a year, Iceland about 500,000), and in a log
+population span several orders of magnitude (Kuwait has about 4 m³ of
+renewable freshwater per person a year, Iceland about 450,000), and in a log
 scale a 1% change counts the same for a small country as for a large one.
 """
 

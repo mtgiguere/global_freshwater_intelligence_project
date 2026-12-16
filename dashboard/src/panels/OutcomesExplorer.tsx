@@ -232,10 +232,10 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       manufacturing, and healthy workers. As a population grows on a fixed water supply,
       each person has less to work with. This hypothesis asks: within the same country,
       as water per person falls, does income per person fall behind?`,
-    insight: `Yes (p=0.012, about 5,700 country-years from 1990, when income adjusted for
+    insight: `Yes (p=0.003, about 5,900 country-years from 1990, when income adjusted for
       local prices begins): countries where water per person fell faster — because their
       populations grew faster — saw lower income per person than the global trend. A
-      halving of water per person goes with roughly 20% lower income per person. What
+      halving of water per person goes with roughly 22% lower income per person. What
       this cannot tell us is whether water is the
       reason: faster population growth affects income in many ways, and part of the
       link is arithmetic, since GDP per person also divides by population.`,
@@ -253,8 +253,8 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       provide safe water lose legitimacy. This hypothesis asks whether fragility rises
       as water per person falls within a country.`,
     insight: `Within the same country, a halving of water per person — driven by
-      population growth — goes with an FSI about 8 points higher (more fragile;
-      p=0.004, 2,902 country-years). The FSI global average is around 65. This fits the
+      population growth — goes with an FSI about 6 points higher (more fragile;
+      p=0.022, 3,081 country-years). The FSI global average is around 65. This fits the
       idea that pressure on a fixed water supply strains states, but population growth
       strains them in other ways too, so the result cannot isolate water.`,
     limitation: `AQUASTAT's renewable freshwater figure is a long-term average:
@@ -267,7 +267,7 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       of the most politically prominent claims in international security. GFIP tests
       it using UCDP armed conflict data (at least 25 battle deaths in a year), asking:
       within a country, as water per person falls, does the chance of conflict rise?`,
-    insight: `Not statistically significant (p=0.082). The direction fits the theory —
+    insight: `Not statistically significant (p=0.074). The direction fits the theory —
       less water per person, slightly more conflict — but a result this size could
       plausibly be chance. Armed conflict is rare, which makes small effects hard to
       detect. Combined with H2, the pattern is suggestive, not established.`,
@@ -312,8 +312,8 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       direct displacement; and economic collapse pushes people toward countries with
       better opportunities. This hypothesis asks whether, within a country, more of
       its people live abroad as refugees as water per person falls.`,
-    insight: `Not statistically significant (p=0.135). The direction fits the theory
-      (β = -0.898: less water per person, more refugees abroad), but the result could
+    insight: `Not statistically significant (p=0.143). The direction fits the theory
+      (β = -0.866: less water per person, more refugees abroad), but the result could
       plausibly be chance. Most variation in refugee flows follows political violence,
       and many water-scarce countries see displacement inside their borders rather
       than across them, which this data does not count.`,
@@ -322,7 +322,7 @@ const DESCRIPTIONS: Record<string, { why: string; insight: string; limitation?: 
       because the population grows. This test therefore measures population growth on
       a fixed water supply, not changes in water itself. The refugee figure is UNHCR's
       year-end total living abroad, not the number who left that year, and this test
-      covers only 2000–2022.`,
+      covers only 2000–2023.`,
   },
   H6: {
     why: `Access to drinking water is a basic service. When governments extend that service
