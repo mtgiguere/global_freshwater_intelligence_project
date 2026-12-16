@@ -24,6 +24,7 @@ from src.pipeline.events import conflict_events
 from src.pipeline.master_panel import build_master_panel
 from src.pipeline.r_panel import build_r_panel
 from src.pipeline.validate import validate_master_panel
+from src.pipeline.water import add_freshwater_percap
 
 RAW = Path(__file__).parents[2] / "data" / "raw"
 PROCESSED = Path(__file__).parents[2] / "data" / "processed"
@@ -70,7 +71,8 @@ def assemble(save_parquet: bool = True) -> pd.DataFrame:
     _try("GRACE", lambda: load_grace_panel(RAW / "grace" / "grace_country_year.csv"))
 
     print(f"\nAssembling Master Panel from {len(sources)} sources...")
-    panel = build_master_panel(sources)
+    # Water per person needs FAO's supply and the UN's population, so it comes after the join.
+    panel = add_freshwater_percap(build_master_panel(sources))
     print(f"  Panel shape: {panel.shape[0]:,} rows x {panel.shape[1]} columns")
     print(f"  Countries: {panel.iso3.nunique()} | Years: {panel.year.min()}-{panel.year.max()}")
 
