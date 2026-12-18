@@ -32,6 +32,9 @@ fixed month length in every month. The fix is in their code from v2.13.0 (v2.13.
 18 December 2026, also fixes rare missing values at exactly 0). We will use either their
 corrected data release or our own run of their v2.13.1 code on CRU TS 4.10, whichever comes
 first, and record which. No earlier version will be used, even as a check.
+**Decision (18 December 2026): wait for the authors' corrected release** rather than
+compute it here. Nothing depends on speed, and their own release is the version other
+researchers will use.
 
 **From grid to country-year** (decided now, before seeing any result):
 
